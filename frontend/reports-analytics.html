@@ -1,0 +1,922 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NGO Admin Reports &amp; Analytics — NGO Connect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D6A337',
+        'on-accent': '#271900',
+        'success': '#1B4332',
+        'on-success': '#FFFFFF',
+        'light-primary': '#1B4332',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D8E8DF',
+        'light-on-primary-container': '#0E3727',
+        'light-secondary': '#3F665C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E9F0EC',
+        'light-on-secondary-container': '#274E45',
+        'light-tertiary': '#7B5800',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEFD7',
+        'light-on-tertiary-container': '#412D00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F4',
+        'light-on-background': '#1B1C19',
+        'light-surface': '#FBF9F4',
+        'light-surface-dim': '#DBDAD5',
+        'light-surface-bright': '#FBF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EE',
+        'light-surface-container': '#F0EEE9',
+        'light-surface-container-high': '#EAE8E3',
+        'light-surface-container-highest': '#E4E2DD',
+        'light-on-surface': '#1B1C19',
+        'light-surface-variant': '#DDE4DE',
+        'light-on-surface-variant': '#414844',
+        'light-outline': '#717973',
+        'light-outline-variant': '#C1C8C2',
+        'light-inverse-surface': '#30312E',
+        'light-inverse-on-surface': '#F2F1EC',
+        'light-inverse-primary': '#A5D0B9',
+        'dark-primary': '#A5D0B9',
+        'dark-on-primary': '#0E3727',
+        'dark-primary-container': '#1B4332',
+        'dark-on-primary-container': '#86AF99',
+        'dark-secondary': '#A6CFC3',
+        'dark-on-secondary': '#0D372F',
+        'dark-secondary-container': '#274E45',
+        'dark-on-secondary-container': '#95BDB2',
+        'dark-tertiary': '#F5BE50',
+        'dark-on-tertiary': '#412D00',
+        'dark-tertiary-container': '#503800',
+        'dark-on-tertiary-container': '#D19E33',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131411',
+        'dark-on-background': '#E4E2DD',
+        'dark-surface': '#131411',
+        'dark-surface-dim': '#131411',
+        'dark-surface-bright': '#393936',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1B1C19',
+        'dark-surface-container': '#1F201D',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-surface-container-highest': '#343532',
+        'dark-on-surface': '#E4E2DD',
+        'dark-surface-variant': '#414844',
+        'dark-on-surface-variant': '#C1C8C2',
+        'dark-outline': '#8B938D',
+        'dark-outline-variant': '#414844',
+        'dark-inverse-surface': '#E4E2DD',
+        'dark-inverse-on-surface': '#30312E',
+        'dark-inverse-primary': '#3F6653',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=Lato:wght@400;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/common.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-light-inverse-surface/60 lg:hidden"></div>
+
+    <!-- NGO ADMIN LEFT SIDEBAR -->
+    <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-light-surface-container-low border-r border-light-outline-variant flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static lg:min-h-[1024px] transition-transform duration-surface-enter ease-surface-enter shrink-0" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-md p-gutter-lg">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between gap-2">
+          <a href="../ngo-connect-landing/NGOConnectLanding.html" class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3C7.029 3 3 7.029 3 12C3 16.971 7.029 21 12 21C16.971 21 21 16.971 21 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                <path d="M8.5 12.5C8.5 10.567 10.067 9 12 9C13.933 9 15.5 10.567 15.5 12.5C15.5 14.433 13.933 16 12 16" stroke="#D6A337" stroke-width="2" stroke-linecap="round"></path>
+                <circle cx="17.5" cy="6.5" r="2.25" fill="#D6A337"></circle>
+              </svg>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span class="font-headline text-headline-sm text-light-primary leading-none" data-design-text-token="headline-sm">NGO Connect</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant leading-tight" data-design-text-token="label-sm">NGO Admin Portal</span>
+            </div>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation sidebar" class="lg:hidden w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center text-light-on-surface shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Primary Admin Navigation -->
+        <nav aria-label="NGO Admin Navigation" class="flex flex-col gap-1">
+          <a href="../ngo-connect-admin-dashboard/NGOAdminDashboard.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="../ngo-connect-admin-projects/NGOAdminProjects.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">folder_open</span>
+            <span>Projects Management</span>
+          </a>
+          <a href="../ngo-connect-admin-team/NGOAdminTeam.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span>
+            <span>Team &amp; Members</span>
+          </a>
+          <a href="../ngo-connect-admin-settings/NGOAdminSettings.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+            <span>Organisation Settings</span>
+          </a>
+          <a href="../ngo-connect-admin-finance/NGOAdminFinance.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance_wallet</span>
+            <span>Financial Management</span>
+          </a>
+          <a href="../ngo-connect-admin-inventory/NGOAdminInventory.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span>
+            <span>Resource &amp; Inventory</span>
+          </a>
+          <a href="../ngo-connect-admin-exchange/NGOResourceExchange.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">swap_horiz</span>
+            <span>NGO Network Resource Exchange</span>
+          </a>
+          <a href="#reports-header" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded-lg bg-light-primary-container text-light-on-primary-container font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">bar_chart</span>
+            <span>Reports &amp; Analytics</span>
+          </a>
+          <a href="#operational-insights" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">lightbulb</span>
+            <span>Operational Insights</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Help, Admin Profile & Logout -->
+      <div class="p-gutter-lg border-t border-light-outline-variant flex flex-col gap-2.5">
+        <a href="#footer-support" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">help_outline</span>
+          <span>Help &amp; Support</span>
+        </a>
+
+        <div class="flex items-center gap-2.5 p-2 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+          <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-label text-label-md flex items-center justify-center shrink-0">RM</div>
+          <div class="min-w-0 flex-1">
+            <p class="font-label text-label-md text-light-on-surface truncate">Rohan Mehta</p>
+            <p class="font-body text-label-sm text-light-on-surface-variant truncate">Vidya Setu · Demo</p>
+          </div>
+        </div>
+
+        <a href="../ngo-connect-login/NGOConnectLogin.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-error hover:bg-light-error-container font-label text-label-md transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP HEADER -->
+      <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant px-gutter-lg md:px-10 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation sidebar" aria-controls="admin-sidebar" aria-expanded="false" class="lg:hidden w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-on-surface shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+
+          <button id="collapse-sidebar-btn" type="button" aria-label="Toggle sidebar" aria-controls="admin-sidebar" aria-expanded="true" class="hidden lg:inline-flex w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant items-center justify-center text-light-on-surface hover:bg-light-secondary-container transition-colors shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_right</span>
+          </button>
+
+          <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 font-label text-label-md text-light-on-surface-variant">
+            <a href="../ngo-connect-admin-dashboard/NGOAdminDashboard.html" class="hover:text-light-primary">Dashboard</a>
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">chevron_right</span>
+            <span class="text-light-primary" aria-current="page">Reports &amp; Analytics</span>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-2.5 shrink-0 relative">
+          <div class="hidden xl:block relative w-56">
+            <label for="header-search-input" class="sr-only">Search reports, projects, volunteers, or resources</label>
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="header-search-input" type="search" placeholder="Search analytics..." class="w-full pl-9 pr-3 py-1.5 rounded-full border-light-outline-variant bg-light-surface-container-low text-body-sm text-light-on-surface">
+          </div>
+
+          <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">info</span>
+            Demo Data
+          </span>
+
+          <!-- Notification Dropdown -->
+          <div class="relative">
+            <button id="notif-menu-btn" type="button" aria-label="Open operational alerts" aria-expanded="false" class="relative w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:bg-light-secondary-container transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+              <span class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-accent"></span>
+            </button>
+
+            <div id="notif-dropdown" hidden class="absolute right-0 top-12 w-80 max-w-[calc(100vw-2rem)] rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-lg p-3 z-40 flex flex-col gap-2">
+              <div class="flex items-center justify-between pb-2 border-b border-light-outline-variant">
+                <span class="font-label text-label-md text-light-on-surface">Operational Alerts (Demo)</span>
+                <span class="px-2 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">Sample</span>
+              </div>
+              <div class="flex flex-col divide-y divide-light-outline-variant text-left">
+                <div class="py-2 first:pt-0">
+                  <p class="font-label text-label-sm text-light-on-surface">Solar Study Lamps stock at 18% threshold</p>
+                  <p class="font-body text-label-sm text-light-on-surface-variant">Resource &amp; Inventory alert · Satara Cluster</p>
+                </div>
+                <div class="py-2 last:pb-0">
+                  <p class="font-label text-label-sm text-light-on-surface">Rural Maternal Health Drive due in 14 days</p>
+                  <p class="font-body text-label-sm text-light-on-surface-variant">4 pending field tasks require assignment</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Account Menu Button -->
+          <div class="relative">
+            <button id="account-menu-btn" type="button" aria-expanded="false" class="flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary transition-colors">
+              <div class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary font-label text-label-md flex items-center justify-center shrink-0">RM</div>
+              <div class="hidden sm:flex flex-col text-left">
+                <span class="font-label text-label-md text-light-on-surface leading-tight">Rohan Mehta</span>
+                <span class="font-body text-label-sm text-light-on-surface-variant leading-tight">Vidya Setu · Admin</span>
+              </div>
+              <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+
+            <div id="account-dropdown" hidden class="absolute right-0 top-12 w-60 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-lg p-2 z-40">
+              <div class="px-3 py-2 border-b border-light-outline-variant mb-1">
+                <p class="font-label text-label-md text-light-on-surface">Rohan Mehta</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Vidya Setu Foundation (Sample)</p>
+              </div>
+              <a href="../ngo-connect-admin-dashboard/NGOAdminDashboard.html" class="flex items-center gap-2 px-3 py-2 rounded-lg font-body text-body-sm text-light-on-surface hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+                Dashboard Overview
+              </a>
+              <a href="../ngo-connect-admin-projects/NGOAdminProjects.html" class="flex items-center gap-2 px-3 py-2 rounded-lg font-body text-body-sm text-light-on-surface hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">folder_open</span>
+                Projects Management
+              </a>
+              <div class="border-t border-light-outline-variant mt-1 pt-1">
+                <a href="../ngo-connect-login/NGOConnectLogin.html" class="flex items-center gap-2 px-3 py-2 rounded-lg font-body text-body-sm text-light-error hover:bg-light-error-container">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+                  Logout
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Feedback Banner -->
+      <div id="status-banner" hidden role="status" aria-live="polite" class="mx-gutter-lg md:mx-10 mt-4 p-3.5 rounded-xl bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="status-banner-icon" class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">check_circle</span>
+          <span id="status-banner-msg" class="font-body text-body-sm"></span>
+        </div>
+        <button id="close-status-banner" type="button" aria-label="Dismiss status message" class="text-light-on-secondary-container hover:opacity-75 shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- MAIN CONTENT -->
+      <main class="flex-1 p-gutter-lg md:p-10 flex flex-col gap-gutter-xl max-w-7xl w-full mx-auto">
+
+        <!-- 1. PAGE HEADER -->
+        <section id="reports-header" class="rounded-xl bg-light-primary text-light-on-primary p-gutter-lg md:p-gutter-xl shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1.5">
+            <div class="flex flex-wrap items-center gap-2 font-label text-label-sm">
+              <span class="text-accent">Internal Operational Intelligence · Vidya Setu Foundation</span>
+              <span class="text-light-primary-container">·</span>
+              <span class="px-2 py-0.5 rounded-full bg-accent text-on-accent font-label text-label-sm">Demo Preview</span>
+            </div>
+            <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-primary text-balance" data-design-text-token="headline-lg">NGO Admin Reports &amp; Analytics</h1>
+            <p class="font-body text-body-md text-light-primary-container max-w-2xl text-pretty" data-design-text-token="body-md">Monitor project delivery, volunteer participation, resource utilisation, and team execution across your organisation.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <a href="#operational-insights" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-light-surface-container-lowest/10 border border-light-primary-container/30 text-light-on-primary font-label text-label-md hover:bg-light-surface-container-lowest/20 transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">lightbulb</span>
+              <span>Operational Insights</span>
+            </a>
+            <a href="#generate-reports" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-accent text-on-accent font-label text-label-md hover:opacity-95 transition-opacity">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">summarize</span>
+              <span>Generate Reports</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- 2. DATE RANGE & REPORT FILTERS -->
+        <section id="analytics-filters" aria-label="Analytics date range and scope filters" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">tune</span>
+              <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Reporting Period &amp; Operational Filters</h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="active-scope-badge" class="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Scope: This Year · All Projects · All Teams</span>
+              <button id="reset-analytics-filters" type="button" class="px-3 py-1 rounded-full border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-sm transition-colors">Reset Filters</button>
+            </div>
+          </div>
+
+          <!-- Date Range Pills -->
+          <div role="group" aria-label="Select reporting date range" class="flex flex-wrap items-center gap-2">
+            <button type="button" data-range="today" aria-pressed="false" class="range-btn px-3.5 py-1.5 rounded-full font-label text-label-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container transition-colors">Today</button>
+            <button type="button" data-range="7d" aria-pressed="false" class="range-btn px-3.5 py-1.5 rounded-full font-label text-label-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container transition-colors">Last 7 Days</button>
+            <button type="button" data-range="30d" aria-pressed="false" class="range-btn px-3.5 py-1.5 rounded-full font-label text-label-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container transition-colors">Last 30 Days</button>
+            <button type="button" data-range="3m" aria-pressed="false" class="range-btn px-3.5 py-1.5 rounded-full font-label text-label-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container transition-colors">Last 3 Months</button>
+            <button type="button" data-range="6m" aria-pressed="false" class="range-btn px-3.5 py-1.5 rounded-full font-label text-label-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container transition-colors">Last 6 Months</button>
+            <button type="button" data-range="year" aria-pressed="true" class="range-btn px-3.5 py-1.5 rounded-full font-label text-label-sm bg-light-primary text-light-on-primary transition-colors">This Year</button>
+            <button type="button" data-range="custom" aria-pressed="false" class="range-btn px-3.5 py-1.5 rounded-full font-label text-label-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container transition-colors">Custom Date Range</button>
+          </div>
+
+          <!-- Custom Date Range Inputs -->
+          <div id="custom-date-row" hidden class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md p-3 rounded-lg bg-light-surface-container-low border border-light-outline-variant items-end">
+            <div>
+              <label for="custom-from-date" class="block font-label text-label-sm text-light-on-surface-variant mb-1">From Date</label>
+              <input id="custom-from-date" type="date" class="w-full rounded-lg border-light-outline-variant bg-light-surface-container-lowest text-body-sm text-light-on-surface">
+            </div>
+            <div>
+              <label for="custom-to-date" class="block font-label text-label-sm text-light-on-surface-variant mb-1">To Date</label>
+              <input id="custom-to-date" type="date" class="w-full rounded-lg border-light-outline-variant bg-light-surface-container-lowest text-body-sm text-light-on-surface">
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="apply-custom-date-btn" type="button" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:opacity-95 transition-opacity">Apply Range</button>
+              <span id="custom-date-err" class="font-body text-label-sm text-light-error" hidden></span>
+            </div>
+          </div>
+
+          <!-- Dimension Filters -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+            <div>
+              <label for="filter-project" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Project</label>
+              <select id="filter-project" class="w-full rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm text-light-on-surface">
+                <option value="all">All Projects</option>
+                <option value="PRJ-01">Digital Learning Centres</option>
+                <option value="PRJ-02">Clean Water Access</option>
+                <option value="PRJ-03">Rural Maternal Health Drive</option>
+                <option value="PRJ-04">Youth STEM &amp; Career Bridge</option>
+                <option value="PRJ-05">Solar Evening Study Hubs</option>
+                <option value="PRJ-06">Urban Agroecology Pilots</option>
+                <option value="PRJ-07">Mobile Diagnostic Clinics</option>
+                <option value="PRJ-08">Flood Relief Shelter Prep</option>
+              </select>
+            </div>
+            <div>
+              <label for="filter-department" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Department / Team</label>
+              <select id="filter-department" class="w-full rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm text-light-on-surface">
+                <option value="all">All Departments &amp; Teams</option>
+                <option value="Education &amp; Literacy">Education &amp; Literacy</option>
+                <option value="Water &amp; Sanitation">Water &amp; Sanitation</option>
+                <option value="Healthcare Outreach">Healthcare Outreach</option>
+                <option value="Community &amp; Youth">Community &amp; Youth</option>
+                <option value="Operations &amp; Logistics">Operations &amp; Logistics</option>
+              </select>
+            </div>
+            <div>
+              <label for="filter-category" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Section View (Show / Focus)</label>
+              <select id="filter-category" class="w-full rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm text-light-on-surface">
+                <option value="all">All Analytics Sections</option>
+                <option value="project">Project Performance Only</option>
+                <option value="volunteer">Volunteer Activity Only</option>
+                <option value="resource">Resource Utilisation Only</option>
+                <option value="team">Team &amp; Operations Only</option>
+                <option value="impact">Beneficiary Reach Only</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. OVERVIEW KPI CARDS -->
+        <section id="overview-kpis" aria-label="Operational overview metrics">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-gutter-md">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Operational Overview</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Sample operational indicators calculated from Vidya Setu Foundation demo records (non-financial).</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">Demo Metrics</span>
+          </div>
+
+          <div id="kpi-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+            <!-- Populated dynamically for strict consistency -->
+          </div>
+        </section>
+
+        <!-- 4. PROJECT PERFORMANCE ANALYTICS -->
+        <section id="project-analytics" data-section-cat="project" aria-labelledby="project-analytics-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-light-outline-variant">
+            <div>
+              <h2 id="project-analytics-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Project Performance Analytics</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Status breakdown, milestone completion trends, and active project delivery tracking.</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" id="project-scope-note">Filtered Scope</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+            <!-- Doughnut Chart -->
+            <div class="lg:col-span-5 p-gutter-md rounded-xl bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-label text-label-lg text-light-on-surface">Project Status Distribution</h3>
+                <span class="font-mono text-label-sm text-light-on-surface-variant" id="proj-total-count">8 projects</span>
+              </div>
+              <div class="relative h-64 w-full flex items-center justify-center">
+                <canvas id="chart-project-status" aria-label="Project Status Distribution Doughnut Chart"></canvas>
+              </div>
+            </div>
+
+            <!-- Line/Bar Chart -->
+            <div class="lg:col-span-7 p-gutter-md rounded-xl bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-label text-label-lg text-light-on-surface">Monthly Project Completion Trends</h3>
+                <div class="flex items-center gap-1.5" role="group" aria-label="Project trend chart style">
+                  <button type="button" data-proj-chart-mode="bar" aria-pressed="true" class="proj-chart-toggle px-2.5 py-1 rounded-full font-label text-label-sm bg-light-primary text-light-on-primary">Bar</button>
+                  <button type="button" data-proj-chart-mode="line" aria-pressed="false" class="proj-chart-toggle px-2.5 py-1 rounded-full font-label text-label-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface">Line</button>
+                </div>
+              </div>
+              <div class="relative h-64 w-full">
+                <canvas id="chart-project-trends" aria-label="Monthly Project Completion Trends Chart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project Progress Overview Table -->
+          <div class="flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h3 class="font-label text-label-lg text-light-on-surface">Project Progress Overview</h3>
+              <div class="flex flex-wrap items-center gap-2">
+                <label for="proj-table-status" class="sr-only">Filter projects by status</label>
+                <select id="proj-table-status" class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm text-light-on-surface">
+                  <option value="all">All Statuses</option>
+                  <option value="Active">Active</option>
+                  <option value="Planning">Planning</option>
+                  <option value="On Hold">On Hold</option>
+                  <option value="Completed">Completed</option>
+                  <option value="Cancelled">Cancelled</option>
+                </select>
+                <label for="proj-table-manager" class="sr-only">Filter projects by manager</label>
+                <select id="proj-table-manager" class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm text-light-on-surface">
+                  <option value="all">All Managers</option>
+                  <option value="Meera Nair">Meera Nair</option>
+                  <option value="Ananya Deshmukh">Ananya Deshmukh</option>
+                  <option value="Vikram Kulkarni">Vikram Kulkarni</option>
+                  <option value="Priya Sharma">Priya Sharma</option>
+                </select>
+                <label for="proj-table-sort" class="sr-only">Sort projects</label>
+                <select id="proj-table-sort" class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm text-light-on-surface">
+                  <option value="completion-desc">Completion: High to Low</option>
+                  <option value="completion-asc">Completion: Low to High</option>
+                  <option value="target-asc">Target Date: Soonest</option>
+                  <option value="name-asc">Project Name: A–Z</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto rounded-lg border border-light-outline-variant">
+              <table class="w-full text-left border-collapse min-w-[780px]">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr class="font-label text-label-sm text-light-on-surface-variant">
+                    <th class="py-3 px-4">Project Name</th>
+                    <th class="py-3 px-4">Project Manager</th>
+                    <th class="py-3 px-4">Start Date</th>
+                    <th class="py-3 px-4">Target Completion</th>
+                    <th class="py-3 px-4">Completion %</th>
+                    <th class="py-3 px-4">Status</th>
+                    <th class="py-3 px-4 text-right">Tasks (Done / Total)</th>
+                  </tr>
+                </thead>
+                <tbody id="project-table-body" class="divide-y divide-light-outline-variant font-body text-body-sm"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. VOLUNTEER ANALYTICS -->
+        <section id="volunteer-analytics" data-section-cat="volunteer" aria-labelledby="volunteer-analytics-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-light-outline-variant">
+            <div>
+              <h2 id="volunteer-analytics-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Volunteer Analytics</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Admin-only volunteer engagement, hours contributed, skills mix, and availability. Personal contact details are masked.</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Privacy Protected</span>
+          </div>
+
+          <!-- Volunteer Summary Strip -->
+          <div id="volunteer-stat-strip" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-gutter-sm"></div>
+
+          <!-- Volunteer Visualisations 2x2 -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+            <div class="p-gutter-md rounded-xl bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
+              <h3 class="font-label text-label-lg text-light-on-surface">Volunteer Participation Over Time</h3>
+              <div class="relative h-56 w-full">
+                <canvas id="chart-vol-participation" aria-label="Volunteer Participation Over Time Chart"></canvas>
+              </div>
+            </div>
+            <div class="p-gutter-md rounded-xl bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
+              <h3 class="font-label text-label-lg text-light-on-surface">Volunteer Hours by Project</h3>
+              <div class="relative h-56 w-full">
+                <canvas id="chart-vol-hours-project" aria-label="Volunteer Hours by Project Chart"></canvas>
+              </div>
+            </div>
+            <div class="p-gutter-md rounded-xl bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
+              <h3 class="font-label text-label-lg text-light-on-surface">Volunteer Skills Distribution</h3>
+              <div class="relative h-56 w-full">
+                <canvas id="chart-vol-skills" aria-label="Volunteer Skills Distribution Chart"></canvas>
+              </div>
+            </div>
+            <div class="p-gutter-md rounded-xl bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
+              <h3 class="font-label text-label-lg text-light-on-surface">Volunteer Availability Overview</h3>
+              <div class="relative h-56 w-full">
+                <canvas id="chart-vol-availability" aria-label="Volunteer Availability Overview Chart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Top Contributing Volunteers Table -->
+          <div class="flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-label text-label-lg text-light-on-surface">Top-Contributing Volunteers (Sample Top 6 · Privacy Masked)</h3>
+              <div class="flex items-center gap-2">
+                <label for="vol-status-filter" class="sr-only">Filter volunteers by participation status</label>
+                <select id="vol-status-filter" class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm text-light-on-surface">
+                  <option value="all">All Statuses</option>
+                  <option value="Active">Active</option>
+                  <option value="New">New</option>
+                  <option value="On Leave">On Leave</option>
+                </select>
+              </div>
+            </div>
+            <div class="overflow-x-auto rounded-lg border border-light-outline-variant">
+              <table class="w-full text-left border-collapse min-w-[680px]">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr class="font-label text-label-sm text-light-on-surface-variant">
+                    <th class="py-3 px-4">Volunteer Name</th>
+                    <th class="py-3 px-4">Assigned Projects</th>
+                    <th class="py-3 px-4 text-right">Hours Contributed</th>
+                    <th class="py-3 px-4 text-right">Tasks Completed</th>
+                    <th class="py-3 px-4">Participation Status</th>
+                  </tr>
+                </thead>
+                <tbody id="volunteer-table-body" class="divide-y divide-light-outline-variant font-body text-body-sm"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. RESOURCE UTILISATION ANALYTICS -->
+        <section id="resource-analytics" data-section-cat="resource" aria-labelledby="resource-analytics-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-light-outline-variant">
+            <div>
+              <h2 id="resource-analytics-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Resource Utilisation Analytics</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Analytical summary of resource distribution, category throughput, and utilisation rates (read-only analytics).</p>
+            </div>
+            <a href="../ngo-connect-admin-inventory/NGOAdminInventory.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-light-outline-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container transition-colors">
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">open_in_new</span>
+              <span>Manage Stock in Inventory</span>
+            </a>
+          </div>
+
+          <div id="resource-stat-strip" class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-sm"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+            <div class="p-gutter-md rounded-xl bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
+              <h3 class="font-label text-label-lg text-light-on-surface">Resource Distribution by Category</h3>
+              <div class="relative h-60 w-full">
+                <canvas id="chart-res-category" aria-label="Resource Distribution by Category Chart"></canvas>
+              </div>
+            </div>
+            <div class="p-gutter-md rounded-xl bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
+              <h3 class="font-label text-label-lg text-light-on-surface">Resource Utilisation Trends (Received vs Distributed)</h3>
+              <div class="relative h-60 w-full">
+                <canvas id="chart-res-trends" aria-label="Resource Utilisation Trends Chart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto rounded-lg border border-light-outline-variant">
+            <table class="w-full text-left border-collapse min-w-[700px]">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr class="font-label text-label-sm text-light-on-surface-variant">
+                  <th class="py-3 px-4">Resource Name</th>
+                  <th class="py-3 px-4">Category</th>
+                  <th class="py-3 px-4 text-right">Qty Received</th>
+                  <th class="py-3 px-4 text-right">Qty Distributed</th>
+                  <th class="py-3 px-4 text-right">Current Usable Qty</th>
+                  <th class="py-3 px-4">Utilisation %</th>
+                </tr>
+              </thead>
+              <tbody id="resource-table-body" class="divide-y divide-light-outline-variant font-body text-body-sm"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 7. TEAM & OPERATIONAL PERFORMANCE -->
+        <section id="team-analytics" data-section-cat="team" aria-labelledby="team-analytics-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-light-outline-variant">
+            <div>
+              <h2 id="team-analytics-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Team &amp; Operational Performance</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Task execution velocity, departmental workload balance, and operational bottlenecks.</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Internal Operations</span>
+          </div>
+
+          <div id="team-stat-strip" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-gutter-sm"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+            <div class="lg:col-span-6 p-gutter-md rounded-xl bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
+              <h3 class="font-label text-label-lg text-light-on-surface">Task Completion Trends</h3>
+              <div class="relative h-60 w-full">
+                <canvas id="chart-team-tasks" aria-label="Task Completion Trends Chart"></canvas>
+              </div>
+            </div>
+            <div class="lg:col-span-6 p-gutter-md rounded-xl bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
+              <h3 class="font-label text-label-lg text-light-on-surface">Workload &amp; Performance by Department</h3>
+              <div class="relative h-60 w-full">
+                <canvas id="chart-team-dept" aria-label="Department Workload and Performance Comparison Chart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Operational Bottlenecks -->
+          <div class="flex flex-col gap-3">
+            <h3 class="font-label text-label-lg text-light-on-surface">Recent Operational Bottlenecks (Demo Log)</h3>
+            <div id="bottlenecks-grid" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md"></div>
+          </div>
+        </section>
+
+        <!-- 8. IMPACT & BENEFICIARY ANALYTICS -->
+        <section id="impact-analytics" data-section-cat="impact" aria-labelledby="impact-analytics-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-light-outline-variant">
+            <div>
+              <h2 id="impact-analytics-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Impact &amp; Beneficiary Analytics</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Aggregated community reach summaries. Individual beneficiary identities, addresses, and personal records are never displayed.</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">Recorded vs Verified</span>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-light-surface-container-low border border-light-outline-variant flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">verified_user</span>
+              <p class="font-body text-body-sm text-light-on-surface"><strong>Verification Distinction:</strong> Field-recorded reach reflects coordinator log totals; verified outcomes reflect sample post-audit confirmation counts.</p>
+            </div>
+            <span class="font-mono text-label-sm text-light-on-surface-variant">Demo Baseline</span>
+          </div>
+
+          <div id="impact-stat-strip" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+            <div class="p-gutter-md rounded-xl bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
+              <h3 class="font-label text-label-lg text-light-on-surface">Monthly Beneficiary Reach (Recorded vs Verified)</h3>
+              <div class="relative h-60 w-full">
+                <canvas id="chart-impact-trends" aria-label="Monthly Beneficiary Reach Trends Chart"></canvas>
+              </div>
+            </div>
+            <div class="p-gutter-md rounded-xl bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
+              <h3 class="font-label text-label-lg text-light-on-surface">Project-Wise Impact Comparison</h3>
+              <div class="relative h-60 w-full">
+                <canvas id="chart-impact-projects" aria-label="Project-wise Impact Comparison Chart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Location-wise overview -->
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-label text-label-lg text-light-on-surface">Location-Wise Reach Overview (Regional Clusters)</h3>
+              <span class="font-label text-label-sm text-light-on-surface-variant">Maharashtra Operational Zones</span>
+            </div>
+            <div id="location-reach-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md"></div>
+          </div>
+        </section>
+
+        <!-- 9. INSIGHTS & RECOMMENDATIONS -->
+        <section id="operational-insights" aria-labelledby="insights-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-light-outline-variant">
+            <div>
+              <h2 id="insights-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Operational Insights &amp; Recommendations</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Sample threshold-based observations derived from demo workspace data — illustrative examples only, not live AI or backend analysis.</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">Sample Observations</span>
+          </div>
+
+          <div id="insights-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch"></div>
+        </section>
+
+        <!-- 10. REPORT GENERATION CENTRE -->
+        <section id="generate-reports" aria-labelledby="generate-reports-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-light-outline-variant">
+            <div>
+              <h2 id="generate-reports-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Generate Reports</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Build structured internal operational report previews from the active demo dataset. Exports are simulated in this frontend prototype.</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Prototype Export Mode</span>
+          </div>
+
+          <div id="report-templates-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch"></div>
+        </section>
+
+        <!-- 11. RECENT REPORTS HISTORY -->
+        <section id="reports-history" aria-labelledby="history-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-light-outline-variant">
+            <div>
+              <h2 id="history-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Recent Reports History</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Pre-loaded demo report records and any previews generated during this session.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <label for="history-cat-filter" class="sr-only">Filter report history by category</label>
+              <select id="history-cat-filter" class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm text-light-on-surface">
+                <option value="all">All Categories</option>
+                <option value="Project Performance">Project Performance</option>
+                <option value="Volunteer Activity">Volunteer Activity</option>
+                <option value="Resource Utilisation">Resource Utilisation</option>
+                <option value="Team Performance">Team Performance</option>
+                <option value="Beneficiary Reach">Beneficiary Reach</option>
+                <option value="Organisation Activity">Organisation Activity</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto rounded-lg border border-light-outline-variant">
+            <table class="w-full text-left border-collapse min-w-[780px]">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr class="font-label text-label-sm text-light-on-surface-variant">
+                  <th class="py-3 px-4">Report Name</th>
+                  <th class="py-3 px-4">Category</th>
+                  <th class="py-3 px-4">Reporting Period</th>
+                  <th class="py-3 px-4">Generated By</th>
+                  <th class="py-3 px-4">Generated Date</th>
+                  <th class="py-3 px-4">Status</th>
+                  <th class="py-3 px-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="report-history-body" class="divide-y divide-light-outline-variant font-body text-body-sm"></tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Minimal Footer -->
+      <footer id="footer-support" class="border-t border-light-outline-variant bg-light-surface-container-low px-gutter-lg md:px-10 py-6 mt-auto">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+          <div class="flex items-center gap-2">
+            <span class="font-headline text-title-md text-light-primary">NGO Connect</span>
+            <span class="text-light-outline-variant">·</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">© 2026 NGO Connect. Fictional operational intelligence demo.</span>
+          </div>
+          <nav aria-label="Footer Links" class="flex flex-wrap items-center justify-center gap-4 font-label text-label-sm text-light-on-surface-variant">
+            <a href="../ngo-connect-admin-dashboard/NGOAdminDashboard.html" class="hover:text-light-primary">Overview</a>
+            <a href="../ngo-connect-admin-projects/NGOAdminProjects.html" class="hover:text-light-primary">Projects</a>
+            <a href="../ngo-connect-admin-inventory/NGOAdminInventory.html" class="hover:text-light-primary">Inventory</a>
+          </nav>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- MODAL 1: REPORT PREVIEW MODAL -->
+  <div id="report-preview-modal" hidden role="dialog" aria-modal="true" aria-labelledby="report-preview-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-light-inverse-surface/60">
+    <div class="w-full max-w-3xl max-h-[921px] overflow-y-auto rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-lg p-gutter-lg flex flex-col gap-gutter-md" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-light-outline-variant">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span id="report-preview-status" class="px-2.5 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">Demo Preview</span>
+            <span id="report-preview-org" class="font-label text-label-sm text-light-on-surface-variant">Vidya Setu Foundation</span>
+          </div>
+          <h2 id="report-preview-title" tabindex="-1" class="font-headline text-headline-md text-light-on-surface focus:outline-none">Report Preview</h2>
+          <p id="report-preview-meta" class="font-body text-body-sm text-light-on-surface-variant"></p>
+          <p id="report-preview-mode-note" class="font-label text-label-sm text-light-secondary mt-0.5"></p>
+        </div>
+        <button type="button" data-close-modal="report-preview-modal" aria-label="Close report preview modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center text-light-on-surface shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div id="report-preview-metrics" class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm"></div>
+
+      <div class="p-gutter-md rounded-xl bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
+        <h3 class="font-label text-label-md text-light-on-surface">Visual Breakdown (Prototype Preview)</h3>
+        <div class="relative h-52 w-full">
+          <canvas id="chart-report-preview" aria-label="Report Preview Chart"></canvas>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto rounded-lg border border-light-outline-variant">
+        <table class="w-full text-left border-collapse min-w-[540px]">
+          <thead id="report-preview-thead" class="bg-light-surface-container-low border-b border-light-outline-variant"></thead>
+          <tbody id="report-preview-tbody" class="divide-y divide-light-outline-variant font-body text-body-sm"></tbody>
+        </table>
+      </div>
+
+      <div class="p-3 rounded-lg bg-light-tertiary-container text-light-on-tertiary-container font-body text-body-sm flex items-center gap-2">
+        <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">info</span>
+        <span><strong>Simulated Export Notice:</strong> PDF and CSV downloads are simulated in this frontend prototype. No real backend file is generated.</span>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-light-outline-variant">
+        <button type="button" id="sim-export-csv-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">table_view</span>
+          <span>Export CSV (Simulated)</span>
+        </button>
+        <button type="button" id="sim-export-pdf-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95 transition-opacity">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">picture_as_pdf</span>
+          <span>Download PDF (Simulated)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: INSIGHT DETAIL MODAL -->
+  <div id="insight-detail-modal" hidden role="dialog" aria-modal="true" aria-labelledby="insight-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-light-inverse-surface/60">
+    <div class="w-full max-w-lg max-h-[921px] overflow-y-auto rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-lg p-gutter-lg flex flex-col gap-gutter-md" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-light-outline-variant">
+        <div>
+          <span id="insight-modal-cat" class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Operational Insight</span>
+          <h2 id="insight-modal-title" tabindex="-1" class="font-headline text-headline-md text-light-on-surface mt-1 focus:outline-none">Insight Details</h2>
+        </div>
+        <button type="button" data-close-modal="insight-detail-modal" aria-label="Close insight detail modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center text-light-on-surface shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div id="insight-modal-body" class="flex flex-col gap-3 font-body text-body-sm text-light-on-surface"></div>
+
+      <div class="flex items-center justify-end gap-2 pt-2 border-t border-light-outline-variant">
+        <button type="button" data-close-modal="insight-detail-modal" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95 transition-opacity">Close</button>
+      </div>
+    </div>
+  </div>
+
+<script src="./assets/js/reports-analytics.js"></script>
+
+</body></html>

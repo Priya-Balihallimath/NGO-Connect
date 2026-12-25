@@ -1,0 +1,787 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects — Vidya Setu Foundation — NGO Connect</title>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            accent: '#D6A337',
+            'on-accent': '#271900',
+            success: '#1B4332',
+            'on-success': '#FFFFFF',
+            'light-primary': '#1B4332',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#D8E8DF',
+            'light-on-primary-container': '#0E3727',
+            'light-secondary': '#3F665C',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#E9F0EC',
+            'light-on-secondary-container': '#274E45',
+            'light-tertiary': '#7B5800',
+            'light-on-tertiary': '#FFFFFF',
+            'light-tertiary-container': '#FFEFD7',
+            'light-on-tertiary-container': '#412D00',
+            'light-error': '#BA1A1A',
+            'light-on-error': '#FFFFFF',
+            'light-error-container': '#FFDAD6',
+            'light-on-error-container': '#93000A',
+            'light-background': '#FBF9F4',
+            'light-on-background': '#1B1C19',
+            'light-surface': '#FBF9F4',
+            'light-surface-dim': '#DBDAD5',
+            'light-surface-bright': '#FBF9F4',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#F5F3EE',
+            'light-surface-container': '#F0EEE9',
+            'light-surface-container-high': '#EAE8E3',
+            'light-surface-container-highest': '#E4E2DD',
+            'light-on-surface': '#1B1C19',
+            'light-surface-variant': '#DDE4DE',
+            'light-on-surface-variant': '#414844',
+            'light-outline': '#717973',
+            'light-outline-variant': '#C1C8C2',
+            'light-inverse-surface': '#30312E',
+            'light-inverse-on-surface': '#F2F1EC',
+            'light-inverse-primary': '#A5D0B9',
+            'dark-primary': '#A5D0B9',
+            'dark-on-primary': '#0E3727',
+            'dark-primary-container': '#1B4332',
+            'dark-on-primary-container': '#86AF99',
+            'dark-secondary': '#A6CFC3',
+            'dark-on-secondary': '#0D372F',
+            'dark-secondary-container': '#274E45',
+            'dark-on-secondary-container': '#95BDB2',
+            'dark-tertiary': '#F5BE50',
+            'dark-on-tertiary': '#412D00',
+            'dark-tertiary-container': '#503800',
+            'dark-on-tertiary-container': '#D19E33',
+            'dark-error': '#FFB4AB',
+            'dark-on-error': '#690005',
+            'dark-error-container': '#93000A',
+            'dark-on-error-container': '#FFDAD6',
+            'dark-background': '#131411',
+            'dark-on-background': '#E4E2DD',
+            'dark-surface': '#131411',
+            'dark-surface-dim': '#131411',
+            'dark-surface-bright': '#393936',
+            'dark-surface-container-lowest': '#0E0E0C',
+            'dark-surface-container-low': '#1B1C19',
+            'dark-surface-container': '#1F201D',
+            'dark-surface-container-high': '#2A2A27',
+            'dark-surface-container-highest': '#343532',
+            'dark-on-surface': '#E4E2DD',
+            'dark-surface-variant': '#414844',
+            'dark-on-surface-variant': '#C1C8C2',
+            'dark-outline': '#8B938D',
+            'dark-outline-variant': '#414844',
+            'dark-inverse-surface': '#E4E2DD',
+            'dark-inverse-on-surface': '#30312E',
+            'dark-inverse-primary': '#3F6653'
+          },
+          borderRadius: {
+            sm: '4px',
+            DEFAULT: '8px',
+            md: '12px',
+            lg: '16px',
+            xl: '24px',
+            full: '9999px'
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            section: '64px',
+            'page-margin': '24px'
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'sans-serif'],
+            headline: ['"Cormorant Garamond"', 'sans-serif'],
+            title: ['"Lato"', 'sans-serif'],
+            body: ['"Lato"', 'sans-serif'],
+            label: ['"Lato"', 'sans-serif'],
+            mono: ['"Spline Sans Mono"', 'monospace']
+          },
+          fontSize: {
+            'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+            'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.2px', fontWeight: '600' }],
+            'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+            'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.1px', fontWeight: '700' }],
+            'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+            'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+            'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+            'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+            'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }]
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+            'surface-enter': '200ms',
+            'surface-exit': '150ms'
+          },
+          transitionDelay: {
+            'state-change': '0ms',
+            'surface-enter': '0ms',
+            'surface-exit': '0ms'
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+            'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)'
+          }
+        }
+      }
+    };
+
+    if (typeof module !== 'undefined') {
+      module.exports = globalThis.tailwind.config;
+    }
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lato:wght@400;600;700&family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/common.css">
+</head>
+
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+<div class="min-h-screen flex flex-col">
+
+  <!-- NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-lg md:px-12 h-20 flex items-center justify-between gap-gutter-lg">
+
+      <a href="./public-landing.html" class="flex items-center gap-3 min-w-0 rounded">
+        <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3C7.029 3 3 7.029 3 12C3 16.971 7.029 21 12 21C16.971 21 21 16.971 21 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M8.5 12.5C8.5 10.567 10.067 9 12 9C13.933 9 15.5 10.567 15.5 12.5C15.5 14.433 13.933 16 12 16" stroke="#D6A337" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="17.5" cy="6.5" r="2.25" fill="#D6A337"/>
+          </svg>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-headline text-headline-sm text-light-primary leading-none">NGO Connect</span>
+          <span class="hidden sm:block font-label text-label-sm text-light-on-surface-variant leading-tight">Connecting Generosity with Accountability</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-gutter-lg">
+        <a href="./public-landing.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">Home</a>
+        <a href="./Explore-ngo.html" aria-current="page" class="font-label text-label-lg text-light-primary border-b-2 border-accent pb-0.5">Explore NGOs</a>
+        <a href="./public-landing.html#impact" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">Our Impact</a>
+        <a href="./public-landing.html#collaboration" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">Resource Exchange</a>
+        <a href="./public-landing.html#how-it-works" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">About Us</a>
+      </nav>
+
+      <div class="hidden md:flex items-center gap-gutter-sm shrink-0">
+        <a href="./login.html" class="inline-flex items-center justify-center px-gutter-md py-2.5 rounded-full text-light-primary font-label text-label-lg hover:bg-light-secondary-container">
+          Login
+        </a>
+        <a href="./Ngo-register.html" class="inline-flex items-center justify-center px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:bg-light-on-primary-container">
+          Join as NGO
+        </a>
+      </div>
+
+      <button id="mobile-menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+      </button>
+    </div>
+
+    <div id="mobile-menu" hidden class="lg:hidden border-t border-light-outline-variant bg-light-surface-container-low px-gutter-lg py-gutter-lg">
+      <nav aria-label="Mobile Navigation" class="flex flex-col gap-gutter-md mb-gutter-lg">
+        <a href="./public-landing.html" class="font-label text-label-lg text-light-on-surface-variant">Home</a>
+        <a href="./Explore-ngo.html" aria-current="page" class="font-label text-label-lg text-light-primary">Explore NGOs</a>
+        <a href="./public-landing.html#impact" class="font-label text-label-lg text-light-on-surface-variant">Our Impact</a>
+        <a href="./public-landing.html#collaboration" class="font-label text-label-lg text-light-on-surface-variant">Resource Exchange</a>
+        <a href="./public-landing.html#how-it-works" class="font-label text-label-lg text-light-on-surface-variant">About Us</a>
+      </nav>
+      <div class="flex flex-col sm:flex-row gap-gutter-sm">
+        <a href="./login.html" class="inline-flex items-center justify-center px-gutter-md py-2.5 rounded-full border border-light-outline-variant text-light-primary font-label text-label-lg">Login</a>
+        <a href="./Ngo-register.html" class="inline-flex items-center justify-center px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">Join as NGO</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- NGO HEADER -->
+    <section class="relative bg-light-primary border-b border-light-outline-variant overflow-hidden">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrC0g6o3AlrtEo4OhAxEerfNYd4VIVogXluXZF_-d-Qk8g2wmY2VPOWONJs8jFJYxQaPHwFfCxGz7WawUL96Oob1EpbdnQ-yQJD3qwRfhYLWD7mIcwKiIpSE_ZytEbcnZG6t8NAWtcEr69n2OfaLLby7VqNPkQV5s2_BZieHfHMCWwGP7a9OsBAJ76DfZISovcQ9wN085gKOKC7-ZOeLLizDxgo86Cw_7YOMD20o5_t4EFbqUNGjYyYiwLRsHtZXIw" alt="Students and mentors at Vidya Setu Foundation" class="absolute inset-0 w-full h-full object-cover opacity-25">
+      <div class="absolute inset-0 bg-gradient-to-r from-light-on-primary-container via-light-primary/90 to-light-primary/80" aria-hidden="true"></div>
+
+      <div class="relative max-w-7xl mx-auto px-gutter-lg md:px-12 py-10 md:py-12 flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <a href="./ngo-profile.html" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-md shadow-sm">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_back</span>
+            Back to NGO Profile
+          </a>
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container border border-accent font-label text-label-md shadow-sm">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">info</span>
+            Sample Profile · Illustrative Data
+          </span>
+        </div>
+
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-lg">
+          <div class="flex items-start gap-gutter-md">
+            <div class="w-16 h-16 rounded-xl bg-light-surface-container-lowest text-light-primary font-headline text-headline-md flex items-center justify-center shrink-0 shadow-sm" aria-hidden="true">VS</div>
+            <div class="flex flex-col gap-1.5">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span class="font-headline text-headline-md text-light-on-primary">Vidya Setu Foundation</span>
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-on-primary-container border border-accent text-light-on-primary font-label text-label-sm">
+                  <span class="material-symbols-outlined text-label-md text-accent" aria-hidden="true">verified</span>
+                  Verified NGO (Sample)
+                </span>
+              </div>
+              <p class="font-label text-label-md text-light-primary-container flex items-center gap-1">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">location_on</span>
+                Bengaluru, Karnataka
+              </p>
+              <p class="font-body text-body-md text-light-primary-container max-w-2xl">
+                Empowering first-generation learners and rural schoolchildren with foundational literacy, digital classrooms, and community-led learning centres.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+            <a href="./ngo-profile.html#donate" class="inline-flex items-center justify-center gap-1.5 px-gutter-xl py-3 rounded-full bg-accent text-on-accent font-label text-label-lg shadow-sm">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">volunteer_activism</span>
+              Donate to NGO
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECT INTRODUCTION -->
+    <section class="py-12 md:py-14 bg-light-surface-container-low border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg md:px-12 flex flex-col gap-gutter-xl">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
+          <div class="max-w-2xl">
+            <span class="font-label text-label-md uppercase tracking-wider text-light-secondary">Project Portfolio · Illustrative Figures</span>
+            <h1 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface mt-1 text-balance">Projects That Create Lasting Change</h1>
+            <p class="font-body text-body-lg text-light-on-surface-variant mt-2 text-pretty">
+              Vidya Setu Foundation translates its mission into focused, measurable field projects—each with transparent budgets, clear timelines, and local community leadership.
+            </p>
+          </div>
+          <span class="font-label text-label-sm px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant self-start lg:self-auto">All figures are illustrative sample data</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <article class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col gap-1">
+            <span class="font-label text-label-md text-light-on-surface-variant">Total Projects</span>
+            <p class="font-mono text-display-md-mobile md:text-display-md text-light-primary tabular-nums">6</p>
+          </article>
+          <article class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col gap-1">
+            <span class="font-label text-label-md text-light-on-surface-variant">Active Projects</span>
+            <p class="font-mono text-display-md-mobile md:text-display-md text-light-primary tabular-nums">3</p>
+          </article>
+          <article class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col gap-1">
+            <span class="font-label text-label-md text-light-on-surface-variant">Completed Projects</span>
+            <p class="font-mono text-display-md-mobile md:text-display-md text-light-primary tabular-nums">2</p>
+          </article>
+          <article class="p-gutter-lg rounded-xl bg-light-secondary-container border border-light-outline-variant shadow-sm flex flex-col gap-1">
+            <span class="font-label text-label-md text-light-on-secondary-container">Total Funds Raised</span>
+            <p class="font-mono text-headline-lg-mobile md:text-headline-lg text-light-primary tabular-nums">₹34,60,000</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEARCH AND FILTERS -->
+    <section class="py-12 md:py-16">
+      <div class="max-w-7xl mx-auto px-gutter-lg md:px-12 flex flex-col gap-gutter-xl">
+
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-gutter-md items-end">
+
+            <div class="lg:col-span-4 flex flex-col gap-1.5">
+              <label for="project-search" class="font-label text-label-md text-light-on-surface">Search Projects</label>
+              <div class="relative">
+                <span class="material-symbols-outlined text-light-on-surface-variant text-title-md absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+                <input id="project-search" type="search" placeholder="Search by name, district, or keyword..." class="w-full pl-9 pr-3 py-2.5 rounded-lg border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+            </div>
+
+            <div class="lg:col-span-2 flex flex-col gap-1.5">
+              <label for="filter-category" class="font-label text-label-md text-light-on-surface">Category</label>
+              <select id="filter-category" class="w-full py-2.5 px-3 rounded-lg border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface">
+                <option value="">All Categories</option>
+                <option value="Education">Education</option>
+                <option value="Digital Literacy">Digital Literacy</option>
+                <option value="Child Welfare">Child Welfare</option>
+                <option value="Rural Development">Rural Development</option>
+              </select>
+            </div>
+
+            <div class="lg:col-span-2 flex flex-col gap-1.5">
+              <label for="filter-status" class="font-label text-label-md text-light-on-surface">Status</label>
+              <select id="filter-status" class="w-full py-2.5 px-3 rounded-lg border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface">
+                <option value="">All Statuses</option>
+                <option value="Active">Active</option>
+                <option value="Completed">Completed</option>
+                <option value="Upcoming">Upcoming</option>
+              </select>
+            </div>
+
+            <div class="lg:col-span-2 flex flex-col gap-1.5">
+              <label for="filter-funding" class="font-label text-label-md text-light-on-surface">Funding Status</label>
+              <select id="filter-funding" class="w-full py-2.5 px-3 rounded-lg border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface">
+                <option value="">All Funding</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Fully Funded">Fully Funded</option>
+                <option value="Opening Soon">Opening Soon</option>
+              </select>
+            </div>
+
+            <div class="lg:col-span-2 flex flex-col gap-1.5">
+              <label for="sort-projects" class="font-label text-label-md text-light-on-surface">Sort By</label>
+              <select id="sort-projects" class="w-full py-2.5 px-3 rounded-lg border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface">
+                <option value="newest">Newest</option>
+                <option value="most-funded">Most Funded</option>
+                <option value="closing-soon">Closing Soon</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="pt-gutter-sm border-t border-light-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+            <p id="projects-count" class="font-title text-title-md text-light-primary">Showing 6 of 6 illustrative projects</p>
+            <button id="clear-filters-btn" type="button" class="inline-flex items-center gap-1.5 self-start sm:self-auto px-3.5 py-1.5 rounded-full border border-light-outline-variant text-light-primary font-label text-label-md hover:bg-light-secondary-container">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">filter_alt_off</span>
+              Clear Filters
+            </button>
+          </div>
+        </div>
+
+        <!-- STATUS FILTER BUTTONS -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-sm" role="group" aria-label="Filter by project status">
+
+          <button type="button" data-status-pill="Active" aria-pressed="false" class="status-pill text-left p-gutter-md rounded-xl bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary flex items-center justify-between gap-3">
+            <div>
+              <p class="font-title text-title-md text-light-primary">Active Projects (3)</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Open &amp; accepting contributions</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm shrink-0">Active</span>
+          </button>
+
+          <button type="button" data-status-pill="Completed" aria-pressed="false" class="status-pill text-left p-gutter-md rounded-xl bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary flex items-center justify-between gap-3">
+            <div>
+              <p class="font-title text-title-md text-light-on-surface">Completed Projects (2)</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Outcomes published · Donations closed</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm shrink-0">Completed</span>
+          </button>
+
+          <button type="button" data-status-pill="Upcoming" aria-pressed="false" class="status-pill text-left p-gutter-md rounded-xl bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary flex items-center justify-between gap-3">
+            <div>
+              <p class="font-title text-title-md text-light-on-surface">Upcoming Projects (1)</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Awaiting launch · Partner inquiries open</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm shrink-0">Upcoming</span>
+          </button>
+        </div>
+
+        <!-- PROJECT GRID -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+
+          <!-- PROJECT 1 -->
+          <article class="project-card h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-hidden flex flex-col" data-project-id="digital-learning-rural-students" data-category="Digital Literacy" data-status="Active" data-funding="In Progress" data-raised="840000" data-date="20261101" data-closing-date="2026-12-31" data-keywords="digital learning rural students ramanagara tablets stem solar">
+            <div class="relative aspect-video bg-light-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBTl5-6Q44Rnpjv7nOLLVKuF5BVgtKmbTPCwIorVp5JbA9PScOkPuyW1Z3D_9HaN_0tX9cG1r_Ca2BcO_8JadXSAYFacu1X6geE_D7m18gMwUT69DBLSMdafC7cO_v2bVS-Dca9Q9mLmwGud3CiQgr24Hx56oLD8JO9iKrcE9EgWSAhE7MR3Qfk1SAiELaxTZj07kqVzhrZ8QqzrL9-h0M8tXnPj0nKKzynnWt75mirBvNSkwgU-szIt8zeeKOcWc6Fvw" alt="Students using digital tablets in Ramanagara" class="w-full h-full object-cover">
+              <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm shadow-sm">Active</span>
+            </div>
+            <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Digital Literacy</span>
+                  <span class="font-label text-label-sm text-light-on-surface-variant">Ramanagara</span>
+                </div>
+                <h2 class="font-headline text-headline-sm text-light-on-surface">Digital Learning for Rural Students</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant">Equipping 6 rural government schools with solar-charged tablet kits and offline bilingual STEM modules.</p>
+                <p class="font-mono text-label-sm text-light-on-surface-variant">Jan 2026 – Dec 2026 · Illustrative</p>
+              </div>
+              <div class="flex flex-col gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-label text-label-sm text-light-on-surface-variant">Illustrative (70%)</span>
+                    <span class="font-mono text-mono-md text-light-primary tabular-nums">₹8,40,000 / ₹12,00,000</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100">
+                    <div class="h-full rounded-full bg-light-primary w-[70%]"></div>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-gutter-sm">
+                  <a href="../ngo-connect-project-detail/ProjectDetail.html?project=digital-learning-rural-students" class="inline-flex items-center justify-center px-3 py-2.5 rounded-full border border-light-outline-variant text-light-primary font-label text-label-md hover:bg-light-secondary-container">View Project</a>
+                  <a href="./ngo-profile.html#donate" class="inline-flex items-center justify-center px-3 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Support Project</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 2 -->
+          <article class="project-card h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-hidden flex flex-col" data-project-id="education-for-every-child" data-category="Education" data-status="Active" data-funding="In Progress" data-raised="656000" data-date="20261015" data-closing-date="2026-11-30" data-keywords="education every child bengaluru bridge schooling migrant scholarships">
+            <div class="relative aspect-video bg-light-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC0g6o3AlrtEo4OhAxEerfNYd4VIVogXluXZF_-d-Qk8g2wmY2VPOWONJs8jFJYxQaPHwFfCxGz7WawUL96Oob1EpbdnQ-yQJD3qwRfhYLWD7mIcwKiIpSE_ZytEbcnZG6t8NAWtcEr69n2OfaLLby7VqNPkQV5s2_BZieHfHMCWwGP7a9OsBAJ76DfZISovcQ9wN085gKOKC7-ZOeLLizDxgo86Cw_7YOMD20o5_t4EFbqUNGjYyYiwLRsHtZXIw" alt="Children learning in bridge classroom in Bengaluru" class="w-full h-full object-cover">
+              <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm shadow-sm">Active</span>
+            </div>
+            <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Education</span>
+                  <span class="font-label text-label-sm text-light-on-surface-variant">Bengaluru</span>
+                </div>
+                <h2 class="font-headline text-headline-sm text-light-on-surface">Education for Every Child</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant">Bridge schooling scholarships, uniforms, and learning kits for children of seasonal migrant workers.</p>
+                <p class="font-mono text-label-sm text-light-on-surface-variant">Feb 2026 – Nov 2026 · Illustrative</p>
+              </div>
+              <div class="flex flex-col gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-label text-label-sm text-light-on-surface-variant">Illustrative (82%)</span>
+                    <span class="font-mono text-mono-md text-light-primary tabular-nums">₹6,56,000 / ₹8,00,000</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden" role="progressbar" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100">
+                    <div class="h-full rounded-full bg-light-primary w-[82%]"></div>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-gutter-sm">
+                  <a href="../ngo-connect-project-detail/ProjectDetail.html?project=education-for-every-child" class="inline-flex items-center justify-center px-3 py-2.5 rounded-full border border-light-outline-variant text-light-primary font-label text-label-md hover:bg-light-secondary-container">View Project</a>
+                  <a href="./ngo-profile.html#donate" class="inline-flex items-center justify-center px-3 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Support Project</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 3 -->
+          <article class="project-card h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-hidden flex flex-col" data-project-id="community-learning-centres" data-category="Rural Development" data-status="Active" data-funding="In Progress" data-raised="580000" data-date="20261118" data-closing-date="2027-01-31" data-keywords="community learning centres mandya evening study libraries mentors">
+            <div class="relative aspect-video bg-light-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBMhLvA0w4Cig-L9xd0XqzXUuMOtvMSYwtnX30-TEyMU8N-rNQgHC_MnSDGVzCAHl7zLvgv4gnZu62JK_xhAnSxnh4bklXZru073J6gk8e_38BZDEPNr1WvjBZP6SRlslw_6aQwpSJITtuAfGjJDZWvkLhJAzaI25H5GHl3N3OBwOmJmhjnA3oPjCpOxt-Qy3DU5D8TWQjDDIqpgg-tP2LkLHPpJqI4Tx1FAd-7sqA3YUbiLYkxSZi7jVyKH6nvJWtz2Q" alt="Community learning centre in Mandya" class="w-full h-full object-cover">
+              <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm shadow-sm">Active</span>
+            </div>
+            <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Rural Development</span>
+                  <span class="font-label text-label-sm text-light-on-surface-variant">Mandya</span>
+                </div>
+                <h2 class="font-headline text-headline-sm text-light-on-surface">Community Learning Centres</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant">Setting up 4 evening study rooms with bilingual libraries and trained local youth mentors.</p>
+                <p class="font-mono text-label-sm text-light-on-surface-variant">Mar 2026 – Jan 2027 · Illustrative</p>
+              </div>
+              <div class="flex flex-col gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-label text-label-sm text-light-on-surface-variant">Illustrative (58%)</span>
+                    <span class="font-mono text-mono-md text-light-primary tabular-nums">₹5,80,000 / ₹10,00,000</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden" role="progressbar" aria-valuenow="58" aria-valuemin="0" aria-valuemax="100">
+                    <div class="h-full rounded-full bg-accent w-[58%]"></div>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-gutter-sm">
+                  <a href="../ngo-connect-project-detail/ProjectDetail.html?project=community-learning-centres" class="inline-flex items-center justify-center px-3 py-2.5 rounded-full border border-light-outline-variant text-light-primary font-label text-label-md hover:bg-light-secondary-container">View Project</a>
+                  <a href="./ngo-profile.html#donate" class="inline-flex items-center justify-center px-3 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Support Project</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 4 -->
+          <article class="project-card h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-hidden flex flex-col" data-project-id="girls-digital-literacy" data-category="Digital Literacy" data-status="Completed" data-funding="Fully Funded" data-raised="620000" data-date="20260710" data-closing-date="2026-05-31" data-keywords="girls digital literacy programme bengaluru coding tablets">
+            <div class="relative aspect-video bg-light-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAy8mq6kZiam2YFoXuAeXLoch3uTpUKcuoBNt76Id4kfn0q3p9JhrgFMjn6SgV-QD6QsK0ImpsnhyQfE5VtAFNrPDceZOhONR4j9mIRcur-OiRe7Qa2YR_FIxllWDqAt_83I_1n_lyArG5oj3QGgNqleHzncFK_sO6rGVUdKYuktIVVcfTG-fEmplsoiVHVVVc6Dybok8ZzHFM_QGMvYrBXKAsFmXP-QJzIp0MQM9h3ybAyLuBvNP51juM4oHTEsw" alt="Girls participating in digital literacy workshop in Bengaluru" class="w-full h-full object-cover">
+              <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm shadow-sm">Completed</span>
+            </div>
+            <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Digital Literacy</span>
+                  <span class="font-label text-label-sm text-light-on-surface-variant">Bengaluru</span>
+                </div>
+                <h2 class="font-headline text-headline-sm text-light-on-surface">Girls' Digital Literacy Programme</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant">Trained 420 adolescent girls in practical computing, online safety, and foundational coding skills.</p>
+                <p class="font-mono text-label-sm text-light-on-surface-variant">Jun 2025 – May 2026 · Illustrative</p>
+              </div>
+              <div class="flex flex-col gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-label text-label-sm text-light-on-surface-variant">Illustrative (100%)</span>
+                    <span class="font-mono text-mono-md text-light-primary tabular-nums">₹6,20,000 / ₹6,20,000</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
+                    <div class="h-full rounded-full bg-light-primary w-full"></div>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-gutter-sm">
+                  <a href="../ngo-connect-project-detail/ProjectDetail.html?project=girls-digital-literacy" class="inline-flex items-center justify-center px-3 py-2.5 rounded-full border border-light-outline-variant text-light-primary font-label text-label-md hover:bg-light-secondary-container">View Project</a>
+                  <a href="./ngo-profile.html#transparency" class="inline-flex items-center justify-center px-3 py-2.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">Published Outcomes</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 5 -->
+          <article class="project-card h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-hidden flex flex-col" data-project-id="school-infrastructure-improvement" data-category="Education" data-status="Completed" data-funding="Fully Funded" data-raised="764000" data-date="20260520" data-closing-date="2026-03-31" data-keywords="school infrastructure improvement ramanagara classrooms sanitation">
+            <div class="relative aspect-video bg-light-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA8YUeYSZTLaS5x-6dMAYaEo0v-BQFOz6OjVPnw-AFScjT7nY0kt5RMcN21dlxYwRxgT3L_dnKC0uuAWGoA5AUZb4dRDDvcOd6LU5yMcWtc0jmEus_p0YbN6syPg9rbbe70JX6yIVzagK7qOZgfnpcKLPgqlDO-ZcD5txbF69HI8OMKNLK3GaoSQn08RgMoxJ-w3U03Ux1AWHRPoB5FeKRakHXc2QwPw7QBbx3LLv1q9EWRo9mmMAGwg9cTdmGzbKA" alt="Upgraded community school classrooms in Ramanagara" class="w-full h-full object-cover">
+              <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm shadow-sm">Completed</span>
+            </div>
+            <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Education</span>
+                  <span class="font-label text-label-sm text-light-on-surface-variant">Ramanagara</span>
+                </div>
+                <h2 class="font-headline text-headline-sm text-light-on-surface">School Infrastructure Improvement</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant">Renovated 8 primary school classrooms with clean drinking water stations, desks, and solar lighting.</p>
+                <p class="font-mono text-label-sm text-light-on-surface-variant">Apr 2025 – Mar 2026 · Illustrative</p>
+              </div>
+              <div class="flex flex-col gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-label text-label-sm text-light-on-surface-variant">Illustrative (100%)</span>
+                    <span class="font-mono text-mono-md text-light-primary tabular-nums">₹7,64,000 / ₹7,64,000</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
+                    <div class="h-full rounded-full bg-light-primary w-full"></div>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-gutter-sm">
+                  <a href="../ngo-connect-project-detail/ProjectDetail.html?project=school-infrastructure-improvement" class="inline-flex items-center justify-center px-3 py-2.5 rounded-full border border-light-outline-variant text-light-primary font-label text-label-md hover:bg-light-secondary-container">View Project</a>
+                  <a href="./ngo-profile.html#transparency" class="inline-flex items-center justify-center px-3 py-2.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">Published Outcomes</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 6 -->
+          <article class="project-card h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-hidden flex flex-col" data-project-id="rural-teacher-development" data-category="Rural Development" data-status="Upcoming" data-funding="Opening Soon" data-raised="0" data-date="20261210" data-closing-date="2027-12-31" data-keywords="rural teacher development initiative mandya tumakuru training upcoming">
+            <div class="relative aspect-video bg-light-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC0GYcJhJQUJ52HJJANIrPJ31ko_xbu6-ZjAgW_aNESxJWAKQcXeXRokWAGOyYnPCbfmivgqr5wRfunfwHjk4a7yPVapkI5xs8FlypwM4fhmN-RfW5Nce89Iv7mJRl9YaloYGwX_fIQdxdAT7I_D5tbhpUIu3fkUyDKs37GcWKq5JtGtmTWzeo5Kru2BQ033TDGCRl_8IC41wAnXDzGcOOGpCvAFHX4VJISKItiyzGRK6CbLQtul9m-S3J2ZUCIPGHvdLN9" alt="Educators preparing teaching kits for rural teacher development" class="w-full h-full object-cover">
+              <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm shadow-sm">Upcoming</span>
+            </div>
+            <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Rural Development</span>
+                  <span class="font-label text-label-sm text-light-on-surface-variant">Mandya &amp; Tumakuru</span>
+                </div>
+                <h2 class="font-headline text-headline-sm text-light-on-surface">Rural Teacher Development Initiative</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant">Upcoming fellowship equipping 60 rural school educators with activity-based pedagogy and digital tools.</p>
+                <p class="font-mono text-label-sm text-light-on-surface-variant">Jan 2027 – Dec 2027 · Illustrative</p>
+              </div>
+              <div class="flex flex-col gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-label text-label-sm text-light-on-surface-variant">Opening Soon (0%)</span>
+                    <span class="font-mono text-mono-md text-light-primary tabular-nums">₹0 / ₹15,00,000</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                    <div class="h-full rounded-full bg-accent w-0"></div>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-gutter-sm">
+                  <a href="../ngo-connect-project-detail/ProjectDetail.html?project=rural-teacher-development" class="inline-flex items-center justify-center px-3 py-2.5 rounded-full border border-light-outline-variant text-light-primary font-label text-label-md hover:bg-light-secondary-container">View Project</a>
+                  <a href="./ngo-profile.html#contact" class="inline-flex items-center justify-center px-3 py-2.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">Enquire About Project</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- EMPTY STATE -->
+        <div id="projects-empty" hidden class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-12 text-center flex flex-col items-center gap-gutter-md">
+          <span class="w-12 h-12 rounded-full bg-light-secondary-container text-light-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">search_off</span>
+          </span>
+          <h3 class="font-headline text-headline-md text-light-on-surface">No matching projects found</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant max-w-md">Try adjusting your search keyword, category, status, or funding filter.</p>
+          <button id="empty-clear-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">Clear Filters</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- IMPACT HIGHLIGHTS -->
+    <section class="py-12 md:py-16 bg-light-surface-container-low border-t border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg md:px-12 flex flex-col gap-gutter-xl">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm">
+          <div>
+            <span class="font-label text-label-md uppercase tracking-wider text-light-secondary">Cumulative Reach · Illustrative Sample Data</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface mt-1">Impact Highlights</h2>
+          </div>
+          <span class="font-label text-label-sm px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant self-start sm:self-auto">Illustrative sample metrics</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+          <article class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col gap-2">
+            <span class="material-symbols-outlined text-light-primary text-headline-md" aria-hidden="true">school</span>
+            <p class="font-mono text-display-md-mobile md:text-display-md text-light-primary tabular-nums">1,420+</p>
+            <h3 class="font-title text-title-md text-light-on-surface">Students Reached</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Illustrative learners enrolled across projects</p>
+          </article>
+          <article class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col gap-2">
+            <span class="material-symbols-outlined text-light-primary text-headline-md" aria-hidden="true">menu_book</span>
+            <p class="font-mono text-display-md-mobile md:text-display-md text-light-primary tabular-nums">18</p>
+            <h3 class="font-title text-title-md text-light-on-surface">Learning Centres Established</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Illustrative community study spaces</p>
+          </article>
+          <article class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col gap-2">
+            <span class="material-symbols-outlined text-light-tertiary text-headline-md" aria-hidden="true">volunteer_activism</span>
+            <p class="font-mono text-display-md-mobile md:text-display-md text-light-primary tabular-nums">85</p>
+            <h3 class="font-title text-title-md text-light-on-surface">Volunteers Involved</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Illustrative mentors and educators</p>
+          </article>
+          <article class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col gap-2">
+            <span class="material-symbols-outlined text-light-primary text-headline-md" aria-hidden="true">location_city</span>
+            <p class="font-mono text-display-md-mobile md:text-display-md text-light-primary tabular-nums">12</p>
+            <h3 class="font-title text-title-md text-light-on-surface">Communities Supported</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Illustrative rural and urban clusters</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANSPARENCY PREVIEW -->
+    <section class="py-12 md:py-16 border-t border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg md:px-12 flex flex-col gap-gutter-xl">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+          <div>
+            <span class="font-label text-label-md uppercase tracking-wider text-light-secondary">Project-Level Financial Summary · Illustrative</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface mt-1">Transparency Preview</h2>
+          </div>
+          <a href="./ngo-profile.html#transparency" class="inline-flex items-center gap-1.5 self-start sm:self-auto px-4 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-primary font-label text-label-md hover:bg-light-secondary-container">
+            View Financial Details
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <div class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col gap-1">
+            <span class="font-label text-label-md text-light-on-surface-variant">Funds Received</span>
+            <p class="font-mono text-headline-md text-light-primary tabular-nums">₹34,60,000</p>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Illustrative total inflows</span>
+          </div>
+          <div class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col gap-1">
+            <span class="font-label text-label-md text-light-on-surface-variant">Funds Allocated</span>
+            <p class="font-mono text-headline-md text-light-primary tabular-nums">₹30,80,000</p>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Illustrative assigned budgets</span>
+          </div>
+          <div class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col gap-1">
+            <span class="font-label text-label-md text-light-on-surface-variant">Actual Expenditure</span>
+            <p class="font-mono text-headline-md text-light-primary tabular-nums">₹26,45,000</p>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Illustrative recorded disbursements</span>
+          </div>
+          <div class="p-gutter-lg rounded-xl bg-light-secondary-container border border-light-outline-variant shadow-sm flex flex-col gap-1">
+            <span class="font-label text-label-md text-light-on-secondary-container">Remaining Balance</span>
+            <p class="font-mono text-headline-md text-light-primary tabular-nums">₹8,15,000</p>
+            <span class="font-body text-body-sm text-light-on-secondary-container">Illustrative unspent balance</span>
+          </div>
+        </div>
+
+        <p class="font-body text-body-sm text-light-on-surface-variant">
+          Illustrative summary across separate project records (₹8,40,000 + ₹6,56,000 + ₹5,80,000 + ₹6,20,000 + ₹7,64,000 = ₹34,60,000). In production, totals are computed directly from verified project donation records to prevent double-counting.
+        </p>
+      </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="py-12 md:py-16 bg-light-surface-container-low border-t border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg md:px-12">
+        <div class="rounded-xl bg-light-primary text-light-on-primary p-8 md:p-14 shadow-md flex flex-col items-center text-center gap-gutter-lg">
+          <h2 class="font-display text-display-md-mobile md:text-display-md text-light-on-primary text-balance max-w-2xl">Every Project Begins With Someone Who Cares.</h2>
+          <p class="font-body text-body-lg text-light-primary-container max-w-xl">
+            Contribute directly to an active initiative or discover more verified organisations creating measurable change across India.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-gutter-md">
+            <a href="./ngo-profile.html#donate" class="inline-flex items-center justify-center gap-2 px-gutter-xl py-3.5 rounded-full bg-accent text-on-accent font-label text-label-lg shadow-sm">Support a Project</a>
+            <a href="./Explore-ngo.html" class="inline-flex items-center justify-center gap-2 px-gutter-xl py-3.5 rounded-full bg-light-on-primary text-light-primary font-label text-label-lg">Explore More NGOs</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-light-surface-container border-t border-light-outline-variant py-12">
+    <div class="max-w-7xl mx-auto px-gutter-lg md:px-12 flex flex-col gap-gutter-xl">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-start">
+
+        <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3C7.029 3 3 7.029 3 12C3 16.971 7.029 21 12 21C16.971 21 21 16.971 21 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M8.5 12.5C8.5 10.567 10.067 9 12 9C13.933 9 15.5 10.567 15.5 12.5C15.5 14.433 13.933 16 12 16" stroke="#D6A337" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="17.5" cy="6.5" r="2.25" fill="#D6A337"/>
+              </svg>
+            </div>
+            <span class="font-headline text-headline-sm text-light-primary">NGO Connect</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant max-w-sm">
+            Connecting Generosity with Accountability. A unified civic ecosystem for verified social impact.
+          </p>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-md text-light-on-surface">Quick Links</h3>
+          <nav aria-label="Footer Links" class="grid grid-cols-2 gap-y-gutter-sm gap-x-gutter-md">
+            <a href="./Explore-ngo.html" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Explore NGOs</a>
+            <a href="./public-landing.html#collaboration" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Resource Exchange</a>
+            <a href="./public-landing.html#how-it-works" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">About Us</a>
+            <a href="./ngo-profile.html#contact" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Contact</a>
+            <a href="#privacy" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Privacy Policy</a>
+            <a href="#terms" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Terms &amp; Conditions</a>
+          </nav>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-md text-light-on-surface">Connect</h3>
+          <div class="flex items-center gap-gutter-sm">
+            <a href="#linkedin" aria-label="NGO Connect on LinkedIn" class="w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:text-light-primary flex items-center justify-center">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a href="#x" aria-label="NGO Connect on X" class="w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:text-light-primary flex items-center justify-center">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="#instagram" aria-label="NGO Connect on Instagram" class="w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:text-light-primary flex items-center justify-center">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="#youtube" aria-label="NGO Connect on YouTube" class="w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:text-light-primary flex items-center justify-center">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-gutter-lg border-t border-light-outline-variant flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+        <p class="font-body text-body-sm text-light-on-surface-variant">© 2026 NGO Connect. All rights reserved.</p>
+        <p class="font-body text-body-sm text-light-on-surface-variant">Public Transparency &amp; Collaboration Platform</p>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script src="./assets/js/vidya-setu-projects.js" defer></script>
+</body>
+</html>

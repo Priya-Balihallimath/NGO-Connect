@@ -1,0 +1,1096 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Financial Management &amp; Fund Allocation — NGO Connect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D6A337',
+        'on-accent': '#271900',
+        'success': '#1B4332',
+        'on-success': '#FFFFFF',
+        'light-primary': '#1B4332',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D8E8DF',
+        'light-on-primary-container': '#0E3727',
+        'light-secondary': '#3F665C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E9F0EC',
+        'light-on-secondary-container': '#274E45',
+        'light-tertiary': '#7B5800',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEFD7',
+        'light-on-tertiary-container': '#412D00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F4',
+        'light-on-background': '#1B1C19',
+        'light-surface': '#FBF9F4',
+        'light-surface-dim': '#DBDAD5',
+        'light-surface-bright': '#FBF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EE',
+        'light-surface-container': '#F0EEE9',
+        'light-surface-container-high': '#EAE8E3',
+        'light-surface-container-highest': '#E4E2DD',
+        'light-on-surface': '#1B1C19',
+        'light-surface-variant': '#DDE4DE',
+        'light-on-surface-variant': '#414844',
+        'light-outline': '#717973',
+        'light-outline-variant': '#C1C8C2',
+        'light-inverse-surface': '#30312E',
+        'light-inverse-on-surface': '#F2F1EC',
+        'light-inverse-primary': '#A5D0B9',
+        'dark-primary': '#A5D0B9',
+        'dark-on-primary': '#0E3727',
+        'dark-primary-container': '#1B4332',
+        'dark-on-primary-container': '#86AF99',
+        'dark-secondary': '#A6CFC3',
+        'dark-on-secondary': '#0D372F',
+        'dark-secondary-container': '#274E45',
+        'dark-on-secondary-container': '#95BDB2',
+        'dark-tertiary': '#F5BE50',
+        'dark-on-tertiary': '#412D00',
+        'dark-tertiary-container': '#503800',
+        'dark-on-tertiary-container': '#D19E33',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131411',
+        'dark-on-background': '#E4E2DD',
+        'dark-surface': '#131411',
+        'dark-surface-dim': '#131411',
+        'dark-surface-bright': '#393936',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1B1C19',
+        'dark-surface-container': '#1F201D',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-surface-container-highest': '#343532',
+        'dark-on-surface': '#E4E2DD',
+        'dark-surface-variant': '#414844',
+        'dark-on-surface-variant': '#C1C8C2',
+        'dark-outline': '#8B938D',
+        'dark-outline-variant': '#414844',
+        'dark-inverse-surface': '#E4E2DD',
+        'dark-inverse-on-surface': '#30312E',
+        'dark-inverse-primary': '#3F6653',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=Lato:wght@400;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/common.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-light-inverse-surface/60 lg:hidden"></div>
+
+    <!-- NGO ADMIN LEFT SIDEBAR -->
+    <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-light-surface-container-low border-r border-light-outline-variant flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static lg:min-h-[1024px] transition-transform duration-surface-enter ease-surface-enter shrink-0" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-md p-gutter-lg">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between gap-2">
+          <a href="../ngo-connect-landing/NGOConnectLanding.html" class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3C7.029 3 3 7.029 3 12C3 16.971 7.029 21 12 21C16.971 21 21 16.971 21 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                <path d="M8.5 12.5C8.5 10.567 10.067 9 12 9C13.933 9 15.5 10.567 15.5 12.5C15.5 14.433 13.933 16 12 16" stroke="#D6A337" stroke-width="2" stroke-linecap="round"></path>
+                <circle cx="17.5" cy="6.5" r="2.25" fill="#D6A337"></circle>
+              </svg>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span class="font-headline text-headline-sm text-light-primary leading-none" data-design-text-token="headline-sm">NGO Connect</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant leading-tight" data-design-text-token="label-sm">NGO Admin Portal</span>
+            </div>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation sidebar" class="lg:hidden w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center text-light-on-surface shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Primary Admin Navigation (Donations & Finance active) -->
+        <nav aria-label="NGO Admin Navigation" class="flex flex-col gap-1">
+          <a href="../ngo-connect-admin-dashboard/NGOAdminDashboard.html" class="admin-nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span>Dashboard Overview</span>
+          </a>
+          <a href="../ngo-connect-profile/NGOProfile.html" class="admin-nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">apartment</span>
+            <span>Organisation Profile</span>
+          </a>
+          <a href="../ngo-connect-admin-projects/NGOAdminProjects.html" class="admin-nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">folder_open</span>
+            <span>Projects</span>
+          </a>
+          <a href="#finance-header" aria-current="page" class="admin-nav-link flex items-center gap-3 px-3 py-2 rounded-lg bg-light-primary-container text-light-on-primary-container font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance_wallet</span>
+            <span>Donations &amp; Finance</span>
+          </a>
+          <a href="#expense-management" class="admin-nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+            <span>Expenses</span>
+          </a>
+          <a href="../ngo-connect-admin-dashboard/NGOAdminDashboard.html#volunteer-team-section" class="admin-nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">volunteer_activism</span>
+            <span>Volunteers</span>
+          </a>
+          <a href="../ngo-connect-admin-team/NGOAdminTeam.html" class="admin-nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span>
+            <span>Members &amp; Team</span>
+          </a>
+          <a href="../ngo-connect-admin-dashboard/NGOAdminDashboard.html#resource-exchange-section" class="admin-nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">swap_horiz</span>
+            <span>Resource Exchange</span>
+          </a>
+          <a href="../ngo-connect-admin-dashboard/NGOAdminDashboard.html#needs-attention-section" class="admin-nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat_bubble_outline</span>
+            <span>Messages</span>
+          </a>
+          <a href="#financial-reports" class="admin-nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">assessment</span>
+            <span>Reports &amp; Transparency</span>
+          </a>
+          <a href="../ngo-connect-admin-settings/NGOAdminSettings.html" class="admin-nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+            <span>Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Help, Finance Admin Profile & Logout -->
+      <div class="p-gutter-lg border-t border-light-outline-variant flex flex-col gap-2.5">
+        <a href="#footer-support" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">help_outline</span>
+          <span>Help &amp; Support</span>
+        </a>
+
+        <div class="flex items-center gap-2.5 p-2 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+          <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-label text-label-md flex items-center justify-center shrink-0">KM</div>
+          <div class="min-w-0 flex-1">
+            <p class="font-label text-label-md text-light-on-surface truncate">Kavita Menon</p>
+            <p class="font-body text-label-sm text-light-on-surface-variant truncate">Finance Manager · Demo</p>
+          </div>
+        </div>
+
+        <a href="../ngo-connect-login/NGOConnectLogin.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-error hover:bg-light-error-container font-label text-label-md transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP HEADER -->
+      <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant px-gutter-lg md:px-10 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation sidebar" class="lg:hidden w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-on-surface shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+
+          <button id="collapse-sidebar-btn" type="button" aria-label="Toggle sidebar" class="hidden lg:inline-flex w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant items-center justify-center text-light-on-surface hover:bg-light-secondary-container transition-colors shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_right</span>
+          </button>
+
+          <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 font-label text-label-md text-light-on-surface-variant">
+            <a href="../ngo-connect-admin-dashboard/NGOAdminDashboard.html" class="hover:text-light-primary">Dashboard</a>
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">chevron_right</span>
+            <span class="text-light-primary" aria-current="page">Donations &amp; Finance</span>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-2.5 shrink-0 relative">
+          <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">info</span>
+            Demo Data
+          </span>
+
+          <!-- Notification Dropdown -->
+          <div class="relative">
+            <button id="notif-menu-btn" type="button" aria-label="Open financial alerts" aria-expanded="false" class="relative w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:bg-light-secondary-container transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+              <span class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-accent"></span>
+            </button>
+
+            <div id="notif-dropdown" hidden class="absolute right-0 top-12 w-80 max-w-[calc(100vw-2rem)] rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-lg p-3 z-40 flex flex-col gap-2">
+              <div class="flex items-center justify-between pb-2 border-b border-light-outline-variant">
+                <span class="font-label text-label-md text-light-on-surface">Finance Alerts (Demo)</span>
+                <span class="px-2 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">2 Items</span>
+              </div>
+              <div class="flex flex-col divide-y divide-light-outline-variant text-left">
+                <div class="py-2 first:pt-0">
+                  <p class="font-label text-label-sm text-light-on-surface">Community Health Support at 92% budget utilisation</p>
+                  <p class="font-body text-label-sm text-light-on-surface-variant">Budget threshold warning (Sample)</p>
+                </div>
+                <div class="py-2 last:pb-0">
+                  <p class="font-label text-label-sm text-light-on-surface">2 reimbursement requests awaiting review</p>
+                  <p class="font-body text-label-sm text-light-on-surface-variant">Submitted by field coordinators</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Account Menu Button -->
+          <div class="relative">
+            <button id="account-menu-btn" type="button" aria-expanded="false" class="flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary transition-colors">
+              <div class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary font-label text-label-md flex items-center justify-center shrink-0">KM</div>
+              <div class="hidden sm:flex flex-col text-left">
+                <span class="font-label text-label-md text-light-on-surface leading-tight">Kavita Menon</span>
+                <span class="font-body text-label-sm text-light-on-surface-variant leading-tight">Finance Manager</span>
+              </div>
+              <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+
+            <div id="account-dropdown" hidden class="absolute right-0 top-12 w-56 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-lg p-2 z-40">
+              <div class="px-3 py-2 border-b border-light-outline-variant mb-1">
+                <p class="font-label text-label-md text-light-on-surface">Kavita Menon</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Vidya Setu Foundation (Sample)</p>
+              </div>
+              <a href="../ngo-connect-admin-dashboard/NGOAdminDashboard.html" class="flex items-center gap-2 px-3 py-2 rounded-lg font-body text-body-sm text-light-on-surface hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+                Dashboard Overview
+              </a>
+              <a href="../ngo-connect-admin-settings/NGOAdminSettings.html" class="flex items-center gap-2 px-3 py-2 rounded-lg font-body text-body-sm text-light-on-surface hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+                Organisation Settings
+              </a>
+              <div class="border-t border-light-outline-variant mt-1 pt-1">
+                <a href="../ngo-connect-login/NGOConnectLogin.html" class="flex items-center gap-2 px-3 py-2 rounded-lg font-body text-body-sm text-light-error hover:bg-light-error-container">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+                  Logout
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Feedback Banner -->
+      <div id="status-banner" hidden role="status" aria-live="polite" class="mx-gutter-lg md:mx-10 mt-4 p-3.5 rounded-xl bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="status-banner-icon" class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">check_circle</span>
+          <span id="status-banner-msg" class="font-body text-body-sm"></span>
+        </div>
+        <button id="close-status-banner" type="button" aria-label="Dismiss status message" class="text-light-on-secondary-container hover:opacity-75 shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- MAIN CONTENT -->
+      <main class="flex-1 p-gutter-lg md:p-10 flex flex-col gap-gutter-xl max-w-7xl w-full mx-auto">
+
+        <!-- 1. PAGE HEADER -->
+        <section id="finance-header" class="rounded-xl bg-light-primary text-light-on-primary p-gutter-lg md:p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-1.5">
+              <div class="flex flex-wrap items-center gap-2 font-label text-label-sm">
+                <span class="text-accent">Vidya Setu Foundation (Internal Finance)</span>
+                <span class="text-light-primary-container">·</span>
+                <span class="px-2 py-0.5 rounded-full bg-accent text-on-accent font-label text-label-sm">Demo Data · Simulated Ledger</span>
+              </div>
+              <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-primary text-balance" data-design-text-token="headline-lg">Financial Management</h1>
+              <p class="font-body text-body-md text-light-primary-container max-w-2xl text-pretty" data-design-text-token="body-md">Manage incoming funds, project allocations, budgets and organisational expenditure.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+              <button id="header-export-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-light-surface-container-lowest/10 border border-light-primary-container/30 text-light-on-primary font-label text-label-md hover:bg-light-surface-container-lowest/20 transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                <span>Export Financial Report</span>
+              </button>
+              <button id="open-expense-modal-btn" type="button" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-accent text-on-accent font-label text-label-md hover:opacity-95 transition-opacity">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                <span>Record New Expense</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- FY & Date Range Filters -->
+          <div class="pt-4 border-t border-light-primary-container/25 flex flex-wrap items-center gap-3">
+            <div class="flex items-center gap-2">
+              <label for="fy-select" class="font-label text-label-sm text-light-primary-container">Financial Year</label>
+              <select id="fy-select" class="rounded-lg border-0 bg-light-surface-container-lowest/15 text-light-on-primary text-label-md font-label py-1.5 px-3 focus:ring-2 focus:ring-accent">
+                <option value="FY 2026–27" class="text-light-on-surface">FY 2026–27</option>
+                <option value="FY 2025–26" class="text-light-on-surface">FY 2025–26</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-2">
+              <label for="global-date-range" class="font-label text-label-sm text-light-primary-container">Date Range</label>
+              <select id="global-date-range" class="rounded-lg border-0 bg-light-surface-container-lowest/15 text-light-on-primary text-label-md font-label py-1.5 px-3 focus:ring-2 focus:ring-accent">
+                <option value="all" class="text-light-on-surface">Full Financial Year</option>
+                <option value="q3" class="text-light-on-surface">Q3 (Oct – Dec 2026)</option>
+                <option value="q2" class="text-light-on-surface">Q2 (Jul – Sep 2026)</option>
+                <option value="30d" class="text-light-on-surface">Last 30 Days</option>
+              </select>
+            </div>
+            <span id="fy-context-note" class="font-body text-label-sm text-light-primary-container ml-auto">Prototype ledger only — no live banking or payment gateway connected.</span>
+          </div>
+        </section>
+
+        <!-- 2. FINANCIAL SUMMARY CARDS -->
+        <section aria-label="Financial Summary Metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+          <div class="h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-gutter-md flex flex-col justify-between gap-2">
+            <div class="flex items-start justify-between gap-2">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Total Funds Received</span>
+              <div class="w-9 h-9 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">savings</span>
+              </div>
+            </div>
+            <p id="kpi-received" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary tabular-nums">₹48,50,000</p>
+            <div class="flex items-center justify-between gap-2 text-label-sm">
+              <span class="font-label text-light-primary">Confirmed receipts only</span>
+              <span class="font-mono text-light-on-surface-variant">Demo</span>
+            </div>
+          </div>
+
+          <div class="h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-gutter-md flex flex-col justify-between gap-2">
+            <div class="flex items-start justify-between gap-2">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Total Funds Allocated</span>
+              <div class="w-9 h-9 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_tree</span>
+              </div>
+            </div>
+            <p id="kpi-allocated" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface tabular-nums">₹41,00,000</p>
+            <div class="flex items-center justify-between gap-2 text-label-sm">
+              <span id="kpi-unallocated-note" class="font-label text-light-secondary">Unallocated: ₹7,50,000</span>
+              <span class="font-mono text-light-on-surface-variant">Assigned</span>
+            </div>
+          </div>
+
+          <div class="h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-gutter-md flex flex-col justify-between gap-2">
+            <div class="flex items-start justify-between gap-2">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Total Expenditure</span>
+              <div class="w-9 h-9 rounded-full bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">payments</span>
+              </div>
+            </div>
+            <p id="kpi-spent" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-tertiary tabular-nums">₹29,40,000</p>
+            <div class="flex items-center justify-between gap-2 text-label-sm">
+              <span id="kpi-spent-ratio" class="font-label text-light-on-surface-variant">60.6% of received</span>
+              <span class="font-mono text-light-on-surface-variant">Recorded</span>
+            </div>
+          </div>
+
+          <div class="h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-gutter-md flex flex-col justify-between gap-2">
+            <div class="flex items-start justify-between gap-2">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Available Balance</span>
+              <div class="w-9 h-9 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance</span>
+              </div>
+            </div>
+            <p id="kpi-balance" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary tabular-nums">₹19,10,000</p>
+            <div class="flex items-center justify-between gap-2 text-label-sm">
+              <span class="font-label text-light-on-surface-variant">Received − Expenditure</span>
+              <span class="font-mono text-light-on-surface-variant">Net Cash</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. FUND RECEIPTS & INCOME -->
+        <section id="fund-receipts" aria-labelledby="receipts-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-hidden">
+          <div class="p-gutter-lg border-b border-light-outline-variant flex flex-col gap-gutter-md">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h2 id="receipts-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Fund Receipts &amp; Income</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Incoming donations and grants. Pending or simulated entries are excluded from confirmed cash totals.</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm self-start sm:self-auto">Demo Ledger</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
+              <div class="lg:col-span-5 relative">
+                <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+                <label for="rec-search" class="sr-only">Search receipts by reference ID or donor</label>
+                <input id="rec-search" type="search" placeholder="Search Ref ID, donor, or payment ref..." class="w-full pl-9 pr-3 py-2 rounded-lg border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+              </div>
+              <div class="lg:col-span-3">
+                <label for="rec-project-filter" class="sr-only">Filter receipts by project</label>
+                <select id="rec-project-filter" class="w-full py-2 px-3 rounded-lg border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                  <option value="all">All Projects</option>
+                  <option value="Digital Learning Initiative">Digital Learning Initiative</option>
+                  <option value="Rural Education Development">Rural Education Development</option>
+                  <option value="Community Health Support">Community Health Support</option>
+                  <option value="Women&#39;s Skill Development">Women&#39;s Skill Development</option>
+                  <option value="General Unrestricted Pool">General Unrestricted Pool</option>
+                </select>
+              </div>
+              <div class="lg:col-span-2">
+                <label for="rec-status-filter" class="sr-only">Filter receipts by status</label>
+                <select id="rec-status-filter" class="w-full py-2 px-3 rounded-lg border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                  <option value="all">All Statuses</option>
+                  <option value="Confirmed">Confirmed</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Simulated">Simulated</option>
+                </select>
+              </div>
+              <div class="lg:col-span-2">
+                <label for="rec-date-filter" class="sr-only">Filter receipts by month</label>
+                <select id="rec-date-filter" class="w-full py-2 px-3 rounded-lg border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                  <option value="all">All Months</option>
+                  <option value="2026-12">Dec 2026</option>
+                  <option value="2026-11">Nov 2026</option>
+                  <option value="2026-10">Oct 2026</option>
+                  <option value="2026-09">Sep 2026</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[960px]">
+              <thead>
+                <tr class="border-b border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface-variant">
+                  <th class="py-3 px-4">Donation Ref ID</th>
+                  <th class="py-3 px-4">Donor / Source</th>
+                  <th class="py-3 px-4">Associated Project</th>
+                  <th class="py-3 px-4 text-right">Amount</th>
+                  <th class="py-3 px-4">Date Received</th>
+                  <th class="py-3 px-4">Payment Ref</th>
+                  <th class="py-3 px-4">Status</th>
+                  <th class="py-3 px-4 text-right">Details</th>
+                </tr>
+              </thead>
+              <tbody id="receipts-tbody" class="divide-y divide-light-outline-variant"></tbody>
+            </table>
+          </div>
+
+          <div class="p-4 border-t border-light-outline-variant bg-light-surface-container-low flex flex-wrap items-center justify-between gap-3">
+            <span id="rec-pagination-info" class="font-body text-body-sm text-light-on-surface-variant">Showing 1–4 of 8 receipts</span>
+            <div class="flex items-center gap-2">
+              <button id="rec-prev-btn" type="button" class="px-3.5 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface disabled:opacity-40 hover:bg-light-surface-container">Previous</button>
+              <button id="rec-next-btn" type="button" class="px-3.5 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface disabled:opacity-40 hover:bg-light-surface-container">Next</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. PROJECT-WISE FUND ALLOCATION -->
+        <section id="fund-allocation" aria-labelledby="allocation-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-hidden">
+          <div class="p-gutter-lg border-b border-light-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 id="allocation-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Project-Wise Fund Allocation</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Track funds assigned to projects separately from actual expenditure. Allocations cannot exceed available unallocated funds.</p>
+            </div>
+            <button id="open-allocate-modal-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95 transition-opacity self-start sm:self-auto shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_chart</span>
+              <span>Allocate Funds</span>
+            </button>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[920px]">
+              <thead>
+                <tr class="border-b border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface-variant">
+                  <th class="py-3 px-4">Project Name</th>
+                  <th class="py-3 px-4 text-right">Funds Received</th>
+                  <th class="py-3 px-4 text-right">Allocated</th>
+                  <th class="py-3 px-4 text-right">Spent</th>
+                  <th class="py-3 px-4 text-right">Remaining Balance</th>
+                  <th class="py-3 px-4 text-right">Allocation %</th>
+                  <th class="py-3 px-4">Status</th>
+                </tr>
+              </thead>
+              <tbody id="allocation-tbody" class="divide-y divide-light-outline-variant"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 5. BUDGET PLANNING & TRACKING -->
+        <section id="budget-planning" aria-labelledby="budget-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-light-outline-variant">
+            <div>
+              <h2 id="budget-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Budget Planning &amp; Tracking</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Approved project and department budgets with threshold warnings when expenditure approaches or exceeds limits.</p>
+            </div>
+            <button id="open-create-budget-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-light-primary text-light-primary font-label text-label-md hover:bg-light-primary-container transition-colors self-start sm:self-auto shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              <span>Create Budget</span>
+            </button>
+          </div>
+
+          <div id="budget-warning-callout" hidden class="rounded-lg bg-light-error-container/70 border border-light-error p-3.5 flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-title-md text-light-error shrink-0" aria-hidden="true">warning</span>
+            <p id="budget-warning-text" class="font-body text-body-sm text-light-on-error-container text-pretty"></p>
+          </div>
+
+          <div id="budgets-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch"></div>
+        </section>
+
+        <!-- 6. EXPENSE MANAGEMENT -->
+        <section id="expense-management" aria-labelledby="expenses-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-hidden">
+          <div class="p-gutter-lg border-b border-light-outline-variant flex flex-col gap-gutter-md">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 id="expenses-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Expense Management</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Itemised organisational expenditure ledger with receipt tracking and budget-overrun safeguards.</p>
+              </div>
+              <button id="open-expense-btn-2" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95 transition-opacity self-start sm:self-auto shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+                <span>Record New Expense</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
+              <div class="lg:col-span-5 relative">
+                <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+                <label for="exp-search" class="sr-only">Search expenses</label>
+                <input id="exp-search" type="search" placeholder="Search expense ID, title, or vendor..." class="w-full pl-9 pr-3 py-2 rounded-lg border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+              </div>
+              <div class="lg:col-span-3">
+                <label for="exp-cat-filter" class="sr-only">Filter expenses by category</label>
+                <select id="exp-cat-filter" class="w-full py-2 px-3 rounded-lg border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                  <option value="all">All Categories</option>
+                  <option value="Education Materials">Education Materials</option>
+                  <option value="Food &amp; Nutrition">Food &amp; Nutrition</option>
+                  <option value="Healthcare">Healthcare</option>
+                  <option value="Transportation">Transportation</option>
+                  <option value="Infrastructure">Infrastructure</option>
+                  <option value="Administration">Administration</option>
+                  <option value="Equipment">Equipment</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="lg:col-span-2">
+                <label for="exp-proj-filter" class="sr-only">Filter expenses by project</label>
+                <select id="exp-proj-filter" class="w-full py-2 px-3 rounded-lg border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                  <option value="all">All Projects</option>
+                  <option value="Digital Learning Initiative">Digital Learning Initiative</option>
+                  <option value="Rural Education Development">Rural Education Development</option>
+                  <option value="Community Health Support">Community Health Support</option>
+                  <option value="Women&#39;s Skill Development">Women&#39;s Skill Development</option>
+                  <option value="Central Operations &amp; Admin">Central Operations &amp; Admin</option>
+                </select>
+              </div>
+              <div class="lg:col-span-2">
+                <label for="exp-status-filter" class="sr-only">Filter expenses by approval status</label>
+                <select id="exp-status-filter" class="w-full py-2 px-3 rounded-lg border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                  <option value="all">All Approvals</option>
+                  <option value="Approved">Approved</option>
+                  <option value="Pending Approval">Pending Approval</option>
+                  <option value="Draft">Draft</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[1040px]">
+              <thead>
+                <tr class="border-b border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface-variant">
+                  <th class="py-3 px-4">Expense ID</th>
+                  <th class="py-3 px-4">Description</th>
+                  <th class="py-3 px-4">Category</th>
+                  <th class="py-3 px-4">Related Project</th>
+                  <th class="py-3 px-4 text-right">Amount</th>
+                  <th class="py-3 px-4">Date</th>
+                  <th class="py-3 px-4">Recorded By</th>
+                  <th class="py-3 px-4">Receipt</th>
+                  <th class="py-3 px-4">Approval</th>
+                  <th class="py-3 px-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="expenses-tbody" class="divide-y divide-light-outline-variant"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 7. REIMBURSEMENTS -->
+        <section id="reimbursements" aria-labelledby="reimbursements-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-hidden">
+          <div class="p-gutter-lg border-b border-light-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 id="reimbursements-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Reimbursements</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Staff and volunteer out-of-pocket claims with independent review and payout status.</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm self-start sm:self-auto">Authorised Review Only</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[920px]">
+              <thead>
+                <tr class="border-b border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface-variant">
+                  <th class="py-3 px-4">Request ID</th>
+                  <th class="py-3 px-4">Submitted By</th>
+                  <th class="py-3 px-4">Expense Description</th>
+                  <th class="py-3 px-4 text-right">Amount</th>
+                  <th class="py-3 px-4">Submitted</th>
+                  <th class="py-3 px-4">Document</th>
+                  <th class="py-3 px-4">Status</th>
+                  <th class="py-3 px-4 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="reimbursements-tbody" class="divide-y divide-light-outline-variant"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 8. FINANCIAL ANALYTICS -->
+        <section id="financial-analytics" aria-labelledby="analytics-heading" class="flex flex-col gap-gutter-md">
+          <div>
+            <h2 id="analytics-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Financial Analytics (Demo)</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Visual breakdown of monthly cashflow, project allocation vs spend, category distribution, and budget utilisation.</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+            <!-- Chart 1: Monthly Funds Received vs Expenditure -->
+            <div class="h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-gutter-lg flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-label text-label-lg text-light-on-surface">Monthly Funds Received vs Expenditure</h3>
+                <div class="flex items-center gap-3 font-label text-label-sm">
+                  <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-light-primary inline-block"></span> Received</span>
+                  <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-accent inline-block"></span> Spent</span>
+                </div>
+              </div>
+              <div class="grid grid-cols-6 gap-2 items-end h-44 pt-4 border-b border-light-outline-variant pb-2">
+                <div class="flex flex-col items-center gap-1 h-full justify-end">
+                  <div class="flex items-end gap-1 h-32">
+                    <div class="w-3.5 bg-light-primary rounded-t" style="height: 62%" title="Jul Received: ₹6,20,000"></div>
+                    <div class="w-3.5 bg-accent rounded-t" style="height: 41%" title="Jul Spent: ₹4,10,000"></div>
+                  </div>
+                  <span class="font-mono text-label-sm text-light-on-surface-variant">Jul</span>
+                </div>
+                <div class="flex flex-col items-center gap-1 h-full justify-end">
+                  <div class="flex items-end gap-1 h-32">
+                    <div class="w-3.5 bg-light-primary rounded-t" style="height: 75%" title="Aug Received: ₹7,50,000"></div>
+                    <div class="w-3.5 bg-accent rounded-t" style="height: 48%" title="Aug Spent: ₹4,80,000"></div>
+                  </div>
+                  <span class="font-mono text-label-sm text-light-on-surface-variant">Aug</span>
+                </div>
+                <div class="flex flex-col items-center gap-1 h-full justify-end">
+                  <div class="flex items-end gap-1 h-32">
+                    <div class="w-3.5 bg-light-primary rounded-t" style="height: 84%" title="Sep Received: ₹8,40,000"></div>
+                    <div class="w-3.5 bg-accent rounded-t" style="height: 52%" title="Sep Spent: ₹5,20,000"></div>
+                  </div>
+                  <span class="font-mono text-label-sm text-light-on-surface-variant">Sep</span>
+                </div>
+                <div class="flex flex-col items-center gap-1 h-full justify-end">
+                  <div class="flex items-end gap-1 h-32">
+                    <div class="w-3.5 bg-light-primary rounded-t" style="height: 68%" title="Oct Received: ₹6,80,000"></div>
+                    <div class="w-3.5 bg-accent rounded-t" style="height: 55%" title="Oct Spent: ₹5,50,000"></div>
+                  </div>
+                  <span class="font-mono text-label-sm text-light-on-surface-variant">Oct</span>
+                </div>
+                <div class="flex flex-col items-center gap-1 h-full justify-end">
+                  <div class="flex items-end gap-1 h-32">
+                    <div class="w-3.5 bg-light-primary rounded-t" style="height: 92%" title="Nov Received: ₹9,20,000"></div>
+                    <div class="w-3.5 bg-accent rounded-t" style="height: 49%" title="Nov Spent: ₹4,90,000"></div>
+                  </div>
+                  <span class="font-mono text-label-sm text-light-on-surface-variant">Nov</span>
+                </div>
+                <div class="flex flex-col items-center gap-1 h-full justify-end">
+                  <div class="flex items-end gap-1 h-32">
+                    <div class="w-3.5 bg-light-primary rounded-t" style="height: 100%" title="Dec Received: ₹10,40,000"></div>
+                    <div class="w-3.5 bg-accent rounded-t" style="height: 49%" title="Dec Spent: ₹4,90,000"></div>
+                  </div>
+                  <span class="font-mono text-label-sm text-light-on-surface-variant">Dec</span>
+                </div>
+              </div>
+              <p class="font-body text-label-sm text-light-on-surface-variant">Peak inflow in Dec (₹10,40,000) driven by Q3 CSR grant tranche.</p>
+            </div>
+
+            <!-- Chart 2: Project-wise Allocation Comparison -->
+            <div class="h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-gutter-lg flex flex-col gap-3">
+              <h3 class="font-label text-label-lg text-light-on-surface">Project-Wise Allocation vs Spend</h3>
+              <div id="chart-project-bars" class="flex flex-col gap-3"></div>
+            </div>
+
+            <!-- Chart 3: Expense Category Distribution -->
+            <div class="h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-gutter-lg flex flex-col gap-3">
+              <h3 class="font-label text-label-lg text-light-on-surface">Expense Category Distribution</h3>
+              <div class="flex flex-col gap-2.5">
+                <div>
+                  <div class="flex justify-between font-label text-label-sm mb-1"><span>Education Materials</span><span class="font-mono tabular-nums">₹9,80,000 (33%)</span></div>
+                  <div class="h-2 rounded-full bg-light-surface-container-high overflow-hidden"><div class="h-full bg-light-primary rounded-full" style="width: 33%"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between font-label text-label-sm mb-1"><span>Infrastructure &amp; Equipment</span><span class="font-mono tabular-nums">₹7,60,000 (26%)</span></div>
+                  <div class="h-2 rounded-full bg-light-surface-container-high overflow-hidden"><div class="h-full bg-light-secondary rounded-full" style="width: 26%"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between font-label text-label-sm mb-1"><span>Healthcare &amp; Nutrition</span><span class="font-mono tabular-nums">₹6,50,000 (22%)</span></div>
+                  <div class="h-2 rounded-full bg-light-surface-container-high overflow-hidden"><div class="h-full bg-accent rounded-full" style="width: 22%"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between font-label text-label-sm mb-1"><span>Transportation &amp; Administration</span><span class="font-mono tabular-nums">₹5,50,000 (19%)</span></div>
+                  <div class="h-2 rounded-full bg-light-surface-container-high overflow-hidden"><div class="h-full bg-light-tertiary rounded-full" style="width: 19%"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Chart 4: Budget Utilisation Overview -->
+            <div class="h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-gutter-lg flex flex-col gap-3">
+              <h3 class="font-label text-label-lg text-light-on-surface">Budget Utilisation Overview</h3>
+              <div id="chart-budget-bars" class="flex flex-col gap-2.5"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. FINANCIAL REPORTS -->
+        <section id="financial-reports" aria-labelledby="reports-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-light-outline-variant">
+            <div>
+              <h2 id="reports-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Financial Reports (Demo Previews)</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Generate internal financial summaries filtered by period or project.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <label for="rep-proj-filter" class="sr-only">Filter report by project</label>
+              <select id="rep-proj-filter" class="py-1.5 px-3 rounded-lg border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface">
+                <option value="All Projects">All Projects</option>
+                <option value="Digital Learning Initiative">Digital Learning Initiative</option>
+                <option value="Rural Education Development">Rural Education Development</option>
+                <option value="Community Health Support">Community Health Support</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
+            <div class="h-full p-gutter-md rounded-xl bg-light-surface-container-low border border-light-outline-variant flex flex-col justify-between gap-3">
+              <div>
+                <h3 class="font-label text-label-lg text-light-on-surface">Income Statement</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Confirmed receipts, grant inflows, and net operating balance.</p>
+              </div>
+              <button type="button" data-report="Income Statement" class="export-report-btn inline-flex items-center gap-1.5 text-label-sm font-label text-light-primary hover:underline self-start">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                <span>Export Demo Preview</span>
+              </button>
+            </div>
+
+            <div class="h-full p-gutter-md rounded-xl bg-light-surface-container-low border border-light-outline-variant flex flex-col justify-between gap-3">
+              <div>
+                <h3 class="font-label text-label-lg text-light-on-surface">Project-wise Financial Summary</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Received, allocated, spent, and remaining balances per project.</p>
+              </div>
+              <button type="button" data-report="Project-wise Financial Summary" class="export-report-btn inline-flex items-center gap-1.5 text-label-sm font-label text-light-primary hover:underline self-start">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                <span>Export Demo Preview</span>
+              </button>
+            </div>
+
+            <div class="h-full p-gutter-md rounded-xl bg-light-surface-container-low border border-light-outline-variant flex flex-col justify-between gap-3">
+              <div>
+                <h3 class="font-label text-label-lg text-light-on-surface">Expense Report</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Itemised expenditure by category, vendor, and receipt verification.</p>
+              </div>
+              <button type="button" data-report="Expense Report" class="export-report-btn inline-flex items-center gap-1.5 text-label-sm font-label text-light-primary hover:underline self-start">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                <span>Export Demo Preview</span>
+              </button>
+            </div>
+
+            <div class="h-full p-gutter-md rounded-xl bg-light-surface-container-low border border-light-outline-variant flex flex-col justify-between gap-3">
+              <div>
+                <h3 class="font-label text-label-lg text-light-on-surface">Budget Utilisation Report</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Approved budgets vs actual spend and variance flags.</p>
+              </div>
+              <button type="button" data-report="Budget Utilisation Report" class="export-report-btn inline-flex items-center gap-1.5 text-label-sm font-label text-light-primary hover:underline self-start">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                <span>Export Demo Preview</span>
+              </button>
+            </div>
+
+            <div class="h-full p-gutter-md rounded-xl bg-light-surface-container-low border border-light-outline-variant flex flex-col justify-between gap-3">
+              <div>
+                <h3 class="font-label text-label-lg text-light-on-surface">Monthly Financial Summary</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Month-by-month cashflow, reimbursements, and closing balance.</p>
+              </div>
+              <button type="button" data-report="Monthly Financial Summary" class="export-report-btn inline-flex items-center gap-1.5 text-label-sm font-label text-light-primary hover:underline self-start">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                <span>Export Demo Preview</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10. FINANCIAL ACTIVITY & AUDIT HISTORY -->
+        <section id="finance-audit-log" aria-labelledby="audit-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-light-outline-variant">
+            <div>
+              <h2 id="audit-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Financial Activity &amp; Audit History</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">All financial actions are logged. Ordinary members cannot silently alter approved financial records.</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm self-start sm:self-auto">Immutable Audit Trail (Demo)</span>
+          </div>
+
+          <div id="finance-audit-list" class="flex flex-col divide-y divide-light-outline-variant"></div>
+        </section>
+
+      </main>
+
+      <!-- Minimal Footer -->
+      <footer id="footer-support" class="border-t border-light-outline-variant bg-light-surface-container-low px-gutter-lg md:px-10 py-6 mt-auto">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+          <div class="flex items-center gap-2">
+            <span class="font-headline text-title-md text-light-primary">NGO Connect</span>
+            <span class="text-light-outline-variant">·</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">© 2026 NGO Connect. Fictional demonstration ledger data.</span>
+          </div>
+          <nav aria-label="Footer Links" class="flex flex-wrap items-center justify-center gap-4 font-label text-label-sm text-light-on-surface-variant">
+            <a href="../ngo-connect-admin-dashboard/NGOAdminDashboard.html" class="hover:text-light-primary">Admin Overview</a>
+            <a href="../ngo-connect-admin-projects/NGOAdminProjects.html" class="hover:text-light-primary">Projects</a>
+            <a href="../ngo-connect-admin-settings/NGOAdminSettings.html" class="hover:text-light-primary">Settings</a>
+          </nav>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- ALLOCATE FUNDS MODAL -->
+  <div id="allocate-modal" hidden role="dialog" aria-modal="true" aria-labelledby="allocate-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-light-inverse-surface/60">
+    <div class="w-full max-w-lg max-h-[921px] overflow-y-auto rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-lg p-gutter-lg flex flex-col gap-gutter-md" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-light-outline-variant">
+        <div>
+          <span class="px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Fund Allocation · Demo</span>
+          <h2 id="allocate-modal-title" tabindex="-1" class="font-headline text-headline-sm text-light-on-surface mt-1 focus:outline-none">Allocate Funds to Project</h2>
+        </div>
+        <button id="allocate-modal-close" type="button" aria-label="Close fund allocation dialog" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center text-light-on-surface-variant shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="allocate-form" novalidate class="flex flex-col gap-gutter-md">
+        <div class="p-3 rounded-lg bg-light-secondary-container/60 border border-light-outline-variant flex items-center justify-between gap-2">
+          <span id="alloc-available-label" class="font-label text-label-sm text-light-on-secondary-container">Available in General Unrestricted Pool</span>
+          <span id="alloc-available-display" class="font-mono text-label-lg text-light-primary tabular-nums">₹4,50,000</span>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="alloc-project" class="font-label text-label-md text-light-on-surface">Project or Department <span class="text-light-error">*</span></label>
+          <select id="alloc-project" required class="w-full rounded-lg border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface">
+            <option value="Digital Learning Initiative">Digital Learning Initiative</option>
+            <option value="Rural Education Development">Rural Education Development</option>
+            <option value="Community Health Support">Community Health Support</option>
+            <option value="Women&#39;s Skill Development">Women&#39;s Skill Development</option>
+            <option value="Clean Water Access Programme">Clean Water Access Programme</option>
+            <option value="Central Operations &amp; Admin">Central Operations &amp; Admin</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="flex flex-col gap-1">
+            <label for="alloc-amount" class="font-label text-label-md text-light-on-surface">Amount (INR) <span class="text-light-error">*</span></label>
+            <input id="alloc-amount" type="number" min="1" step="1" required placeholder="e.g., 150000" class="w-full rounded-lg border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface font-mono">
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="alloc-source" class="font-label text-label-md text-light-on-surface">Source Fund</label>
+            <select id="alloc-source" class="w-full rounded-lg border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface">
+              <option value="General Unrestricted Pool">General Unrestricted Pool</option>
+              <option value="Corporate CSR Grant">Corporate CSR Grant (Education)</option>
+              <option value="Foundation Endowment">Foundation Endowment (Health &amp; Skills)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="alloc-note" class="font-label text-label-md text-light-on-surface">Allocation Note</label>
+          <textarea id="alloc-note" rows="2" placeholder="Purpose or milestone tranche note..." class="w-full rounded-lg border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface"></textarea>
+        </div>
+
+        <p id="err-alloc" hidden class="font-body text-label-sm text-light-error"></p>
+
+        <div class="flex items-center justify-end gap-2 pt-3 border-t border-light-outline-variant">
+          <button id="allocate-cancel-btn" type="button" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-container">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95">Confirm Allocation</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- RECORD / EDIT EXPENSE MODAL -->
+  <div id="expense-modal" hidden role="dialog" aria-modal="true" aria-labelledby="expense-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-light-inverse-surface/60">
+    <div class="w-full max-w-xl max-h-[921px] overflow-y-auto rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-lg p-gutter-lg flex flex-col gap-gutter-md" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-light-outline-variant">
+        <div>
+          <span class="px-2 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">Expenditure · Demo</span>
+          <h2 id="expense-modal-title" tabindex="-1" class="font-headline text-headline-sm text-light-on-surface mt-1 focus:outline-none">Record New Expense</h2>
+        </div>
+        <button id="expense-modal-close" type="button" aria-label="Close expense dialog" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center text-light-on-surface-variant shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="expense-form" novalidate class="flex flex-col gap-gutter-md">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="flex flex-col gap-1">
+            <label for="exp-title" class="font-label text-label-md text-light-on-surface">Expense Title <span class="text-light-error">*</span></label>
+            <input id="exp-title" type="text" required placeholder="e.g., Solar Tablet Charging Kits" class="w-full rounded-lg border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface">
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="exp-category" class="font-label text-label-md text-light-on-surface">Category <span class="text-light-error">*</span></label>
+            <select id="exp-category" required class="w-full rounded-lg border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface">
+              <option value="Education Materials">Education Materials</option>
+              <option value="Food &amp; Nutrition">Food &amp; Nutrition</option>
+              <option value="Healthcare">Healthcare</option>
+              <option value="Transportation">Transportation</option>
+              <option value="Infrastructure">Infrastructure</option>
+              <option value="Administration">Administration</option>
+              <option value="Equipment">Equipment</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="exp-desc" class="font-label text-label-md text-light-on-surface">Description <span class="text-light-error">*</span></label>
+          <input id="exp-desc" type="text" required placeholder="Brief itemised purpose..." class="w-full rounded-lg border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="flex flex-col gap-1">
+            <label for="exp-project" class="font-label text-label-md text-light-on-surface">Project <span class="text-light-error">*</span></label>
+            <select id="exp-project" required class="w-full rounded-lg border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface">
+              <option value="Digital Learning Initiative">Digital Learning Initiative</option>
+              <option value="Rural Education Development">Rural Education Development</option>
+              <option value="Community Health Support">Community Health Support</option>
+              <option value="Women&#39;s Skill Development">Women&#39;s Skill Development</option>
+              <option value="Central Operations &amp; Admin">Central Operations &amp; Admin</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="exp-amount" class="font-label text-label-md text-light-on-surface">Amount (INR) <span class="text-light-error">*</span></label>
+            <input id="exp-amount" type="number" min="1" step="1" required placeholder="e.g., 45000" class="w-full rounded-lg border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface font-mono">
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="exp-date" class="font-label text-label-md text-light-on-surface">Expense Date <span class="text-light-error">*</span></label>
+            <input id="exp-date" type="date" required value="2026-12-17" class="w-full rounded-lg border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="flex flex-col gap-1">
+            <label for="exp-vendor" class="font-label text-label-md text-light-on-surface">Vendor / Recipient <span class="text-light-error">*</span></label>
+            <input id="exp-vendor" type="text" required placeholder="e.g., Sahyadri EduTech Suppliers" class="w-full rounded-lg border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface">
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="exp-method" class="font-label text-label-md text-light-on-surface">Payment Method</label>
+            <select id="exp-method" class="w-full rounded-lg border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface">
+              <option value="Bank Transfer (NEFT)">Bank Transfer (NEFT)</option>
+              <option value="UPI Corporate">UPI Corporate</option>
+              <option value="Cheque">Cheque</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="exp-receipt-file" class="font-label text-label-md text-light-on-surface">Supporting Document / Invoice</label>
+          <input id="exp-receipt-file" type="file" accept=".pdf,.png,.jpg,.jpeg" class="w-full text-body-sm text-light-on-surface file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:bg-light-secondary-container file:text-light-on-secondary-container file:font-label file:text-label-sm">
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="exp-notes" class="font-label text-label-md text-light-on-surface">Notes</label>
+          <textarea id="exp-notes" rows="2" placeholder="Optional internal audit remarks..." class="w-full rounded-lg border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface"></textarea>
+        </div>
+
+        <!-- Budget Overrun Warning -->
+        <div id="exp-overrun-box" hidden class="p-3 rounded-lg bg-light-error-container border border-light-error flex flex-col gap-2">
+          <p id="exp-overrun-msg" class="font-body text-body-sm text-light-on-error-container"></p>
+          <label class="flex items-center gap-2 font-label text-label-sm text-light-on-error-container cursor-pointer">
+            <input id="exp-overrun-confirm" type="checkbox" class="rounded border-light-error text-light-error focus:ring-light-error">
+            <span>Acknowledge budget overrun warning and record as Pending Approval</span>
+          </label>
+        </div>
+
+        <p id="err-exp" hidden class="font-body text-label-sm text-light-error"></p>
+
+        <div class="flex items-center justify-end gap-2 pt-3 border-t border-light-outline-variant">
+          <button id="expense-cancel-btn" type="button" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-container">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95">Save Expense</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- GENERAL DETAIL / BUDGET / REPORT MODAL -->
+  <div id="detail-modal" hidden role="dialog" aria-modal="true" aria-labelledby="detail-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-light-inverse-surface/60">
+    <div class="w-full max-w-lg max-h-[921px] overflow-y-auto rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-lg p-gutter-lg flex flex-col gap-gutter-md" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-light-outline-variant">
+        <div>
+          <span id="detail-modal-badge" class="inline-block px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm mb-1">Demo Details</span>
+          <h2 id="detail-modal-title" tabindex="-1" class="font-headline text-headline-sm text-light-on-surface focus:outline-none">Details</h2>
+        </div>
+        <button id="detail-modal-close" type="button" aria-label="Close detail dialog" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center text-light-on-surface-variant shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div id="detail-modal-body" class="font-body text-body-sm text-light-on-surface-variant flex flex-col gap-3"></div>
+
+      <div id="detail-modal-footer" class="flex flex-wrap items-center justify-end gap-2 pt-3 border-t border-light-outline-variant">
+        <button id="detail-modal-cancel" type="button" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-container">Close</button>
+        <button id="detail-modal-confirm" type="button" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95">Confirm</button>
+      </div>
+    </div>
+  </div>
+<script src="./assets/js/financial-management.js"></script>
+</body></html>

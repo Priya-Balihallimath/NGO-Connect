@@ -1,0 +1,1149 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NGO Admin — Strategic Planning &amp; Organisational Development — NGO Connect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D6A337',
+        'on-accent': '#271900',
+        'success': '#1B4332',
+        'on-success': '#FFFFFF',
+        'light-primary': '#1B4332',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D8E8DF',
+        'light-on-primary-container': '#0E3727',
+        'light-secondary': '#3F665C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E9F0EC',
+        'light-on-secondary-container': '#274E45',
+        'light-tertiary': '#7B5800',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEFD7',
+        'light-on-tertiary-container': '#412D00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F4',
+        'light-on-background': '#1B1C19',
+        'light-surface': '#FBF9F4',
+        'light-surface-dim': '#DBDAD5',
+        'light-surface-bright': '#FBF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EE',
+        'light-surface-container': '#F0EEE9',
+        'light-surface-container-high': '#EAE8E3',
+        'light-surface-container-highest': '#E4E2DD',
+        'light-on-surface': '#1B1C19',
+        'light-surface-variant': '#DDE4DE',
+        'light-on-surface-variant': '#414844',
+        'light-outline': '#717973',
+        'light-outline-variant': '#C1C8C2',
+        'light-inverse-surface': '#30312E',
+        'light-inverse-on-surface': '#F2F1EC',
+        'light-inverse-primary': '#A5D0B9',
+        'dark-primary': '#A5D0B9',
+        'dark-on-primary': '#0E3727',
+        'dark-primary-container': '#1B4332',
+        'dark-on-primary-container': '#86AF99',
+        'dark-secondary': '#A6CFC3',
+        'dark-on-secondary': '#0D372F',
+        'dark-secondary-container': '#274E45',
+        'dark-on-secondary-container': '#95BDB2',
+        'dark-tertiary': '#F5BE50',
+        'dark-on-tertiary': '#412D00',
+        'dark-tertiary-container': '#503800',
+        'dark-on-tertiary-container': '#D19E33',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131411',
+        'dark-on-background': '#E4E2DD',
+        'dark-surface': '#131411',
+        'dark-surface-dim': '#131411',
+        'dark-surface-bright': '#393936',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1B1C19',
+        'dark-surface-container': '#1F201D',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-surface-container-highest': '#343532',
+        'dark-on-surface': '#E4E2DD',
+        'dark-surface-variant': '#414844',
+        'dark-on-surface-variant': '#C1C8C2',
+        'dark-outline': '#8B938D',
+        'dark-outline-variant': '#414844',
+        'dark-inverse-surface': '#E4E2DD',
+        'dark-inverse-on-surface': '#30312E',
+        'dark-inverse-primary': '#3F6653',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=Lato:wght@400;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+<link rel="stylesheet" href="./assets/css/common.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-light-inverse-surface/60 lg:hidden"></div>
+
+    <!-- NGO ADMIN LEFT SIDEBAR -->
+    <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-light-surface-container-low border-r border-light-outline-variant flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static lg:min-h-[1024px] transition-transform duration-surface-enter ease-surface-enter shrink-0" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-md p-gutter-lg">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between gap-2">
+          <a href="../ngo-connect-landing/NGOConnectLanding.html" class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3C7.029 3 3 7.029 3 12C3 16.971 7.029 21 12 21C16.971 21 21 16.971 21 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                <path d="M8.5 12.5C8.5 10.567 10.067 9 12 9C13.933 9 15.5 10.567 15.5 12.5C15.5 14.433 13.933 16 12 16" stroke="#D6A337" stroke-width="2" stroke-linecap="round"></path>
+                <circle cx="17.5" cy="6.5" r="2.25" fill="#D6A337"></circle>
+              </svg>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span class="font-headline text-headline-sm text-light-primary leading-none" data-design-text-token="headline-sm">NGO Connect</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant leading-tight" data-design-text-token="label-sm">NGO Admin Portal</span>
+            </div>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation sidebar" class="lg:hidden w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center text-light-on-surface shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Primary Admin Navigation -->
+        <nav aria-label="NGO Admin Navigation" class="flex flex-col gap-1">
+          <a href="../ngo-connect-admin-dashboard/NGOAdminDashboard.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="../ngo-connect-admin-projects/NGOAdminProjects.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">folder_open</span>
+            <span>Projects</span>
+          </a>
+          <a href="../ngo-connect-admin-team/NGOAdminTeam.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span>
+            <span>Team &amp; Members</span>
+          </a>
+          <a href="../ngo-connect-admin-settings/NGOAdminSettings.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+            <span>Organisation Settings</span>
+          </a>
+          <a href="../ngo-connect-admin-finance/NGOAdminFinance.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance_wallet</span>
+            <span>Financial Management</span>
+          </a>
+          <a href="../ngo-connect-admin-inventory/NGOAdminInventory.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span>
+            <span>Resource &amp; Inventory</span>
+          </a>
+          <a href="../ngo-connect-admin-reports/NGOAdminReports.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">bar_chart</span>
+            <span>Reports &amp; Analytics</span>
+          </a>
+          <a href="../ngo-connect-admin-events/NGOAdminEvents.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">campaign</span>
+            <span>Events &amp; Campaigns</span>
+          </a>
+          <a href="../ngo-connect-admin-beneficiaries/NGOAdminBeneficiaries.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">diversity_3</span>
+            <span>Beneficiaries</span>
+          </a>
+          <a href="../ngo-connect-admin-grievances/NGOAdminGrievances.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">support_agent</span>
+            <span>Feedback &amp; Grievances</span>
+          </a>
+          <a href="../ngo-connect-admin-monitoring/NGOAdminMonitoring.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">fact_check</span>
+            <span>Monitoring &amp; Evaluation</span>
+          </a>
+          <a href="../ngo-connect-admin-compliance/NGOAdminCompliance.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
+            <span>Compliance &amp; Regulatory</span>
+          </a>
+          <a href="../ngo-connect-admin-risk/NGOAdminRisk.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">shield</span>
+            <span>Risk &amp; Safeguarding</span>
+          </a>
+          <a href="../ngo-connect-admin-training/NGOAdminTraining.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+            <span>Training &amp; Capacity Building</span>
+          </a>
+          <a href="../ngo-connect-admin-partnerships/NGOAdminPartnerships.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">handshake</span>
+            <span>Partnerships &amp; Stakeholders</span>
+          </a>
+          <a href="#strategy-header" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded-lg bg-light-primary-container text-light-on-primary-container font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">track_changes</span>
+            <span>Strategic Planning</span>
+          </a>
+          <a href="../ngo-connect-admin-settings/NGOAdminSettings.html#preferences" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">manage_accounts</span>
+            <span>Account Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Help, Admin Profile & Logout -->
+      <div class="p-gutter-lg border-t border-light-outline-variant flex flex-col gap-2.5">
+        <a href="#footer-support" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">help_outline</span>
+          <span>Help &amp; Support</span>
+        </a>
+
+        <div class="flex items-center gap-2.5 p-2 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+          <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-label text-label-md flex items-center justify-center shrink-0">AS</div>
+          <div class="min-w-0 flex-1">
+            <p class="font-label text-label-md text-light-on-surface truncate">Ananya Sharma</p>
+            <p id="sidebar-role-label" class="font-body text-label-sm text-light-on-surface-variant truncate">Executive Director · Demo</p>
+          </div>
+        </div>
+
+        <a href="../ngo-connect-login/NGOConnectLogin.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-error hover:bg-light-error-container font-label text-label-md transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP HEADER -->
+      <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant px-gutter-lg md:px-10 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation sidebar" aria-controls="admin-sidebar" aria-expanded="false" class="lg:hidden w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-on-surface shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+
+          <button id="collapse-sidebar-btn" type="button" aria-label="Toggle sidebar" aria-controls="admin-sidebar" aria-expanded="true" class="hidden lg:inline-flex w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant items-center justify-center text-light-on-surface hover:bg-light-secondary-container transition-colors shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_right</span>
+          </button>
+
+          <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 font-label text-label-md text-light-on-surface-variant">
+            <a href="../ngo-connect-admin-dashboard/NGOAdminDashboard.html" class="hover:text-light-primary">Dashboard</a>
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">chevron_right</span>
+            <span class="text-light-primary" aria-current="page">Strategic Planning</span>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="relative hidden sm:block">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="header-search-input" type="search" placeholder="Search strategic plans..." aria-label="Search strategic plans" class="w-56 pl-9 pr-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-body-sm text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+          </div>
+
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">science</span>
+            <span>Demo Data</span>
+          </span>
+
+          <!-- Notifications Dropdown -->
+          <div class="relative">
+            <button id="notif-menu-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Open strategic reminders" class="w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:bg-light-secondary-container transition-colors relative">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+              <span id="notif-badge" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-accent text-on-accent font-label text-label-sm flex items-center justify-center tabular-nums">6</span>
+            </button>
+            <div id="notif-dropdown" hidden class="absolute right-0 mt-2 w-80 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-lg p-3 z-40">
+              <div class="flex items-center justify-between pb-2 border-b border-light-outline-variant">
+                <span class="font-label text-label-lg text-light-on-surface">Strategy Alerts (Demo)</span>
+                <a href="#reminders-section" class="font-label text-label-sm text-light-primary hover:underline">View all</a>
+              </div>
+              <div id="notif-dropdown-list" class="flex flex-col gap-2 pt-2 text-body-sm"></div>
+            </div>
+          </div>
+
+          <!-- Account & Demo Role Dropdown -->
+          <div class="relative">
+            <button id="account-menu-btn" type="button" aria-haspopup="true" aria-expanded="false" class="flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant hover:bg-light-secondary-container transition-colors">
+              <span class="w-7 h-7 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center">AS</span>
+              <span class="hidden md:inline font-label text-label-md text-light-on-surface">Ananya Sharma</span>
+              <span class="material-symbols-outlined text-label-lg text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="account-dropdown" hidden class="absolute right-0 mt-2 w-64 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-lg p-3 z-40 space-y-2">
+              <div class="pb-2 border-b border-light-outline-variant">
+                <p class="font-label text-label-md text-light-on-surface">Ananya Sharma</p>
+                <p class="font-body text-label-sm text-light-on-surface-variant">Vidya Setu Foundation · Strategy Workspace</p>
+              </div>
+              <label class="block text-label-sm font-label text-light-on-surface-variant">
+                <span>Demo Role Permissions</span>
+                <select id="demo-role-select" class="mt-1 w-full rounded-md border-light-outline-variant bg-light-surface-container-low text-body-sm">
+                  <option value="Executive Director">Executive Director (Can Approve / Archive)</option>
+                  <option value="Programme Coordinator">Programme Coordinator (Propose Only)</option>
+                </select>
+              </label>
+              <a href="../ngo-connect-admin-settings/NGOAdminSettings.html" class="flex items-center gap-2 px-2 py-1.5 rounded-md text-body-sm text-light-on-surface hover:bg-light-surface-container">Organisation Settings</a>
+              <a href="../ngo-connect-login/NGOConnectLogin.html" class="flex items-center gap-2 px-2 py-1.5 rounded-md text-body-sm text-light-error hover:bg-light-error-container">Sign Out</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT -->
+      <main id="main-content" class="flex-1 p-gutter-lg md:p-10 max-w-screen-2xl w-full mx-auto flex flex-col gap-gutter-xl">
+
+        <!-- Hero Header -->
+        <section id="strategy-header" class="rounded-xl bg-light-primary text-light-on-primary p-6 md:p-8 flex flex-col gap-5">
+          <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+            <div class="space-y-2 max-w-3xl">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-label text-label-sm tracking-wider uppercase text-light-primary-container">CONNECTING GENEROSITY WITH ACCOUNTABILITY</span>
+                <span id="hero-active-plans-pill" class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">2 Active Plans</span>
+                <span id="hero-role-pill" class="px-2.5 py-0.5 rounded-full bg-accent text-on-accent font-label text-label-sm">Role: Executive Director</span>
+              </div>
+              <h1 class="font-headline text-display-md-mobile md:text-display-md text-balance" data-design-text-token="display-md">Strategic Planning &amp; Organisational Development</h1>
+              <p class="text-body-md text-light-primary-container text-pretty">Develop multi-year organisational strategies, align mission and long-term goals, steer cross-organisational initiatives, and conduct evidence-based leadership reviews.</p>
+            </div>
+            <div class="flex flex-wrap gap-2.5 shrink-0">
+              <button id="open-create-plan-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-accent text-on-accent font-label text-label-md hover:opacity-95 transition-opacity">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span>
+                <span>Create Strategic Plan</span>
+              </button>
+              <button id="open-mission-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-md hover:bg-light-primary-container transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+                <span>Update Mission &amp; Vision</span>
+              </button>
+              <button id="open-compare-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-light-primary-container text-light-on-primary font-label text-label-md hover:bg-light-primary-container/10 transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">compare_arrows</span>
+                <span>Compare Plans</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="rounded-lg bg-light-on-primary/10 border border-light-primary-container/25 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-body-sm">
+            <p class="text-light-primary-container"><strong class="text-light-on-primary">Demo Data &amp; Governance Notice:</strong> All strategic plans, goals, budgets, reviews, and indicator trends are fictional sample records for Vidya Setu Foundation. Changes persist in browser memory only during this session; approvals and archival require Executive Director permissions.</p>
+            <span class="font-mono text-label-sm text-light-on-primary shrink-0">Demo Session · 2026-12-18</span>
+          </div>
+        </section>
+
+        <!-- Live Status Banner -->
+        <div id="status-banner" hidden role="status" aria-live="polite" class="rounded-lg bg-light-primary-container border border-light-primary/30 px-4 py-3 flex items-center justify-between gap-3 text-light-on-primary-container">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+            <span id="status-banner-text" class="font-label text-label-md"></span>
+          </div>
+          <button id="close-status-banner" type="button" aria-label="Dismiss status message" class="p-1 rounded-full hover:bg-light-primary/10">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- 1. STRATEGIC OVERVIEW KPIs -->
+        <section aria-labelledby="kpi-heading" class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 id="kpi-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Strategic Overview</h2>
+            <span class="font-label text-label-sm text-light-on-surface-variant">Calculated from live Demo Data records</span>
+          </div>
+          <div id="kpi-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4 items-stretch"></div>
+        </section>
+
+        <!-- 2. STRATEGIC PLAN DIRECTORY -->
+        <section aria-labelledby="directory-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 md:p-6 flex flex-col gap-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <h2 id="directory-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Strategic Plan Directory</h2>
+              <p class="text-body-sm text-light-on-surface-variant">Manage multi-year organisational plans, approval workflows, version history, and side-by-side plan comparisons.</p>
+            </div>
+            <button id="reset-plan-filters-btn" type="button" class="self-start md:self-auto px-3.5 py-1.5 rounded-full border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container">Reset Filters</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <label class="flex flex-col gap-1 text-label-sm font-label text-light-on-surface-variant">
+              <span>Search Plan</span>
+              <input id="plan-search" type="search" placeholder="Title, ID, leader..." class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm">
+            </label>
+            <label class="flex flex-col gap-1 text-label-sm font-label text-light-on-surface-variant">
+              <span>Approval Status</span>
+              <select id="plan-status-filter" class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm">
+                <option value="all">All Statuses</option>
+                <option value="Draft">Draft</option>
+                <option value="Under Review">Under Review</option>
+                <option value="Approved">Approved</option>
+                <option value="Active">Active</option>
+                <option value="Completed">Completed</option>
+                <option value="Archived">Archived</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1 text-label-sm font-label text-light-on-surface-variant">
+              <span>Planning Period</span>
+              <select id="plan-period-filter" class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm">
+                <option value="all">All Periods</option>
+                <option value="2025–2028">2025–2028</option>
+                <option value="2026–2029">2026–2029</option>
+                <option value="2022–2025">2022–2025</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1 text-label-sm font-label text-light-on-surface-variant">
+              <span>Sort By</span>
+              <select id="plan-sort" class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm">
+                <option value="reviewed-desc">Last Reviewed (Newest)</option>
+                <option value="title-asc">Plan Title (A–Z)</option>
+                <option value="progress-desc">Progress (Highest)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant font-label text-label-sm text-light-on-surface-variant">
+                  <th class="py-2.5 pr-3">Plan &amp; Version</th>
+                  <th class="py-2.5 px-3">Period</th>
+                  <th class="py-2.5 px-3">Leader</th>
+                  <th class="py-2.5 px-3">Status</th>
+                  <th class="py-2.5 px-3">Goals</th>
+                  <th class="py-2.5 px-3">Progress</th>
+                  <th class="py-2.5 px-3">Last Reviewed</th>
+                  <th class="py-2.5 pl-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="plans-tbody" class="divide-y divide-light-outline-variant text-body-sm"></tbody>
+            </table>
+          </div>
+          <div id="plans-empty" hidden></div>
+        </section>
+
+        <!-- 3. MISSION, VISION & ORGANISATIONAL VALUES -->
+        <section aria-labelledby="mission-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 md:p-6 flex flex-col gap-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 id="mission-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Mission, Vision &amp; Organisational Values</h2>
+                <span id="mv-version-badge" class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-label-sm">v3</span>
+              </div>
+              <p class="text-body-sm text-light-on-surface-variant">Organisational north star and charter statements with full revision preservation.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="open-mission-btn-2" type="button" class="px-3.5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Revise Statements</button>
+              <button id="toggle-mv-history-btn" type="button" aria-expanded="false" class="px-3.5 py-2 rounded-full border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container">Version History</button>
+            </div>
+          </div>
+
+          <div id="mv-current-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+          <div id="mv-history-panel" hidden class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-4 space-y-2.5"></div>
+        </section>
+
+        <!-- 4. STRATEGIC GOALS MANAGEMENT -->
+        <section aria-labelledby="goals-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 md:p-6 flex flex-col gap-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <h2 id="goals-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Strategic Goals Management</h2>
+              <p class="text-body-sm text-light-on-surface-variant">Track long-term organisational goals. Reaching 100% progress requires an authorised completion review before marking Achieved.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 min-w-0">
+              <select id="goal-plan-filter" aria-label="Filter goals by strategic plan" class="max-w-full min-w-0 rounded-full border-light-outline-variant bg-light-surface-container-low text-label-sm font-label"></select>
+              <select id="goal-status-filter" aria-label="Filter goals by status" class="rounded-full border-light-outline-variant bg-light-surface-container-low text-label-sm font-label">
+                <option value="all">All Statuses</option>
+                <option value="Not Started">Not Started</option>
+                <option value="In Progress">In Progress</option>
+                <option value="At Risk">At Risk</option>
+                <option value="On Hold">On Hold</option>
+                <option value="Achieved">Achieved</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+              <button id="open-create-goal-btn" type="button" class="px-3.5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Create Goal</button>
+            </div>
+          </div>
+
+          <div id="goals-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch"></div>
+        </section>
+
+        <!-- 5. STRATEGIC INITIATIVES -->
+        <section aria-labelledby="initiatives-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 md:p-6 flex flex-col gap-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 id="initiatives-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Strategic Initiatives</h2>
+              <p class="text-body-sm text-light-on-surface-variant">Organisational-level initiatives linked to strategic goals, milestones, dependencies, and risk oversight.</p>
+            </div>
+            <button id="open-create-initiative-btn" type="button" class="self-start sm:self-auto px-3.5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Create Initiative</button>
+          </div>
+          <div id="initiatives-grid" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4 items-stretch"></div>
+        </section>
+
+        <!-- 6. SWOT ANALYSIS WORKSPACE -->
+        <section aria-labelledby="swot-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 md:p-6 flex flex-col gap-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 id="swot-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">SWOT Analysis Matrix</h2>
+              <p class="text-body-sm text-light-on-surface-variant">Structured institutional strengths, weaknesses, opportunities, and threats with preserved review history.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="inline-flex items-center gap-1.5 text-label-sm font-label text-light-on-surface-variant">
+                <input id="swot-show-archived" type="checkbox" class="rounded border-light-outline-variant text-light-primary">
+                <span>Show Archived</span>
+              </label>
+              <button id="open-add-swot-btn" type="button" class="px-3.5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Add SWOT Entry</button>
+            </div>
+          </div>
+          <div id="swot-matrix" class="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch"></div>
+        </section>
+
+        <!-- 7. STRATEGIC PERFORMANCE INDICATORS -->
+        <section aria-labelledby="indicators-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 md:p-6 flex flex-col gap-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 id="indicators-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Strategic Performance Indicators</h2>
+              <p class="text-body-sm text-light-on-surface-variant">Organisation-level KPIs tracking baseline-to-target progress with historical measurement series.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="open-create-indicator-btn" type="button" class="px-3.5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Create Indicator</button>
+              <button id="open-update-indicator-btn" type="button" class="px-3.5 py-2 rounded-full border border-light-primary text-light-primary font-label text-label-sm">Record Update</button>
+            </div>
+          </div>
+          <div id="indicators-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch"></div>
+        </section>
+
+        <!-- 8. RESOURCE & BUDGET ALIGNMENT + 10. ORGANISATIONAL DEVELOPMENT PRIORITIES -->
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-gutter-lg items-stretch">
+          <section aria-labelledby="resources-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 md:p-6 flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <h2 id="resources-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Resource &amp; Budget Alignment</h2>
+                <p class="text-body-sm text-light-on-surface-variant text-pretty">Planned requirements vs approved strategic budget, allocated funds, actual expenditure, and gaps.</p>
+              </div>
+              <button id="open-resource-btn" type="button" class="px-3.5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm shrink-0">Plan Resources</button>
+            </div>
+            <div id="resource-summary-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+            <div id="resource-dept-list" class="space-y-2.5"></div>
+          </section>
+
+          <section aria-labelledby="od-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 md:p-6 flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <h2 id="od-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Organisational Development Priorities</h2>
+                <p class="text-body-sm text-light-on-surface-variant text-pretty">Eight core institutional capability pillars linked to strategic goals and initiatives.</p>
+              </div>
+            </div>
+            <div id="od-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          </section>
+        </div>
+
+        <!-- 9. STRATEGIC REVIEW & EVALUATION + CORRECTIVE ACTIONS -->
+        <section aria-labelledby="reviews-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 md:p-6 flex flex-col gap-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <h2 id="reviews-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Strategic Review &amp; Evaluation</h2>
+              <p class="text-body-sm text-light-on-surface-variant text-pretty">Periodic leadership review records, decisions, and linked corrective actions.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="open-schedule-review-btn" type="button" class="px-3.5 py-2 rounded-full border border-light-primary text-light-primary font-label text-label-sm">Schedule Review</button>
+              <button id="open-submit-review-btn" type="button" class="px-3.5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Submit Strategic Review</button>
+              <button id="open-corrective-btn" type="button" class="px-3.5 py-2 rounded-full border border-light-outline-variant font-label text-label-sm">Create Corrective Action</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div class="lg:col-span-2 space-y-3" id="reviews-list"></div>
+            <div class="space-y-3">
+              <h3 class="font-label text-label-lg text-light-on-surface">Corrective Actions</h3>
+              <div id="corrective-list" class="space-y-2.5"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 11. STRATEGY CALENDAR -->
+        <section aria-labelledby="calendar-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 md:p-6 flex flex-col gap-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <h2 id="calendar-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Strategy Calendar</h2>
+              <p class="text-body-sm text-light-on-surface-variant text-pretty">Strategic review meetings, goal deadlines, initiative milestones, plan approvals, and annual planning cycles.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="inline-flex rounded-full border border-light-outline-variant p-0.5 bg-light-surface-container-low" role="group" aria-label="Calendar view">
+                <button type="button" data-cal-view="month" class="cal-view-btn px-3 py-1 rounded-full font-label text-label-sm bg-light-primary text-light-on-primary">Month</button>
+                <button type="button" data-cal-view="week" class="cal-view-btn px-3 py-1 rounded-full font-label text-label-sm text-light-on-surface-variant">Week</button>
+                <button type="button" data-cal-view="agenda" class="cal-view-btn px-3 py-1 rounded-full font-label text-label-sm text-light-on-surface-variant">Agenda</button>
+              </div>
+              <button id="cal-prev-btn" type="button" aria-label="Previous period" class="w-8 h-8 rounded-full border border-light-outline-variant flex items-center justify-center hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+              </button>
+              <span id="cal-period-label" class="font-label text-label-md min-w-32 text-center">December 2026</span>
+              <button id="cal-next-btn" type="button" aria-label="Next period" class="w-8 h-8 rounded-full border border-light-outline-variant flex items-center justify-center hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+              </button>
+            </div>
+          </div>
+          <div id="calendar-container"></div>
+        </section>
+
+        <!-- 12. STRATEGIC REPORTS & ANALYTICS -->
+        <section aria-labelledby="analytics-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 md:p-6 flex flex-col gap-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 id="analytics-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Strategic Reports &amp; Analytics</h2>
+              <p class="text-body-sm text-light-on-surface-variant">All metrics and distributions are derived dynamically from current strategic records.</p>
+            </div>
+            <label class="flex items-center gap-2 text-label-sm font-label text-light-on-surface-variant">
+              <span>Scope:</span>
+              <select id="analytics-plan-filter" class="rounded-full border-light-outline-variant bg-light-surface-container-low text-label-sm font-label"></select>
+            </label>
+          </div>
+          <div id="analytics-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- 13. NOTIFICATIONS & REMINDERS + ACTIVITY & AUDIT HISTORY -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+          <section id="reminders-section" aria-labelledby="reminders-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 md:p-6 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <h2 id="reminders-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Notifications &amp; Reminders</h2>
+              <span class="px-2.5 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">Derived Alerts</span>
+            </div>
+            <div id="reminders-list" class="space-y-2"></div>
+          </section>
+
+          <section aria-labelledby="audit-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 md:p-6 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <h2 id="audit-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Activity &amp; Audit History</h2>
+              <button id="open-full-history-btn" type="button" class="px-3 py-1 rounded-full border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container">View Full Log</button>
+            </div>
+            <div id="audit-list" class="space-y-2 max-h-96 overflow-y-auto pr-1"></div>
+          </section>
+        </div>
+
+      </main>
+
+      <!-- Footer -->
+      <footer id="footer-support" class="border-t border-light-outline-variant bg-light-surface-container-low px-gutter-lg md:px-10 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-label-sm text-light-on-surface-variant">
+        <span>NGO Connect — Vidya Setu Foundation · Strategic Planning &amp; Organisational Development (Demo Data)</span>
+        <div class="flex items-center gap-4">
+          <a href="../ngo-connect-admin-dashboard/NGOAdminDashboard.html" class="hover:text-light-primary">Dashboard</a>
+          <a href="../ngo-connect-admin-monitoring/NGOAdminMonitoring.html" class="hover:text-light-primary">Monitoring</a>
+          <a href="../ngo-connect-admin-partnerships/NGOAdminPartnerships.html" class="hover:text-light-primary">Partnerships</a>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- MODALS -->
+
+  <!-- 1. Strategic Plan Workspace Modal (9 Tabs) -->
+  <div id="plan-workspace-modal" hidden role="dialog" aria-modal="true" aria-labelledby="ws-title" class="fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant w-full max-w-5xl max-h-[921px] flex flex-col overflow-hidden shadow-xl" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="p-5 border-b border-light-outline-variant flex items-start justify-between gap-3">
+        <div>
+          <span id="ws-subtitle" class="font-mono text-label-sm text-light-on-surface-variant"></span>
+          <h3 id="ws-title" tabindex="-1" class="font-headline text-headline-md text-light-on-surface focus:outline-none"></h3>
+        </div>
+        <button type="button" data-close-modal="plan-workspace-modal" aria-label="Close strategic plan workspace" class="w-9 h-9 rounded-full hover:bg-light-surface-container flex items-center justify-center">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="ws-actions" class="px-5 py-2.5 bg-light-surface-container-low border-b border-light-outline-variant flex flex-wrap gap-2"></div>
+      <div id="ws-tablist" role="tablist" aria-label="Strategic Plan Workspace Tabs" class="px-5 pt-3 pb-2 border-b border-light-outline-variant flex flex-wrap gap-1.5"></div>
+      <div id="ws-tabpanel" role="tabpanel" class="p-5 overflow-y-auto space-y-3 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- 2. Create Strategic Plan Modal -->
+  <div id="create-plan-modal" hidden role="dialog" aria-modal="true" aria-labelledby="cp-title" class="fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant w-full max-w-xl max-h-[921px] overflow-y-auto p-6 shadow-xl" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between pb-3 border-b border-light-outline-variant">
+        <h3 id="cp-title" tabindex="-1" class="font-headline text-headline-sm focus:outline-none">Create Strategic Plan</h3>
+        <button type="button" data-close-modal="create-plan-modal" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <form id="create-plan-form" class="space-y-3 pt-4">
+        <div id="cp-error" hidden class="p-2.5 rounded-lg bg-light-error-container text-light-on-error-container text-body-sm"></div>
+        <label class="block text-label-sm font-label">Plan Title *<input id="cp-name" type="text" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block text-label-sm font-label">Planning Period *<input id="cp-period" type="text" placeholder="e.g. 2027–2030" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label">Responsible Leader *<input id="cp-leader" type="text" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block text-label-sm font-label">Start Date *<input id="cp-start" type="date" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label">End Date *<input id="cp-end" type="date" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+        </div>
+        <label class="block text-label-sm font-label">Executive Summary *<textarea id="cp-summary" rows="3" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></textarea></label>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="create-plan-modal" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-sm">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Create Draft Plan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. Edit / Review / Approve Strategic Plan Modal -->
+  <div id="edit-plan-modal" hidden role="dialog" aria-modal="true" aria-labelledby="ep-title" class="fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant w-full max-w-xl max-h-[921px] overflow-y-auto p-6 shadow-xl" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between pb-3 border-b border-light-outline-variant">
+        <h3 id="ep-title" tabindex="-1" class="font-headline text-headline-sm focus:outline-none">Edit / Review Strategic Plan</h3>
+        <button type="button" data-close-modal="edit-plan-modal" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <form id="edit-plan-form" class="space-y-3 pt-4">
+        <input id="ep-id" type="hidden">
+        <div id="ep-error" hidden class="p-2.5 rounded-lg bg-light-error-container text-light-on-error-container text-body-sm"></div>
+        <label class="block text-label-sm font-label">Plan Title *<input id="ep-name" type="text" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block text-label-sm font-label">Planning Period *<input id="ep-period" type="text" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label">Responsible Leader *<input id="ep-leader" type="text" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+        </div>
+        <label class="block text-label-sm font-label">Approval Status *
+          <select id="ep-status" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm">
+            <option value="Draft">Draft</option>
+            <option value="Under Review">Under Review</option>
+            <option value="Approved">Approved</option>
+            <option value="Active">Active</option>
+            <option value="Completed">Completed</option>
+            <option value="Archived">Archived</option>
+          </select>
+        </label>
+        <label class="block text-label-sm font-label">Revision / Review Note *<textarea id="ep-note" rows="2" required placeholder="Document reason for revision or approval decision..." class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></textarea></label>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="edit-plan-modal" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-sm">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Save Revision</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. Update Mission & Vision Modal -->
+  <div id="mission-modal" hidden role="dialog" aria-modal="true" aria-labelledby="mv-modal-title" class="fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant w-full max-w-xl max-h-[921px] overflow-y-auto p-6 shadow-xl" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between pb-3 border-b border-light-outline-variant">
+        <h3 id="mv-modal-title" tabindex="-1" class="font-headline text-headline-sm focus:outline-none">Update Mission, Vision &amp; Values</h3>
+        <button type="button" data-close-modal="mission-modal" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <form id="mission-form" class="space-y-3 pt-4">
+        <div id="mv-error" hidden class="p-2.5 rounded-lg bg-light-error-container text-light-on-error-container text-body-sm"></div>
+        <label class="block text-label-sm font-label">Mission Statement *<textarea id="mv-mission" rows="2" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></textarea></label>
+        <label class="block text-label-sm font-label">Vision Statement *<textarea id="mv-vision" rows="2" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></textarea></label>
+        <label class="block text-label-sm font-label">Core Organisational Values *<input id="mv-values" type="text" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+        <label class="block text-label-sm font-label">Long-Term Direction *<input id="mv-direction" type="text" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block text-label-sm font-label">Target Communities *<input id="mv-communities" type="text" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label">Primary Impact Areas *<input id="mv-impact" type="text" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+        </div>
+        <label class="block text-label-sm font-label">Revision Rationale *<input id="mv-reason" type="text" required placeholder="Why are these charter statements being updated?" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="mission-modal" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-sm">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Save New Version</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 5. Create / Edit Strategic Goal Modal -->
+  <div id="goal-modal" hidden role="dialog" aria-modal="true" aria-labelledby="gm-title" class="fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant w-full max-w-xl max-h-[921px] overflow-y-auto p-6 shadow-xl" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between pb-3 border-b border-light-outline-variant">
+        <h3 id="gm-title" tabindex="-1" class="font-headline text-headline-sm focus:outline-none">Create Strategic Goal</h3>
+        <button type="button" data-close-modal="goal-modal" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <form id="goal-form" class="space-y-3 pt-4">
+        <input id="gf-id" type="hidden">
+        <div id="gf-error" hidden class="p-2.5 rounded-lg bg-light-error-container text-light-on-error-container text-body-sm"></div>
+        <label class="block text-label-sm font-label">Related Strategic Plan *<select id="gf-plan" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></select></label>
+        <label class="block text-label-sm font-label">Goal Title *<input id="gf-title" type="text" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+        <label class="block text-label-sm font-label">Description *<textarea id="gf-desc" rows="2" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></textarea></label>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <label class="block text-label-sm font-label">Priority *
+            <select id="gf-priority" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm">
+              <option value="Critical">Critical</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+            </select>
+          </label>
+          <label class="block text-label-sm font-label">Department *<input id="gf-dept" type="text" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label">Goal Owner *<input id="gf-owner" type="text" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <label class="block text-label-sm font-label">Start Date *<input id="gf-start" type="date" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label">Target Date *<input id="gf-end" type="date" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label">Progress (%) *<input id="gf-progress" type="number" min="0" max="100" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block text-label-sm font-label">Status *
+            <select id="gf-status" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm">
+              <option value="Not Started">Not Started</option>
+              <option value="In Progress">In Progress</option>
+              <option value="At Risk">At Risk</option>
+              <option value="On Hold">On Hold</option>
+              <option value="Achieved">Achieved</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </label>
+          <label class="block text-label-sm font-label">Success Criteria *<input id="gf-criteria" type="text" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+        </div>
+        <label class="flex items-center gap-2 text-body-sm pt-1">
+          <input id="gf-completion-auth" type="checkbox" class="rounded border-light-outline-variant text-light-primary">
+          <span>Authorised Completion Review (required to mark Achieved at 100%)</span>
+        </label>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="goal-modal" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-sm">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Save Goal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 6. Create Strategic Initiative Modal -->
+  <div id="initiative-modal" hidden role="dialog" aria-modal="true" aria-labelledby="im-title" class="fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant w-full max-w-xl max-h-[921px] overflow-y-auto p-6 shadow-xl" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between pb-3 border-b border-light-outline-variant">
+        <h3 id="im-title" tabindex="-1" class="font-headline text-headline-sm focus:outline-none">Create Strategic Initiative</h3>
+        <button type="button" data-close-modal="initiative-modal" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <form id="initiative-form" class="space-y-3 pt-4">
+        <div id="if-error" hidden class="p-2.5 rounded-lg bg-light-error-container text-light-on-error-container text-body-sm"></div>
+        <label class="block text-label-sm font-label">Linked Strategic Goal *<select id="if-goal" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></select></label>
+        <label class="block text-label-sm font-label">Initiative Name *<input id="if-name" type="text" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+        <label class="block text-label-sm font-label">Description *<textarea id="if-desc" rows="2" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></textarea></label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block text-label-sm font-label">Responsible Team *<input id="if-team" type="text" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label">Initiative Owner *<input id="if-owner" type="text" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block text-label-sm font-label">Timeline *<input id="if-timeline" type="text" placeholder="e.g. Q1 2027 – Q4 2027" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label">Dependency (Optional)<select id="if-dep" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></select></label>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block text-label-sm font-label">Required Resources *<input id="if-res" type="text" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label">Key Risks *<input id="if-risks" type="text" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="initiative-modal" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-sm">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Create Initiative</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 7. Add Initiative Milestone Modal -->
+  <div id="milestone-modal" hidden role="dialog" aria-modal="true" aria-labelledby="ms-title" class="fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant w-full max-w-md max-h-[921px] overflow-y-auto p-6 shadow-xl" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between pb-3 border-b border-light-outline-variant">
+        <h3 id="ms-title" tabindex="-1" class="font-headline text-headline-sm focus:outline-none">Add Initiative Milestone</h3>
+        <button type="button" data-close-modal="milestone-modal" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <form id="milestone-form" class="space-y-3 pt-4">
+        <input id="msf-init-id" type="hidden">
+        <div id="msf-error" hidden class="p-2.5 rounded-lg bg-light-error-container text-light-on-error-container text-body-sm"></div>
+        <p id="msf-summary" class="text-body-sm text-light-on-surface-variant"></p>
+        <label class="block text-label-sm font-label">Milestone Title *<input id="msf-name" type="text" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+        <label class="block text-label-sm font-label">Target Date *<input id="msf-date" type="date" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+        <label class="block text-label-sm font-label">Updated Initiative Progress (%) *<input id="msf-progress" type="number" min="0" max="100" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="milestone-modal" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-sm">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Save Milestone</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 8. Add / Review SWOT Entry Modal -->
+  <div id="swot-modal" hidden role="dialog" aria-modal="true" aria-labelledby="sw-title" class="fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant w-full max-w-lg max-h-[921px] overflow-y-auto p-6 shadow-xl" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between pb-3 border-b border-light-outline-variant">
+        <h3 id="sw-title" tabindex="-1" class="font-headline text-headline-sm focus:outline-none">Add SWOT Entry</h3>
+        <button type="button" data-close-modal="swot-modal" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <form id="swot-form" class="space-y-3 pt-4">
+        <input id="swf-id" type="hidden">
+        <div id="swf-error" hidden class="p-2.5 rounded-lg bg-light-error-container text-light-on-error-container text-body-sm"></div>
+        <label class="block text-label-sm font-label">Related Strategic Plan *<select id="swf-plan" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></select></label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block text-label-sm font-label">Quadrant *
+            <select id="swf-quadrant" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm">
+              <option value="Strengths">Strengths</option>
+              <option value="Weaknesses">Weaknesses</option>
+              <option value="Opportunities">Opportunities</option>
+              <option value="Threats">Threats</option>
+            </select>
+          </label>
+          <label class="block text-label-sm font-label">Category *<input id="swf-category" type="text" placeholder="e.g. Governance, Funding" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+        </div>
+        <label class="block text-label-sm font-label">Description *<textarea id="swf-desc" rows="2" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></textarea></label>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <label class="block text-label-sm font-label">Priority *
+            <select id="swf-priority" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm">
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </label>
+          <label class="block text-label-sm font-label">Reviewer *<input id="swf-reviewer" type="text" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label">Review Status *
+            <select id="swf-status" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm">
+              <option value="Pending Review">Pending Review</option>
+              <option value="Verified">Verified</option>
+              <option value="Actioned">Actioned</option>
+            </select>
+          </label>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="swot-modal" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-sm">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Save SWOT Entry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 9. Create Strategic Indicator Modal -->
+  <div id="indicator-modal" hidden role="dialog" aria-modal="true" aria-labelledby="in-title" class="fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant w-full max-w-lg max-h-[921px] overflow-y-auto p-6 shadow-xl" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between pb-3 border-b border-light-outline-variant">
+        <h3 id="in-title" tabindex="-1" class="font-headline text-headline-sm focus:outline-none">Create Strategic Indicator</h3>
+        <button type="button" data-close-modal="indicator-modal" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <form id="indicator-form" class="space-y-3 pt-4">
+        <div id="inf-error" hidden class="p-2.5 rounded-lg bg-light-error-container text-light-on-error-container text-body-sm"></div>
+        <label class="block text-label-sm font-label">Related Strategic Goal *<select id="inf-goal" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></select></label>
+        <label class="block text-label-sm font-label">Indicator Name *<input id="inf-name" type="text" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <label class="block text-label-sm font-label">Baseline *<input id="inf-base" type="number" step="any" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label">Target *<input id="inf-target" type="number" step="any" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label">Unit *<input id="inf-unit" type="text" placeholder="%, INR Cr, Districts" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block text-label-sm font-label">Frequency *
+            <select id="inf-freq" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm">
+              <option value="Quarterly">Quarterly</option>
+              <option value="Semi-Annual">Semi-Annual</option>
+              <option value="Annual">Annual</option>
+            </select>
+          </label>
+          <label class="block text-label-sm font-label">Responsible Person *<input id="inf-owner" type="text" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="indicator-modal" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-sm">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Create Indicator</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 10. Record Indicator Update Modal -->
+  <div id="indicator-update-modal" hidden role="dialog" aria-modal="true" aria-labelledby="iu-title" class="fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant w-full max-w-md max-h-[921px] overflow-y-auto p-6 shadow-xl" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between pb-3 border-b border-light-outline-variant">
+        <h3 id="iu-title" tabindex="-1" class="font-headline text-headline-sm focus:outline-none">Record Indicator Measurement</h3>
+        <button type="button" data-close-modal="indicator-update-modal" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <form id="indicator-update-form" class="space-y-3 pt-4">
+        <div id="iuf-error" hidden class="p-2.5 rounded-lg bg-light-error-container text-light-on-error-container text-body-sm"></div>
+        <label class="block text-label-sm font-label">Strategic Indicator *<select id="iuf-id" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></select></label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block text-label-sm font-label">Measured Value *<input id="iuf-val" type="number" step="any" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label">Measurement Date *<input id="iuf-date" type="date" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+        </div>
+        <label class="block text-label-sm font-label">Evidence / Note *<input id="iuf-note" type="text" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="indicator-update-modal" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-sm">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Append Measurement</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 11. Plan Resource Requirements Modal -->
+  <div id="resource-modal" hidden role="dialog" aria-modal="true" aria-labelledby="rm-title" class="fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant w-full max-w-lg max-h-[921px] overflow-y-auto p-6 shadow-xl" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between pb-3 border-b border-light-outline-variant">
+        <h3 id="rm-title" tabindex="-1" class="font-headline text-headline-sm focus:outline-none">Plan Resource Requirements</h3>
+        <button type="button" data-close-modal="resource-modal" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <form id="resource-form" class="space-y-3 pt-4">
+        <div id="rf-error" hidden class="p-2.5 rounded-lg bg-light-error-container text-light-on-error-container text-body-sm"></div>
+        <label class="block text-label-sm font-label">Related Strategic Plan *<select id="rf-plan" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></select></label>
+        <label class="block text-label-sm font-label">Department / Strategic Priority *<input id="rf-dept" type="text" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block text-label-sm font-label">Estimated Requirement (INR Lakhs) *<input id="rf-est" type="number" min="1" step="0.5" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label">Approved Budget (INR Lakhs) *<input id="rf-app" type="number" min="0" step="0.5" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block text-label-sm font-label">Allocated (INR Lakhs) *<input id="rf-alloc" type="number" min="0" step="0.5" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label">Actual Spent (INR Lakhs) *<input id="rf-spent" type="number" min="0" step="0.5" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+        </div>
+        <label class="block text-label-sm font-label">Funding Priority *<input id="rf-priority" type="text" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="resource-modal" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-sm">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Save Resource Plan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 12. Schedule Strategic Review Modal -->
+  <div id="schedule-review-modal" hidden role="dialog" aria-modal="true" aria-labelledby="sr-title" class="fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant w-full max-w-md max-h-[921px] overflow-y-auto p-6 shadow-xl" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between pb-3 border-b border-light-outline-variant">
+        <h3 id="sr-title" tabindex="-1" class="font-headline text-headline-sm focus:outline-none">Schedule Strategic Review</h3>
+        <button type="button" data-close-modal="schedule-review-modal" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <form id="schedule-review-form" class="space-y-3 pt-4">
+        <div id="srf-error" hidden class="p-2.5 rounded-lg bg-light-error-container text-light-on-error-container text-body-sm"></div>
+        <label class="block text-label-sm font-label">Strategic Plan *<select id="srf-plan" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></select></label>
+        <label class="block text-label-sm font-label">Review Date *<input id="srf-date" type="date" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+        <label class="block text-label-sm font-label">Participants *<input id="srf-participants" type="text" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+        <label class="block text-label-sm font-label">Review Focus / Agenda *<textarea id="srf-focus" rows="2" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></textarea></label>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="schedule-review-modal" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-sm">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Schedule Review</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 13. Submit Strategic Review Modal -->
+  <div id="submit-review-modal" hidden role="dialog" aria-modal="true" aria-labelledby="subr-title" class="fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant w-full max-w-xl max-h-[921px] overflow-y-auto p-6 shadow-xl" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between pb-3 border-b border-light-outline-variant">
+        <h3 id="subr-title" tabindex="-1" class="font-headline text-headline-sm focus:outline-none">Submit Strategic Review</h3>
+        <button type="button" data-close-modal="submit-review-modal" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <form id="submit-review-form" class="space-y-3 pt-4">
+        <div id="subrf-error" hidden class="p-2.5 rounded-lg bg-light-error-container text-light-on-error-container text-body-sm"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block text-label-sm font-label">Strategic Plan *<select id="subrf-plan" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></select></label>
+          <label class="block text-label-sm font-label">Next Review Date *<input id="subrf-next" type="date" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+        </div>
+        <label class="block text-label-sm font-label">Participants *<input id="subrf-participants" type="text" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+        <label class="block text-label-sm font-label">Progress &amp; Goal/Initiative Assessment *<textarea id="subrf-assessment" rows="2" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></textarea></label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block text-label-sm font-label">Key Challenges *<input id="subrf-challenges" type="text" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label">Recommendations *<input id="subrf-recs" type="text" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+        </div>
+        <label class="block text-label-sm font-label">Leadership Decisions *<input id="subrf-decisions" type="text" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="submit-review-modal" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-sm">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Record Review</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 14. Create Corrective Action Modal -->
+  <div id="corrective-action-modal" hidden role="dialog" aria-modal="true" aria-labelledby="ca-title" class="fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant w-full max-w-md max-h-[921px] overflow-y-auto p-6 shadow-xl" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between pb-3 border-b border-light-outline-variant">
+        <h3 id="ca-title" tabindex="-1" class="font-headline text-headline-sm focus:outline-none">Create Corrective Action</h3>
+        <button type="button" data-close-modal="corrective-action-modal" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <form id="corrective-form" class="space-y-3 pt-4">
+        <div id="caf-error" hidden class="p-2.5 rounded-lg bg-light-error-container text-light-on-error-container text-body-sm"></div>
+        <label class="block text-label-sm font-label">Linked Review or Goal *<select id="caf-link" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></select></label>
+        <label class="block text-label-sm font-label">Corrective Action *<textarea id="caf-action" rows="2" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></textarea></label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block text-label-sm font-label">Owner *<input id="caf-owner" type="text" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label">Due Date *<input id="caf-due" type="date" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="corrective-action-modal" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-sm">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Save Corrective Action</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 15. Compare Strategic Plans Modal -->
+  <div id="compare-plans-modal" hidden role="dialog" aria-modal="true" aria-labelledby="cmp-title" class="fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant w-full max-w-3xl max-h-[921px] overflow-y-auto p-6 shadow-xl space-y-4" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between pb-3 border-b border-light-outline-variant">
+        <h3 id="cmp-title" tabindex="-1" class="font-headline text-headline-sm focus:outline-none">Compare Strategic Plans</h3>
+        <button type="button" data-close-modal="compare-plans-modal" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <label class="block text-label-sm font-label">Plan A<select id="cmp-plan-a" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></select></label>
+        <label class="block text-label-sm font-label">Plan B<select id="cmp-plan-b" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></select></label>
+      </div>
+      <div id="cmp-body" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+    </div>
+  </div>
+
+  <!-- 16. View Strategic History Modal -->
+  <div id="history-modal" hidden role="dialog" aria-modal="true" aria-labelledby="hist-title" class="fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant w-full max-w-2xl max-h-[921px] overflow-y-auto p-6 shadow-xl space-y-3" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between pb-3 border-b border-light-outline-variant">
+        <h3 id="hist-title" tabindex="-1" class="font-headline text-headline-sm focus:outline-none">Strategic Activity &amp; Audit History</h3>
+        <button type="button" data-close-modal="history-modal" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <div id="hist-body" class="space-y-2"></div>
+    </div>
+  </div>
+
+  <!-- 17. Confirmation Dialog for Destructive Actions -->
+  <div id="confirm-modal" hidden role="dialog" aria-modal="true" aria-labelledby="cfm-title" class="fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant w-full max-w-md max-h-[921px] overflow-y-auto p-6 shadow-xl space-y-4" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between pb-2 border-b border-light-outline-variant">
+        <h3 id="cfm-title" tabindex="-1" class="font-headline text-headline-sm text-light-error focus:outline-none">Confirm Action</h3>
+        <button type="button" data-close-modal="confirm-modal" aria-label="Close confirmation dialog" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <p id="cfm-message" class="text-body-sm text-light-on-surface"></p>
+      <div class="flex justify-end gap-2">
+        <button type="button" data-close-modal="confirm-modal" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-sm">Cancel</button>
+        <button id="cfm-confirm-btn" type="button" class="px-4 py-2 rounded-full bg-light-error text-light-on-error font-label text-label-sm">Confirm</button>
+      </div>
+    </div>
+  </div>
+<script src="./assets/js/strategic-planning.js"></script>
+
+
+</body></html>

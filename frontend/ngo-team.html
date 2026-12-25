@@ -1,0 +1,679 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team &amp; Members — NGO Connect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D6A337',
+        'on-accent': '#271900',
+        'success': '#1B4332',
+        'on-success': '#FFFFFF',
+        'light-primary': '#1B4332',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D8E8DF',
+        'light-on-primary-container': '#0E3727',
+        'light-secondary': '#3F665C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E9F0EC',
+        'light-on-secondary-container': '#274E45',
+        'light-tertiary': '#7B5800',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEFD7',
+        'light-on-tertiary-container': '#412D00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F4',
+        'light-on-background': '#1B1C19',
+        'light-surface': '#FBF9F4',
+        'light-surface-dim': '#DBDAD5',
+        'light-surface-bright': '#FBF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EE',
+        'light-surface-container': '#F0EEE9',
+        'light-surface-container-high': '#EAE8E3',
+        'light-surface-container-highest': '#E4E2DD',
+        'light-on-surface': '#1B1C19',
+        'light-surface-variant': '#DDE4DE',
+        'light-on-surface-variant': '#414844',
+        'light-outline': '#717973',
+        'light-outline-variant': '#C1C8C2',
+        'light-inverse-surface': '#30312E',
+        'light-inverse-on-surface': '#F2F1EC',
+        'light-inverse-primary': '#A5D0B9',
+        'dark-primary': '#A5D0B9',
+        'dark-on-primary': '#0E3727',
+        'dark-primary-container': '#1B4332',
+        'dark-on-primary-container': '#86AF99',
+        'dark-secondary': '#A6CFC3',
+        'dark-on-secondary': '#0D372F',
+        'dark-secondary-container': '#274E45',
+        'dark-on-secondary-container': '#95BDB2',
+        'dark-tertiary': '#F5BE50',
+        'dark-on-tertiary': '#412D00',
+        'dark-tertiary-container': '#503800',
+        'dark-on-tertiary-container': '#D19E33',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131411',
+        'dark-on-background': '#E4E2DD',
+        'dark-surface': '#131411',
+        'dark-surface-dim': '#131411',
+        'dark-surface-bright': '#393936',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1B1C19',
+        'dark-surface-container': '#1F201D',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-surface-container-highest': '#343532',
+        'dark-on-surface': '#E4E2DD',
+        'dark-surface-variant': '#414844',
+        'dark-on-surface-variant': '#C1C8C2',
+        'dark-outline': '#8B938D',
+        'dark-outline-variant': '#414844',
+        'dark-inverse-surface': '#E4E2DD',
+        'dark-inverse-on-surface': '#30312E',
+        'dark-inverse-primary': '#3F6653',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=Lato:wght@400;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+<link rel="stylesheet" href="./assets/css/common.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-light-inverse-surface/60 lg:hidden"></div>
+
+    <!-- NGO ADMIN LEFT SIDEBAR -->
+    <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-light-surface-container-low border-r border-light-outline-variant flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static lg:min-h-[1024px] transition-transform duration-surface-enter ease-surface-enter shrink-0" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-md p-gutter-lg">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between gap-2">
+          <a href="../ngo-connect-landing/NGOConnectLanding.html" class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3C7.029 3 3 7.029 3 12C3 16.971 7.029 21 12 21C16.971 21 21 16.971 21 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                <path d="M8.5 12.5C8.5 10.567 10.067 9 12 9C13.933 9 15.5 10.567 15.5 12.5C15.5 14.433 13.933 16 12 16" stroke="#D6A337" stroke-width="2" stroke-linecap="round"></path>
+                <circle cx="17.5" cy="6.5" r="2.25" fill="#D6A337"></circle>
+              </svg>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span class="font-headline text-headline-sm text-light-primary leading-none" data-design-text-token="headline-sm">NGO Connect</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant leading-tight" data-design-text-token="label-sm">NGO Admin Portal</span>
+            </div>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation sidebar" class="lg:hidden w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center text-light-on-surface shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Primary Admin Navigation (Members & Team active) -->
+        <nav aria-label="NGO Admin Navigation" class="flex flex-col gap-1">
+          <a href="../ngo-connect-admin-dashboard/NGOAdminDashboard.html" class="admin-nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span>Dashboard Overview</span>
+          </a>
+          <a href="../ngo-connect-profile/NGOProfile.html" class="admin-nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">apartment</span>
+            <span>Organisation Profile</span>
+          </a>
+          <a href="../ngo-connect-admin-projects/NGOAdminProjects.html" class="admin-nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">folder_open</span>
+            <span>Projects</span>
+          </a>
+          <a href="../ngo-connect-admin-dashboard/NGOAdminDashboard.html#finance-section" class="admin-nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance_wallet</span>
+            <span>Donations &amp; Finance</span>
+          </a>
+          <a href="../ngo-connect-admin-dashboard/NGOAdminDashboard.html#finance-section" class="admin-nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+            <span>Expenses</span>
+          </a>
+          <a href="../ngo-connect-admin-dashboard/NGOAdminDashboard.html#volunteer-team-section" class="admin-nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">volunteer_activism</span>
+            <span>Volunteers</span>
+          </a>
+          <a href="#team-header" aria-current="page" class="admin-nav-link flex items-center gap-3 px-3 py-2 rounded-lg bg-light-primary-container text-light-on-primary-container font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span>
+            <span>Members &amp; Team</span>
+          </a>
+          <a href="../ngo-connect-admin-dashboard/NGOAdminDashboard.html#resource-exchange-section" class="admin-nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">swap_horiz</span>
+            <span>Resource Exchange</span>
+          </a>
+          <a href="../ngo-connect-admin-dashboard/NGOAdminDashboard.html#needs-attention-section" class="admin-nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat_bubble_outline</span>
+            <span>Messages</span>
+          </a>
+          <a href="../ngo-connect-admin-dashboard/NGOAdminDashboard.html#finance-section" class="admin-nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">assessment</span>
+            <span>Reports &amp; Transparency</span>
+          </a>
+          <a href="../ngo-connect-admin-dashboard/NGOAdminDashboard.html" class="admin-nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+            <span>Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Help, Admin Profile & Logout -->
+      <div class="p-gutter-lg border-t border-light-outline-variant flex flex-col gap-2.5">
+        <a href="#footer-support" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">help_outline</span>
+          <span>Help &amp; Support</span>
+        </a>
+
+        <div class="flex items-center gap-2.5 p-2 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+          <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-label text-label-md flex items-center justify-center shrink-0">AR</div>
+          <div class="min-w-0 flex-1">
+            <p class="font-label text-label-md text-light-on-surface truncate">Alex Rao</p>
+            <p class="font-body text-label-sm text-light-on-surface-variant truncate">Administrator · Demo</p>
+          </div>
+        </div>
+
+        <a href="../ngo-connect-login/NGOConnectLogin.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-error hover:bg-light-error-container font-label text-label-md transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP HEADER -->
+      <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant px-gutter-lg md:px-10 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation sidebar" class="lg:hidden w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-on-surface shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+
+          <button id="collapse-sidebar-btn" type="button" aria-label="Toggle sidebar" class="hidden lg:inline-flex w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant items-center justify-center text-light-on-surface hover:bg-light-secondary-container transition-colors shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_right</span>
+          </button>
+
+          <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 font-label text-label-md text-light-on-surface-variant">
+            <a href="../ngo-connect-admin-dashboard/NGOAdminDashboard.html" class="hover:text-light-primary">Dashboard</a>
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">chevron_right</span>
+            <span class="text-light-primary" aria-current="page">Team &amp; Members</span>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-2.5 shrink-0 relative">
+          <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">info</span>
+            Demo Data
+          </span>
+
+          <!-- Notification Dropdown -->
+          <div class="relative">
+            <button id="notif-menu-btn" type="button" aria-label="Open team notifications" aria-expanded="false" class="relative w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:bg-light-secondary-container transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+              <span class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-accent"></span>
+            </button>
+
+            <div id="notif-dropdown" hidden class="absolute right-0 top-12 w-80 max-w-[calc(100vw-2rem)] rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-lg p-3 z-40 flex flex-col gap-2">
+              <div class="flex items-center justify-between pb-2 border-b border-light-outline-variant">
+                <span class="font-label text-label-md text-light-on-surface">Team Alerts (Demo)</span>
+                <span class="px-2 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">2 Updates</span>
+              </div>
+              <div class="flex flex-col divide-y divide-light-outline-variant text-left">
+                <div class="py-2 first:pt-0">
+                  <p class="font-label text-label-sm text-light-on-surface">Pending invitation: Priya Kulkarni</p>
+                  <p class="font-body text-label-sm text-light-on-surface-variant">Volunteer Coordinator · Sent 2 days ago</p>
+                </div>
+                <div class="py-2 last:pb-0">
+                  <p class="font-label text-label-sm text-light-on-surface">Role audit log updated</p>
+                  <p class="font-body text-label-sm text-light-on-surface-variant">Rohan Mehta assigned to Rural Education</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Account Menu Button -->
+          <div class="relative">
+            <button id="account-menu-btn" type="button" aria-expanded="false" class="flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary transition-colors">
+              <div class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary font-label text-label-md flex items-center justify-center shrink-0">AR</div>
+              <div class="hidden sm:flex flex-col text-left">
+                <span class="font-label text-label-md text-light-on-surface leading-tight">Alex Rao</span>
+                <span class="font-body text-label-sm text-light-on-surface-variant leading-tight">Administrator</span>
+              </div>
+              <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+
+            <div id="account-dropdown" hidden class="absolute right-0 top-12 w-56 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-lg p-2 z-40">
+              <div class="px-3 py-2 border-b border-light-outline-variant mb-1">
+                <p class="font-label text-label-md text-light-on-surface">Alex Rao</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Vidya Setu Foundation (Sample)</p>
+              </div>
+              <a href="../ngo-connect-admin-dashboard/NGOAdminDashboard.html" class="flex items-center gap-2 px-3 py-2 rounded-lg font-body text-body-sm text-light-on-surface hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+                Dashboard Overview
+              </a>
+              <a href="../ngo-connect-admin-projects/NGOAdminProjects.html" class="flex items-center gap-2 px-3 py-2 rounded-lg font-body text-body-sm text-light-on-surface hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">folder_open</span>
+                Projects Management
+              </a>
+              <div class="border-t border-light-outline-variant mt-1 pt-1">
+                <a href="../ngo-connect-login/NGOConnectLogin.html" class="flex items-center gap-2 px-3 py-2 rounded-lg font-body text-body-sm text-light-error hover:bg-light-error-container">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+                  Logout
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Prototype Toast -->
+      <div id="proto-toast" hidden role="status" aria-live="polite" class="mx-gutter-lg md:mx-10 mt-4 p-3.5 rounded-xl bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">check_circle</span>
+          <span id="proto-toast-msg" class="font-body text-body-sm"></span>
+        </div>
+        <button id="close-proto-toast" type="button" aria-label="Dismiss notice" class="text-light-on-secondary-container hover:opacity-75 shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- MAIN CONTENT -->
+      <main class="flex-1 p-gutter-lg md:p-10 flex flex-col gap-gutter-xl max-w-7xl w-full mx-auto">
+
+        <!-- 1. PAGE HEADER -->
+        <section id="team-header" class="rounded-xl bg-light-primary text-light-on-primary p-gutter-lg md:p-gutter-xl shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1.5">
+            <div class="flex flex-wrap items-center gap-2 text-accent font-label text-label-sm">
+              <span>Vidya Setu Foundation (Sample Data)</span>
+              <span>·</span>
+              <span class="px-2 py-0.5 rounded-full bg-accent text-on-accent font-label text-label-sm">Demo Data</span>
+            </div>
+            <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-primary text-balance" data-design-text-token="headline-lg">Team &amp; Members</h1>
+            <p class="font-body text-body-md text-light-primary-container max-w-2xl text-pretty" data-design-text-token="body-md">Manage your organisation&#39;s people, roles and access.</p>
+          </div>
+
+          <button id="open-invite-modal-btn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-accent text-on-accent font-label text-label-md hover:opacity-95 transition-opacity self-start lg:self-auto shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+            <span>Invite Member</span>
+          </button>
+        </section>
+
+        <!-- 2. TEAM OVERVIEW CARDS -->
+        <section aria-label="Team Overview Statistics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+          <div class="h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-gutter-md flex items-center justify-between gap-3">
+            <div>
+              <span class="font-label text-label-sm text-light-on-surface-variant block">Total Members</span>
+              <span id="stat-total" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary tabular-nums">7</span>
+            </div>
+            <div class="w-10 h-10 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">groups</span>
+            </div>
+          </div>
+
+          <div class="h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-gutter-md flex items-center justify-between gap-3">
+            <div>
+              <span class="font-label text-label-sm text-light-on-surface-variant block">Active Members</span>
+              <span id="stat-active" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary tabular-nums">5</span>
+            </div>
+            <div class="w-10 h-10 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">verified_user</span>
+            </div>
+          </div>
+
+          <div class="h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-gutter-md flex items-center justify-between gap-3">
+            <div>
+              <span class="font-label text-label-sm text-light-on-surface-variant block">Pending Invitations</span>
+              <span id="stat-pending" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-tertiary tabular-nums">1</span>
+            </div>
+            <div class="w-10 h-10 rounded-full bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">mark_email_unread</span>
+            </div>
+          </div>
+
+          <div class="h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-gutter-md flex items-center justify-between gap-3">
+            <div>
+              <span class="font-label text-label-sm text-light-on-surface-variant block">Suspended Members</span>
+              <span id="stat-suspended" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-error tabular-nums">1</span>
+            </div>
+            <div class="w-10 h-10 rounded-full bg-light-error-container text-light-on-error-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person_off</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. SEARCH & FILTERS -->
+        <section aria-label="Search and Filter Team Members" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-gutter-md md:p-gutter-lg grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-center">
+          <div class="lg:col-span-4 relative">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+            <label for="member-search" class="sr-only">Search by member name or email</label>
+            <input id="member-search" type="search" placeholder="Search by name or email..." class="w-full pl-9 pr-3 py-2 rounded-lg border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+          </div>
+
+          <div class="lg:col-span-2">
+            <label for="role-filter" class="sr-only">Filter by role</label>
+            <select id="role-filter" class="w-full py-2 px-3 rounded-lg border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+              <option value="all">All Roles</option>
+              <option value="NGO Leader">NGO Leader</option>
+              <option value="Administrator">Administrator</option>
+              <option value="Project Manager">Project Manager</option>
+              <option value="Finance Manager">Finance Manager</option>
+              <option value="Volunteer Coordinator">Volunteer Coordinator</option>
+              <option value="General Member">General Member</option>
+            </select>
+          </div>
+
+          <div class="lg:col-span-2">
+            <label for="status-filter" class="sr-only">Filter by membership status</label>
+            <select id="status-filter" class="w-full py-2 px-3 rounded-lg border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+              <option value="all">All Statuses</option>
+              <option value="Active">Active</option>
+              <option value="Pending Invitation">Pending Invitation</option>
+              <option value="Suspended">Suspended</option>
+            </select>
+          </div>
+
+          <div class="lg:col-span-2">
+            <label for="dept-filter" class="sr-only">Filter by department or project</label>
+            <select id="dept-filter" class="w-full py-2 px-3 rounded-lg border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+              <option value="all">All Departments</option>
+              <option value="Leadership">Leadership</option>
+              <option value="Operations">Operations</option>
+              <option value="Programmes">Programmes</option>
+              <option value="Finance">Finance</option>
+              <option value="Volunteer Engagement">Volunteer Engagement</option>
+              <option value="Field Support">Field Support</option>
+            </select>
+          </div>
+
+          <div class="lg:col-span-2">
+            <label for="sort-select" class="sr-only">Sort members</label>
+            <select id="sort-select" class="w-full py-2 px-3 rounded-lg border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+              <option value="joined">Recently Joined</option>
+              <option value="name">Name (A–Z)</option>
+              <option value="role">Role Hierarchy</option>
+            </select>
+          </div>
+        </section>
+
+        <!-- 4. MEMBERS TABLE -->
+        <section aria-label="Organisation Members Table" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[960px]">
+              <thead>
+                <tr class="border-b border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface-variant">
+                  <th class="py-3 px-4">Member</th>
+                  <th class="py-3 px-4">Assigned Role</th>
+                  <th class="py-3 px-4">Department</th>
+                  <th class="py-3 px-4">Assigned Projects</th>
+                  <th class="py-3 px-4">Date Joined</th>
+                  <th class="py-3 px-4">Status</th>
+                  <th class="py-3 px-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="members-table-body" class="divide-y divide-light-outline-variant"></tbody>
+            </table>
+          </div>
+
+          <!-- Empty State -->
+          <div id="members-empty" hidden class="p-gutter-xl text-center flex flex-col items-center justify-center gap-3">
+            <div class="w-12 h-12 rounded-full bg-light-secondary-container text-light-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person_search</span>
+            </div>
+            <h2 class="font-headline text-headline-sm text-light-on-surface">No members match your filters</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant max-w-md text-pretty">Try clearing your search query or adjusting the role, department, and status filters.</p>
+            <button id="reset-filters-btn" type="button" class="mt-1 px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:opacity-95 transition-opacity">Reset All Filters</button>
+          </div>
+        </section>
+
+        <!-- 5. ROLE MANAGEMENT & ACCESS CONTROL + AUDIT LOG -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- Role Management Reference (7 cols) -->
+          <section aria-labelledby="roles-heading" class="lg:col-span-7 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="pb-3 border-b border-light-outline-variant">
+              <h2 id="roles-heading" class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Role Management &amp; Permissions</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Permissions differ by role. Only authorised NGO Leaders or Administrators can manage team membership.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-xl bg-light-surface-container-low border border-light-outline-variant">
+                <p class="font-label text-label-md text-light-primary">NGO Leader</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Full organisational governance, verification authority, and ability to assign any role.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-light-surface-container-low border border-light-outline-variant">
+                <p class="font-label text-label-md text-light-primary">Administrator</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Manages team members, projects, and settings. Cannot demote an NGO Leader or grant higher authority.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-light-surface-container-low border border-light-outline-variant">
+                <p class="font-label text-label-md text-light-on-surface">Project Manager</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Creates and updates assigned projects, milestones, and field activities.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-light-surface-container-low border border-light-outline-variant">
+                <p class="font-label text-label-md text-light-on-surface">Finance Manager</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Reviews donation ledgers, allocates project budgets, and verifies expense records.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-light-surface-container-low border border-light-outline-variant">
+                <p class="font-label text-label-md text-light-on-surface">Volunteer Coordinator</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Reviews volunteer applications, manages shift schedules, and verifies volunteer hours.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-light-surface-container-low border border-light-outline-variant">
+                <p class="font-label text-label-md text-light-on-surface">General Member</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Participates in assigned projects. Cannot manage membership, change own role, or grant permissions.</p>
+              </div>
+            </div>
+
+            <div class="rounded-lg bg-light-secondary-container/60 border border-light-outline-variant p-3.5 flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">security</span>
+              <p class="font-body text-body-sm text-light-on-secondary-container text-pretty">Access-Control Policy: Members cannot assign roles above their own authority or self-elevate permissions. Sensitive changes require confirmation and are logged.</p>
+            </div>
+          </section>
+
+          <!-- Membership Audit & Activity Log (5 cols) -->
+          <section aria-labelledby="audit-heading" class="lg:col-span-5 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-light-outline-variant">
+              <div>
+                <h2 id="audit-heading" class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Membership Activity Log</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Recorded access and role updates (Demo).</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">Audit Trail</span>
+            </div>
+            <div id="audit-log-list" class="flex flex-col divide-y divide-light-outline-variant"></div>
+          </section>
+
+        </div>
+
+      </main>
+
+      <!-- Minimal Footer -->
+      <footer id="footer-support" class="border-t border-light-outline-variant bg-light-surface-container-low px-gutter-lg md:px-10 py-6 mt-auto">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+          <div class="flex items-center gap-2">
+            <span class="font-headline text-title-md text-light-primary">NGO Connect</span>
+            <span class="text-light-outline-variant">·</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">© 2026 NGO Connect. Fictional demonstration data.</span>
+          </div>
+          <nav aria-label="Footer Links" class="flex flex-wrap items-center justify-center gap-4 font-label text-label-sm text-light-on-surface-variant">
+            <a href="../ngo-connect-admin-dashboard/NGOAdminDashboard.html" class="hover:text-light-primary">Admin Overview</a>
+            <a href="../ngo-connect-admin-projects/NGOAdminProjects.html" class="hover:text-light-primary">Projects</a>
+          </nav>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- 6. INVITE MEMBER MODAL -->
+  <div id="invite-modal" hidden role="dialog" aria-modal="true" aria-labelledby="invite-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-light-inverse-surface/60">
+    <div class="w-full max-w-lg max-h-[921px] overflow-y-auto rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-lg p-gutter-lg flex flex-col gap-gutter-md" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-light-outline-variant">
+        <div>
+          <span class="px-2 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">Prototype · No Email Sent</span>
+          <h2 id="invite-modal-title" class="font-headline text-headline-sm text-light-on-surface mt-1">Invite Team Member</h2>
+        </div>
+        <button id="invite-modal-close" type="button" aria-label="Close invite member dialog" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center text-light-on-surface-variant shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="invite-form" novalidate class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-1">
+          <label for="inv-name" class="font-label text-label-md text-light-on-surface">Full Name <span class="text-light-error">*</span></label>
+          <input id="inv-name" type="text" required placeholder="e.g., Vikram Joshi" class="w-full rounded-lg border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+          <p id="err-inv-name" hidden class="font-body text-label-sm text-light-error"></p>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="inv-email" class="font-label text-label-md text-light-on-surface">Email Address <span class="text-light-error">*</span></label>
+          <input id="inv-email" type="email" required placeholder="e.g., vikram.joshi@vidyasetu-sample.org" class="w-full rounded-lg border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+          <p id="err-inv-email" hidden class="font-body text-label-sm text-light-error"></p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="flex flex-col gap-1">
+            <label for="inv-role" class="font-label text-label-md text-light-on-surface">Role Selection <span class="text-light-error">*</span></label>
+            <select id="inv-role" required class="w-full rounded-lg border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+              <option value="Administrator">Administrator</option>
+              <option value="Project Manager">Project Manager</option>
+              <option value="Finance Manager">Finance Manager</option>
+              <option value="Volunteer Coordinator">Volunteer Coordinator</option>
+              <option value="General Member" selected>General Member</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label for="inv-dept" class="font-label text-label-md text-light-on-surface">Department <span class="text-light-error">*</span></label>
+            <select id="inv-dept" required class="w-full rounded-lg border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+              <option value="Programmes">Programmes</option>
+              <option value="Operations">Operations</option>
+              <option value="Finance">Finance</option>
+              <option value="Volunteer Engagement">Volunteer Engagement</option>
+              <option value="Field Support">Field Support</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="inv-project" class="font-label text-label-md text-light-on-surface">Optional Project Assignment</label>
+          <select id="inv-project" class="w-full rounded-lg border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+            <option value>None (Assign later)</option>
+            <option value="Digital Learning Initiative">Digital Learning Initiative</option>
+            <option value="Community Health Support">Community Health Support</option>
+            <option value="Rural Education Development">Rural Education Development</option>
+            <option value="Clean Water Access Programme">Clean Water Access Programme</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="inv-message" class="font-label text-label-md text-light-on-surface">Personal Invitation Message</label>
+          <textarea id="inv-message" rows="2" placeholder="Welcome to Vidya Setu Foundation on NGO Connect..." class="w-full rounded-lg border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary"></textarea>
+        </div>
+
+        <p class="font-body text-label-sm text-light-on-surface-variant">Note: As an Administrator, you can invite roles up to Administrator. Only an NGO Leader can appoint another NGO Leader.</p>
+
+        <div class="flex items-center justify-end gap-2 pt-3 border-t border-light-outline-variant">
+          <button id="invite-cancel-btn" type="button" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-container transition-colors">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95 transition-opacity">Send Invitation</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 7 & 8. MEMBER DETAILS / ACTION / CONFIRMATION MODAL -->
+  <div id="member-modal" hidden role="dialog" aria-modal="true" aria-labelledby="member-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-light-inverse-surface/60">
+    <div class="w-full max-w-lg max-h-[921px] overflow-y-auto rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-lg p-gutter-lg flex flex-col gap-gutter-md" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-light-outline-variant">
+        <div>
+          <span id="member-modal-badge" class="inline-block px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm mb-1">Demo Data</span>
+          <h2 id="member-modal-title" tabindex="-1" class="font-headline text-headline-sm text-light-on-surface focus:outline-none">Member Details</h2>
+        </div>
+        <button id="member-modal-close" type="button" aria-label="Close member dialog" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center text-light-on-surface-variant shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div id="member-modal-body" class="font-body text-body-sm text-light-on-surface-variant flex flex-col gap-3"></div>
+
+      <div class="flex items-center justify-end gap-2 pt-3 border-t border-light-outline-variant">
+        <button id="member-modal-cancel" type="button" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-container transition-colors">Cancel</button>
+        <button id="member-modal-confirm" type="button" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95 transition-opacity">Done</button>
+      </div>
+    </div>
+  </div>
+
+<script src="./assets/js/ngo-team.js"></script>
+
+
+</body></html>

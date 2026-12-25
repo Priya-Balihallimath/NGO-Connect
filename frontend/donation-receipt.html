@@ -1,0 +1,659 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FBF9F4">
+  <meta name="description" content="Payment confirmation and digital donation receipt for NGO Connect.">
+  <title>Payment Confirmation &amp; Digital Receipt — NGO Connect</title>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <script>
+    tailwind = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            accent: '#D6A337',
+            success: '#1B4332',
+            'light-primary': '#1B4332',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#D8E8DF',
+            'light-on-primary-container': '#0E3727',
+            'light-secondary': '#3F665C',
+            'light-secondary-container': '#E9F0EC',
+            'light-on-secondary-container': '#274E45',
+            'light-tertiary': '#7B5800',
+            'light-tertiary-container': '#FFEFD7',
+            'light-on-tertiary-container': '#412D00',
+            'light-error': '#BA1A1A',
+            'light-error-container': '#FFDAD6',
+            'light-on-error-container': '#93000A',
+            'light-background': '#FBF9F4',
+            'light-surface': '#FBF9F4',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#F5F3EE',
+            'light-surface-container': '#F0EEE9',
+            'light-surface-container-high': '#EAE8E3',
+            'light-on-surface': '#1B1C19',
+            'light-on-surface-variant': '#414844',
+            'light-outline': '#717973',
+            'light-outline-variant': '#C1C8C2'
+          },
+          borderRadius: {
+            sm: '4px',
+            DEFAULT: '8px',
+            md: '12px',
+            lg: '16px',
+            xl: '24px',
+            full: '9999px'
+          },
+          spacing: {
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px'
+          },
+          fontFamily: {
+            display: ['Cormorant Garamond', 'serif'],
+            headline: ['Cormorant Garamond', 'serif'],
+            title: ['Lato', 'sans-serif'],
+            body: ['Lato', 'sans-serif'],
+            label: ['Lato', 'sans-serif'],
+            mono: ['Spline Sans Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lato:wght@400;600;700&family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+
+  <link rel="stylesheet" href="./assets/css/common.css">
+
+  <style>
+    /* Ensure hidden state panels remain hidden even when they use Tailwind flex classes. */
+    [hidden] {
+      display: none !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-width: 320px;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .state-switch-btn[aria-pressed="true"] {
+      background-color: #1B4332;
+      color: #FFFFFF;
+    }
+
+    .state-switch-btn:focus-visible,
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid #1B4332;
+      outline-offset: 3px;
+    }
+
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+
+      #receipt-card,
+      #receipt-card * {
+        visibility: visible !important;
+      }
+
+      #receipt-card {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 100% !important;
+        border: 0 !important;
+        box-shadow: none !important;
+      }
+
+      #receipt-card button,
+      #receipt-action-toast {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- NAVIGATION -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 md:px-12 h-20 flex items-center justify-between gap-6">
+
+        <a href="./public-landing.html" class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-md bg-light-primary text-white flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined" aria-hidden="true">volunteer_activism</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-headline text-2xl text-light-primary leading-none">NGO Connect</span>
+            <span class="hidden sm:block text-xs text-light-on-surface-variant">Connecting Generosity with Accountability</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-8">
+          <a href="./public-landing.html" class="text-sm text-light-on-surface-variant hover:text-light-primary">Home</a>
+          <a href="./Explore-ngo.html" class="text-sm text-light-on-surface-variant hover:text-light-primary">Explore NGOs</a>
+          <a href="./public-landing.html#impact" class="text-sm text-light-on-surface-variant hover:text-light-primary">Our Impact</a>
+          <a href="#donation-summary" aria-current="page" class="text-sm text-light-primary border-b-2 border-accent pb-1">My Donations</a>
+        </nav>
+
+        <a href="#donation-summary" class="hidden md:flex items-center gap-2 px-3 py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant">
+          <span class="w-8 h-8 rounded-full bg-light-primary text-white flex items-center justify-center text-xs font-bold">DN</span>
+          <span class="text-sm font-bold">Donor Account</span>
+        </a>
+
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          class="lg:hidden w-10 h-10 rounded-full border border-light-outline-variant flex items-center justify-center"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu">
+          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <div id="mobile-menu" hidden class="lg:hidden border-t border-light-outline-variant bg-light-surface-container-low px-6 py-5">
+        <nav aria-label="Mobile Navigation" class="flex flex-col gap-4">
+          <a href="./public-landing.html">Home</a>
+          <a href="./Explore-ngo.html">Explore NGOs</a>
+          <a href="./public-landing.html#impact">Our Impact</a>
+          <a href="#donation-summary">My Donations</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- BREADCRUMB AND DEMO CONTROLS -->
+    <div class="bg-light-surface-container-low border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 md:px-12 py-4 flex flex-wrap items-center justify-between gap-4">
+        <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-sm text-light-on-surface-variant">
+          <a href="./public-landing.html" class="hover:text-light-primary">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="./Explore-ngo.html" class="hover:text-light-primary">Explore NGOs</a>
+          <span aria-hidden="true">/</span>
+          <a href="./ngo-profile.html" class="hover:text-light-primary">Vidya Setu Foundation</a>
+          <span aria-hidden="true">/</span>
+          <span class="text-light-primary font-bold" aria-current="page">Confirmation</span>
+        </nav>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="px-3 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container text-xs font-bold">
+            Sample Transaction Preview
+          </span>
+
+          <div role="group" aria-label="Preview payment status" class="inline-flex items-center rounded-full border border-light-outline-variant bg-white p-1">
+            <button type="button" data-state-btn="successful" aria-pressed="true" class="state-switch-btn px-3 py-1 rounded-full text-xs font-bold">Successful</button>
+            <button type="button" data-state-btn="processing" aria-pressed="false" class="state-switch-btn px-3 py-1 rounded-full text-xs font-bold">Processing</button>
+            <button type="button" data-state-btn="failed" aria-pressed="false" class="state-switch-btn px-3 py-1 rounded-full text-xs font-bold">Failed</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main class="flex-1 py-10 md:py-14">
+      <div class="max-w-5xl mx-auto px-6 md:px-12 flex flex-col gap-8">
+
+        <!-- SUCCESS STATUS -->
+        <section id="status-banner-successful" class="rounded-xl bg-white border border-light-outline-variant p-8 md:p-10 shadow-sm text-center flex flex-col items-center gap-4">
+          <div class="w-16 h-16 rounded-full bg-light-primary-container text-light-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-5xl" aria-hidden="true">check_circle</span>
+          </div>
+
+          <span class="px-4 py-1 rounded-full bg-light-primary-container text-light-on-primary-container text-xs font-bold">
+            Payment Status: Successful · Sample Transaction
+          </span>
+
+          <h1 class="font-display text-4xl md:text-5xl text-light-primary font-bold">
+            Your Donation Was Successful!
+          </h1>
+
+          <p class="text-lg text-light-on-surface-variant max-w-2xl">
+            Thank you for being part of a meaningful change. Your contribution has been successfully received by the payment gateway and recorded.
+          </p>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-5 border-t border-light-outline-variant w-full max-w-3xl">
+            <div>
+              <p class="text-xs uppercase text-light-on-surface-variant">Payment Status</p>
+              <p class="font-bold text-light-primary">Successful</p>
+            </div>
+            <div>
+              <p class="text-xs uppercase text-light-on-surface-variant">Transaction ID</p>
+              <p data-field="txnId" class="font-mono text-sm">TXN-2026-009</p>
+            </div>
+            <div>
+              <p class="text-xs uppercase text-light-on-surface-variant">Date</p>
+              <p data-field="paymentDateShort" class="font-mono text-sm">15 December 2026</p>
+            </div>
+            <div>
+              <p class="text-xs uppercase text-light-on-surface-variant">Amount</p>
+              <p data-field="amountFormatted" class="font-mono font-bold text-light-primary">₹1,000</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROCESSING STATUS -->
+        <section id="status-banner-processing" hidden class="rounded-xl bg-white border border-light-outline-variant p-8 md:p-10 shadow-sm text-center flex flex-col items-center gap-4">
+          <div class="w-16 h-16 rounded-full bg-light-tertiary-container text-light-tertiary flex items-center justify-center">
+            <span class="material-symbols-outlined text-5xl" aria-hidden="true">hourglass_top</span>
+          </div>
+
+          <span class="px-4 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container text-xs font-bold">
+            Payment Status: Processing · Confirmation Pending
+          </span>
+
+          <h1 class="font-display text-4xl md:text-5xl font-bold">Your Payment Is Being Processed</h1>
+
+          <p class="text-lg text-light-on-surface-variant max-w-2xl">
+            Payment confirmation from the gateway is pending for your contribution to
+            <span data-field="ngoName">Vidya Setu Foundation</span>.
+            The final digital receipt will be available only after gateway confirmation.
+          </p>
+
+          <div class="flex flex-wrap justify-center gap-8 pt-4 border-t border-light-outline-variant w-full max-w-xl">
+            <div>
+              <p class="text-xs uppercase text-light-on-surface-variant">Transaction ID</p>
+              <p data-field="txnId" class="font-mono">TXN-2026-009</p>
+            </div>
+            <div>
+              <p class="text-xs uppercase text-light-on-surface-variant">Date</p>
+              <p data-field="paymentDateShort" class="font-mono">15 December 2026</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- FAILED STATUS -->
+        <section id="status-banner-failed" hidden class="rounded-xl bg-white border border-light-outline-variant p-8 md:p-10 shadow-sm text-center flex flex-col items-center gap-4">
+          <div class="w-16 h-16 rounded-full bg-light-error-container text-light-error flex items-center justify-center">
+            <span class="material-symbols-outlined text-5xl" aria-hidden="true">error</span>
+          </div>
+
+          <span class="px-4 py-1 rounded-full bg-light-error-container text-light-on-error-container text-xs font-bold">
+            Payment Status: Failed · Not Completed
+          </span>
+
+          <h1 class="font-display text-4xl md:text-5xl text-light-error font-bold">Payment Was Not Successful</h1>
+
+          <p class="text-lg text-light-on-surface-variant max-w-2xl">
+            Your payment has not been confirmed. Please check your payment status before attempting another transaction to avoid duplicate payments.
+          </p>
+
+          <div class="flex flex-wrap justify-center gap-3">
+            <a href="./Secure-donation.html" class="px-6 py-3 rounded-full bg-light-primary text-white font-bold">
+              Retry Payment
+            </a>
+            <a href="#donation-summary" class="px-6 py-3 rounded-full border border-light-outline-variant text-light-primary font-bold">
+              View Donation Details
+            </a>
+          </div>
+        </section>
+
+        <!-- DONATION SUMMARY AND RECEIPT -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+          <!-- DONATION SUMMARY -->
+          <section id="donation-summary" class="lg:col-span-5 rounded-xl bg-white border border-light-outline-variant p-6 md:p-8 shadow-sm">
+            <div class="flex items-center justify-between gap-2 border-b border-light-outline-variant pb-4 mb-3">
+              <h2 class="font-headline text-2xl font-bold">Donation Summary</h2>
+              <span class="px-2 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container text-xs font-bold">Sample</span>
+            </div>
+
+            <dl class="divide-y divide-light-outline-variant text-sm">
+              <div class="py-3 flex justify-between gap-3">
+                <dt class="text-light-on-surface-variant">Donor Name</dt>
+                <dd data-field="donorName" class="font-bold text-right">Sample Donor</dd>
+              </div>
+              <div class="py-3 flex justify-between gap-3">
+                <dt class="text-light-on-surface-variant">NGO</dt>
+                <dd data-field="ngoName" class="font-bold text-light-primary text-right">Vidya Setu Foundation</dd>
+              </div>
+              <div class="py-3 flex justify-between gap-3">
+                <dt class="text-light-on-surface-variant">Project</dt>
+                <dd data-field="projectName" class="font-bold text-right">Digital Learning for Rural Students</dd>
+              </div>
+              <div class="py-3 flex justify-between gap-3">
+                <dt class="text-light-on-surface-variant">Donation Amount</dt>
+                <dd data-field="amountFormatted" class="font-mono font-bold text-light-primary">₹1,000</dd>
+              </div>
+              <div class="py-3 flex justify-between gap-3">
+                <dt class="text-light-on-surface-variant">Donation Type</dt>
+                <dd data-field="frequency">One-time</dd>
+              </div>
+              <div class="py-3 flex justify-between gap-3">
+                <dt class="text-light-on-surface-variant">NGO Representative</dt>
+                <dd data-field="representative" class="font-bold text-right">Sample NGO Representative</dd>
+              </div>
+              <div class="py-3">
+                <p class="text-light-on-surface-variant">Representative's Role</p>
+                <p class="font-bold text-right">Contact Person</p>
+                <p class="text-xs text-light-on-surface-variant text-right mt-1">
+                  Contact/reference person only — donation is paid to the NGO's verified official institutional account.
+                </p>
+              </div>
+              <div class="py-3 flex justify-between gap-3">
+                <dt class="text-light-on-surface-variant">Payment Method</dt>
+                <dd data-field="paymentMethod">UPI</dd>
+              </div>
+              <div class="py-3 flex justify-between gap-3">
+                <dt class="text-light-on-surface-variant">Transaction Reference</dt>
+                <dd data-field="txnId" class="font-mono text-right">TXN-2026-009</dd>
+              </div>
+              <div class="py-3 flex justify-between gap-3">
+                <dt class="text-light-on-surface-variant">Payment Date</dt>
+                <dd data-field="paymentDateShort" class="font-mono text-right">15 December 2026</dd>
+              </div>
+            </dl>
+          </section>
+
+          <!-- SUCCESSFUL DIGITAL RECEIPT -->
+          <section id="receipt-card" class="lg:col-span-7 rounded-xl bg-white border-2 border-light-primary p-6 md:p-8 shadow-sm flex flex-col gap-6">
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-light-outline-variant pb-5">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-md bg-light-primary text-white flex items-center justify-center">
+                  <span class="material-symbols-outlined" aria-hidden="true">volunteer_activism</span>
+                </div>
+                <div>
+                  <p class="font-headline text-xl font-bold text-light-primary uppercase">NGO CONNECT</p>
+                  <p class="text-xs text-light-on-surface-variant">Connecting Generosity with Accountability</p>
+                </div>
+              </div>
+
+              <div class="sm:text-right">
+                <p class="text-xs uppercase tracking-wider font-bold text-light-primary">Digital Donation Receipt</p>
+                <p class="font-mono text-xs mt-1">
+                  Receipt Number:
+                  <span data-field="receiptNo" class="font-bold">RCP-2026-009</span>
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 bg-light-surface-container-low p-5 rounded-lg border border-light-outline-variant">
+              <div>
+                <p class="text-xs uppercase text-light-on-surface-variant">Donor Name</p>
+                <p data-field="donorName" class="font-bold mt-1">Sample Donor</p>
+              </div>
+              <div>
+                <p class="text-xs uppercase text-light-on-surface-variant">Received By</p>
+                <p data-field="ngoName" class="font-bold text-light-primary mt-1">Vidya Setu Foundation</p>
+              </div>
+              <div>
+                <p class="text-xs uppercase text-light-on-surface-variant">Project</p>
+                <p data-field="projectName" class="font-bold mt-1">Digital Learning for Rural Students</p>
+              </div>
+              <div>
+                <p class="text-xs uppercase text-light-on-surface-variant">Donation Amount</p>
+                <p data-field="amountFormatted" class="font-mono text-2xl font-bold text-light-primary mt-1">₹1,000</p>
+              </div>
+              <div>
+                <p class="text-xs uppercase text-light-on-surface-variant">Payment Date</p>
+                <p data-field="paymentDateShort" class="font-mono mt-1">15 December 2026</p>
+              </div>
+              <div>
+                <p class="text-xs uppercase text-light-on-surface-variant">Payment Reference</p>
+                <p data-field="txnId" class="font-mono mt-1">TXN-2026-009</p>
+              </div>
+              <div>
+                <p class="text-xs uppercase text-light-on-surface-variant">Payment Status</p>
+                <p class="font-bold text-light-primary mt-1">Successful</p>
+              </div>
+              <div>
+                <p class="text-xs uppercase text-light-on-surface-variant">Donation Type</p>
+                <p data-field="frequency" class="mt-1">One-time</p>
+              </div>
+            </div>
+
+            <p class="text-sm text-light-on-surface-variant">
+              Thank you for your generous contribution to
+              <span data-field="ngoName">Vidya Setu Foundation</span>.
+              This digital receipt formally acknowledges your confirmed donation toward
+              <span data-field="projectName">Digital Learning for Rural Students</span>.
+            </p>
+
+            <div class="p-4 rounded-lg bg-light-tertiary-container border border-light-outline-variant flex items-start gap-3">
+              <span class="material-symbols-outlined text-light-tertiary" aria-hidden="true">policy</span>
+              <p class="text-sm text-light-on-tertiary-container">
+                This receipt acknowledges the donation transaction. Tax-deduction eligibility depends on the NGO's applicable registration and compliance status. This acknowledgement is not automatically a tax-deduction certificate.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button id="download-pdf-btn" type="button" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-light-primary text-white font-bold hover:opacity-90">
+                <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
+                Download Receipt (PDF)
+              </button>
+
+              <button id="print-receipt-btn" type="button" class="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-light-outline-variant text-light-primary font-bold hover:bg-light-secondary-container">
+                <span class="material-symbols-outlined" aria-hidden="true">print</span>
+                Print Receipt
+              </button>
+            </div>
+
+            <div id="receipt-action-toast" hidden role="status" aria-live="polite" class="p-3 rounded-lg bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant flex items-center justify-between gap-3">
+              <span id="receipt-action-msg" class="text-sm"></span>
+              <button id="close-action-toast" type="button" aria-label="Dismiss notice">
+                <span class="material-symbols-outlined" aria-hidden="true">close</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- PROCESSING NOTICE -->
+          <section id="processing-notice-card" hidden class="lg:col-span-7 rounded-xl bg-white border-2 border-light-outline-variant p-6 md:p-8 shadow-sm flex flex-col gap-5">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-full bg-light-tertiary-container text-light-tertiary flex items-center justify-center">
+                <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
+              </div>
+              <div>
+                <h2 class="font-headline text-2xl font-bold">Final Receipt Pending Confirmation</h2>
+                <p class="text-xs text-light-on-surface-variant">No completed receipt displayed</p>
+              </div>
+            </div>
+
+            <p class="text-sm text-light-on-surface-variant">
+              The final digital receipt will be available only after the payment gateway confirms settlement. Once verified, you can download it directly from My Donations.
+            </p>
+
+            <div class="p-4 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-sm">
+              Transaction ID:
+              <span data-field="txnId" class="font-mono font-bold">TXN-2026-009</span>
+              · Status: <strong>Processing</strong>
+            </div>
+          </section>
+
+          <!-- FAILED NOTICE -->
+          <section id="failed-notice-card" hidden class="lg:col-span-7 rounded-xl bg-white border-2 border-light-outline-variant p-6 md:p-8 shadow-sm flex flex-col gap-5">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-full bg-light-error-container text-light-error flex items-center justify-center">
+                <span class="material-symbols-outlined" aria-hidden="true">receipt_long</span>
+              </div>
+              <div>
+                <h2 class="font-headline text-2xl font-bold">No Donation Receipt Generated</h2>
+                <p class="text-xs text-light-error">Gateway did not confirm transaction</p>
+              </div>
+            </div>
+
+            <p class="text-sm text-light-on-surface-variant">
+              Your payment has not been confirmed, so no donation receipt has been generated. Please check your payment status before attempting another transaction to avoid duplicate payments.
+            </p>
+
+            <a href="./Secure-donation.html" class="inline-flex self-start items-center gap-2 px-5 py-3 rounded-full bg-light-primary text-white font-bold">
+              <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
+              Retry Payment
+            </a>
+          </section>
+        </div>
+
+        <!-- TRANSPARENCY SECTION -->
+        <section class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-6 md:p-8 flex flex-col gap-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="font-headline text-2xl font-bold">Your Contribution. Visible Impact.</h2>
+              <p class="text-sm text-light-on-surface-variant">Track how funds move from confirmed donation to verified project outcomes.</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container text-xs font-bold self-start">
+              Illustrative Project Progress
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <div class="p-4 rounded-lg bg-white border border-light-outline-variant">
+              <p class="text-xs text-light-on-surface-variant">Donations Received</p>
+              <p class="font-mono text-lg font-bold text-light-primary mt-1">₹8,40,000</p>
+            </div>
+            <div class="p-4 rounded-lg bg-white border border-light-outline-variant">
+              <p class="text-xs text-light-on-surface-variant">Allocated to Project</p>
+              <p class="font-mono text-lg font-bold text-light-primary mt-1">₹7,50,000</p>
+            </div>
+            <div class="p-4 rounded-lg bg-white border border-light-outline-variant">
+              <p class="text-xs text-light-on-surface-variant">Actual Expenditure</p>
+              <p class="font-mono text-lg font-bold mt-1">₹6,15,000</p>
+            </div>
+            <div class="p-4 rounded-lg bg-white border border-light-outline-variant">
+              <p class="text-xs text-light-on-surface-variant">Remaining Funds</p>
+              <p class="font-mono text-lg font-bold text-light-secondary mt-1">₹2,25,000</p>
+            </div>
+            <div class="p-4 rounded-lg bg-white border border-light-outline-variant">
+              <p class="text-xs text-light-on-surface-variant">Project Progress</p>
+              <p class="font-mono text-lg font-bold text-light-primary mt-1">82% Utilised</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <div class="flex flex-wrap justify-between gap-2 text-sm">
+              <span class="font-bold">Digital Learning for Rural Students — Milestone &amp; Expenditure Progress (Illustrative)</span>
+              <span class="font-mono text-light-primary">82%</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-white border border-light-outline-variant overflow-hidden">
+              <div class="h-full rounded-full bg-light-primary" style="width:82%"></div>
+            </div>
+          </div>
+
+          <a href="./ngo-projects.html?ngo=vidya-setu-foundation" class="inline-flex self-start items-center gap-2 px-5 py-3 rounded-full bg-light-primary text-white font-bold">
+            View Project Transparency
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          </a>
+        </section>
+
+        <!-- TRUST AND SECURITY -->
+        <section aria-label="Important Trust and Security Information" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-5 rounded-xl bg-white border border-light-outline-variant flex items-start gap-3">
+            <span class="material-symbols-outlined text-2xl text-light-primary" aria-hidden="true">lock</span>
+            <div>
+              <h3 class="font-bold">Secure Payments</h3>
+              <p class="text-sm text-light-on-surface-variant mt-1">Payments are processed through a payment gateway. Sensitive credentials are never stored.</p>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-xl bg-white border border-light-outline-variant flex items-start gap-3">
+            <span class="material-symbols-outlined text-2xl text-light-primary" aria-hidden="true">account_balance</span>
+            <div>
+              <h3 class="font-bold">Verified Destination</h3>
+              <p class="text-sm text-light-on-surface-variant mt-1">Donations go directly to the NGO's verified official institutional account.</p>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-xl bg-white border border-light-outline-variant flex items-start gap-3">
+            <span class="material-symbols-outlined text-2xl text-light-primary" aria-hidden="true">receipt_long</span>
+            <div>
+              <h3 class="font-bold">Transparent Records</h3>
+              <p class="text-sm text-light-on-surface-variant mt-1">Successful donations can be tracked anytime through the platform.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- NEXT ACTIONS -->
+        <section aria-label="Next Actions" class="flex flex-wrap items-center justify-center gap-4 pt-2">
+          <a href="#donation-summary" class="px-6 py-3 rounded-full bg-light-primary text-white font-bold">
+            View My Donations
+          </a>
+          <a href="./Explore-ngo.html" class="px-6 py-3 rounded-full bg-light-secondary-container text-light-on-secondary-container font-bold">
+            Explore More NGOs
+          </a>
+          <a href="./ngo-profile.html" class="px-3 py-2 text-light-primary font-bold hover:underline">
+            Return to NGO Profile
+          </a>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-light-surface-container-low border-t border-light-outline-variant pt-12 pb-8">
+      <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col gap-8">
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+          <div class="md:col-span-5 flex flex-col gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-md bg-light-primary text-white flex items-center justify-center">
+                <span class="material-symbols-outlined" aria-hidden="true">volunteer_activism</span>
+              </div>
+              <span class="font-headline text-2xl font-bold text-light-primary">NGO Connect</span>
+            </div>
+            <p class="text-sm text-light-on-surface-variant max-w-sm">
+              Connecting Generosity with Accountability.
+            </p>
+          </div>
+
+          <div class="md:col-span-4 flex flex-col gap-3">
+            <h3 class="font-bold">Quick Links</h3>
+            <div class="grid grid-cols-2 gap-3 text-sm text-light-on-surface-variant">
+              <a href="./public-landing.html#how-it-works" class="hover:text-light-primary">About NGO Connect</a>
+              <a href="./Explore-ngo.html" class="hover:text-light-primary">Explore NGOs</a>
+              <a href="./public-landing.html#impact" class="hover:text-light-primary">Our Impact</a>
+              <a href="./ngo-profile.html#contact" class="hover:text-light-primary">Contact Us</a>
+              <a href="#privacy" class="hover:text-light-primary">Privacy Policy</a>
+              <a href="#terms" class="hover:text-light-primary">Terms &amp; Conditions</a>
+            </div>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-3">
+            <h3 class="font-bold">Connect</h3>
+            <div class="flex items-center gap-3">
+              <a href="#linkedin" aria-label="NGO Connect on LinkedIn" class="w-10 h-10 rounded-full bg-white border border-light-outline-variant flex items-center justify-center">
+                <span class="font-bold">in</span>
+              </a>
+              <a href="#x" aria-label="NGO Connect on X" class="w-10 h-10 rounded-full bg-white border border-light-outline-variant flex items-center justify-center">
+                <span class="font-bold">X</span>
+              </a>
+              <a href="#instagram" aria-label="NGO Connect on Instagram" class="w-10 h-10 rounded-full bg-white border border-light-outline-variant flex items-center justify-center">
+                <span class="material-symbols-outlined" aria-hidden="true">photo_camera</span>
+              </a>
+              <a href="#youtube" aria-label="NGO Connect on YouTube" class="w-10 h-10 rounded-full bg-white border border-light-outline-variant flex items-center justify-center">
+                <span class="material-symbols-outlined" aria-hidden="true">play_arrow</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-light-outline-variant flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p class="text-sm text-light-on-surface-variant">© 2026 NGO Connect. All rights reserved.</p>
+          <p class="text-sm text-light-on-surface-variant">Sample transaction &amp; digital receipt shown for demonstration</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="./assets/js/donation-receipt.js" defer></script>
+</body>
+</html>

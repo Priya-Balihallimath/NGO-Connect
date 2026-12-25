@@ -1,0 +1,1318 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NGO Admin — Procurement &amp; Vendor Management — NGO Connect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D6A337',
+        'on-accent': '#271900',
+        'success': '#1B4332',
+        'on-success': '#FFFFFF',
+        'light-primary': '#1B4332',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D8E8DF',
+        'light-on-primary-container': '#0E3727',
+        'light-secondary': '#3F665C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E9F0EC',
+        'light-on-secondary-container': '#274E45',
+        'light-tertiary': '#7B5800',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEFD7',
+        'light-on-tertiary-container': '#412D00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F4',
+        'light-on-background': '#1B1C19',
+        'light-surface': '#FBF9F4',
+        'light-surface-dim': '#DBDAD5',
+        'light-surface-bright': '#FBF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EE',
+        'light-surface-container': '#F0EEE9',
+        'light-surface-container-high': '#EAE8E3',
+        'light-surface-container-highest': '#E4E2DD',
+        'light-on-surface': '#1B1C19',
+        'light-surface-variant': '#DDE4DE',
+        'light-on-surface-variant': '#414844',
+        'light-outline': '#717973',
+        'light-outline-variant': '#C1C8C2',
+        'light-inverse-surface': '#30312E',
+        'light-inverse-on-surface': '#F2F1EC',
+        'light-inverse-primary': '#A5D0B9',
+        'dark-primary': '#A5D0B9',
+        'dark-on-primary': '#0E3727',
+        'dark-primary-container': '#1B4332',
+        'dark-on-primary-container': '#86AF99',
+        'dark-secondary': '#A6CFC3',
+        'dark-on-secondary': '#0D372F',
+        'dark-secondary-container': '#274E45',
+        'dark-on-secondary-container': '#95BDB2',
+        'dark-tertiary': '#F5BE50',
+        'dark-on-tertiary': '#412D00',
+        'dark-tertiary-container': '#503800',
+        'dark-on-tertiary-container': '#D19E33',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131411',
+        'dark-on-background': '#E4E2DD',
+        'dark-surface': '#131411',
+        'dark-surface-dim': '#131411',
+        'dark-surface-bright': '#393936',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1B1C19',
+        'dark-surface-container': '#1F201D',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-surface-container-highest': '#343532',
+        'dark-on-surface': '#E4E2DD',
+        'dark-surface-variant': '#414844',
+        'dark-on-surface-variant': '#C1C8C2',
+        'dark-outline': '#8B938D',
+        'dark-outline-variant': '#414844',
+        'dark-inverse-surface': '#E4E2DD',
+        'dark-inverse-on-surface': '#30312E',
+        'dark-inverse-primary': '#3F6653',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=Lato:wght@400;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/common.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-light-inverse-surface/60 lg:hidden"></div>
+
+    <!-- NGO ADMIN LEFT SIDEBAR -->
+    <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-light-surface-container-low border-r border-light-outline-variant flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static lg:min-h-[1024px] transition-transform duration-surface-enter ease-surface-enter shrink-0" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-md p-gutter-lg">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between gap-2">
+          <a href="../ngo-connect-landing/NGOConnectLanding.html" class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3C7.029 3 3 7.029 3 12C3 16.971 7.029 21 12 21C16.971 21 21 16.971 21 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                <path d="M8.5 12.5C8.5 10.567 10.067 9 12 9C13.933 9 15.5 10.567 15.5 12.5C15.5 14.433 13.933 16 12 16" stroke="#D6A337" stroke-width="2" stroke-linecap="round"></path>
+                <circle cx="17.5" cy="6.5" r="2.25" fill="#D6A337"></circle>
+              </svg>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span class="font-headline text-headline-sm text-light-primary leading-none" data-design-text-token="headline-sm">NGO Connect</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant leading-tight" data-design-text-token="label-sm">NGO Admin Portal</span>
+            </div>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation sidebar" class="lg:hidden w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center text-light-on-surface shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Primary Admin Navigation -->
+        <nav aria-label="NGO Admin Navigation" class="flex flex-col gap-1">
+          <a href="../ngo-connect-admin-dashboard/NGOAdminDashboard.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="../ngo-connect-admin-projects/NGOAdminProjects.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">folder_open</span>
+            <span>Projects</span>
+          </a>
+          <a href="../ngo-connect-admin-team/NGOAdminTeam.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span>
+            <span>Team &amp; Members</span>
+          </a>
+          <a href="../ngo-connect-admin-settings/NGOAdminSettings.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+            <span>Organisation Settings</span>
+          </a>
+          <a href="../ngo-connect-admin-finance/NGOAdminFinance.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance_wallet</span>
+            <span>Financial Management</span>
+          </a>
+          <a href="../ngo-connect-admin-inventory/NGOAdminInventory.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span>
+            <span>Resource &amp; Inventory</span>
+          </a>
+          <a href="../ngo-connect-admin-reports/NGOAdminReports.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">bar_chart</span>
+            <span>Reports &amp; Analytics</span>
+          </a>
+          <a href="../ngo-connect-admin-events/NGOAdminEvents.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">campaign</span>
+            <span>Events &amp; Campaigns</span>
+          </a>
+          <a href="../ngo-connect-admin-beneficiaries/NGOAdminBeneficiaries.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">diversity_3</span>
+            <span>Beneficiaries</span>
+          </a>
+          <a href="../ngo-connect-admin-grievances/NGOAdminGrievances.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">support_agent</span>
+            <span>Feedback &amp; Grievances</span>
+          </a>
+          <a href="../ngo-connect-admin-monitoring/NGOAdminMonitoring.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">fact_check</span>
+            <span>Monitoring &amp; Evaluation</span>
+          </a>
+          <a href="../ngo-connect-admin-compliance/NGOAdminCompliance.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
+            <span>Compliance &amp; Regulatory</span>
+          </a>
+          <a href="../ngo-connect-admin-risk/NGOAdminRisk.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">shield</span>
+            <span>Risk &amp; Safeguarding</span>
+          </a>
+          <a href="../ngo-connect-admin-training/NGOAdminTraining.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+            <span>Training &amp; Capacity Building</span>
+          </a>
+          <a href="../ngo-connect-admin-partnerships/NGOAdminPartnerships.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">handshake</span>
+            <span>Partnerships &amp; Stakeholders</span>
+          </a>
+          <a href="../ngo-connect-admin-strategy/NGOAdminStrategy.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">track_changes</span>
+            <span>Strategic Planning</span>
+          </a>
+          <a href="#procurement-header" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded-lg bg-light-primary-container text-light-on-primary-container font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_cart</span>
+            <span>Procurement &amp; Vendor</span>
+          </a>
+          <a href="../ngo-connect-admin-settings/NGOAdminSettings.html#preferences" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">manage_accounts</span>
+            <span>Account Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Help, Admin Profile & Logout -->
+      <div class="p-gutter-lg border-t border-light-outline-variant flex flex-col gap-2.5">
+        <a href="#footer-support" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">help_outline</span>
+          <span>Help &amp; Support</span>
+        </a>
+
+        <div class="flex items-center gap-2.5 p-2 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+          <div id="sidebar-avatar" class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-label text-label-md flex items-center justify-center shrink-0">AS</div>
+          <div class="min-w-0 flex-1">
+            <p id="sidebar-user-name" class="font-label text-label-md text-light-on-surface truncate">Ananya Sharma</p>
+            <p id="sidebar-role-label" class="font-body text-label-sm text-light-on-surface-variant truncate">Executive Director · Demo</p>
+          </div>
+        </div>
+
+        <a href="../ngo-connect-login/NGOConnectLogin.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-error hover:bg-light-error-container font-label text-label-md transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP HEADER -->
+      <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant px-gutter-lg md:px-10 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation sidebar" aria-controls="admin-sidebar" aria-expanded="false" class="lg:hidden w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-on-surface shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+
+          <button id="collapse-sidebar-btn" type="button" aria-label="Toggle sidebar" aria-controls="admin-sidebar" aria-expanded="true" class="hidden lg:inline-flex w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant items-center justify-center text-light-on-surface hover:bg-light-secondary-container transition-colors shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_right</span>
+          </button>
+
+          <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 font-label text-label-md text-light-on-surface-variant">
+            <a href="../ngo-connect-admin-dashboard/NGOAdminDashboard.html" class="hover:text-light-primary">Dashboard</a>
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">chevron_right</span>
+            <span class="text-light-primary" aria-current="page">Procurement &amp; Vendor</span>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="relative hidden sm:block">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="header-search-input" type="search" placeholder="Search requests or vendors..." aria-label="Search requests or vendors" class="w-56 pl-9 pr-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-body-sm text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+          </div>
+
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">science</span>
+            <span>Demo Data</span>
+          </span>
+
+          <!-- Notifications Dropdown -->
+          <div class="relative">
+            <button id="notif-menu-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Open procurement notifications" class="w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:bg-light-secondary-container transition-colors relative">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+              <span id="notif-badge" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-accent text-on-accent font-label text-label-sm flex items-center justify-center tabular-nums">0</span>
+            </button>
+            <div id="notif-dropdown" hidden class="absolute right-0 mt-2 w-80 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-lg p-3 z-40">
+              <div class="flex items-center justify-between pb-2 border-b border-light-outline-variant">
+                <span class="font-label text-label-lg text-light-on-surface">Procurement Alerts (Demo)</span>
+                <a href="#notifications-section" class="font-label text-label-sm text-light-primary hover:underline">View all</a>
+              </div>
+              <div id="notif-dropdown-list" class="flex flex-col gap-2 pt-2 text-body-sm"></div>
+            </div>
+          </div>
+
+          <!-- Account & Simulated Role Dropdown -->
+          <div class="relative">
+            <button id="account-menu-btn" type="button" aria-haspopup="true" aria-expanded="false" class="flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant hover:bg-light-secondary-container transition-colors">
+              <span id="header-avatar" class="w-7 h-7 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center">AS</span>
+              <span id="header-user-name" class="hidden md:inline font-label text-label-md text-light-on-surface">Ananya Sharma</span>
+              <span class="material-symbols-outlined text-label-lg text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="account-dropdown" hidden class="absolute right-0 mt-2 w-72 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-lg p-3 z-40 space-y-2">
+              <div class="pb-2 border-b border-light-outline-variant">
+                <p class="font-label text-label-md text-light-on-surface">Simulated Role Switcher</p>
+                <p class="font-body text-label-sm text-light-on-surface-variant">Vidya Setu Foundation · Browser-Memory Demo</p>
+              </div>
+              <label class="block text-label-sm font-label text-light-on-surface-variant">
+                <span>Active Demo Role</span>
+                <select id="demo-role-select" class="mt-1 w-full rounded-md border-light-outline-variant bg-light-surface-container-low text-body-sm">
+                  <option value="Executive Director">Executive Director (Final Approval)</option>
+                  <option value="Financial Reviewer">Financial Reviewer (Budget Check)</option>
+                  <option value="Department Reviewer">Department Reviewer (Dept Check)</option>
+                  <option value="Programme Coordinator">Programme Coordinator (Requester)</option>
+                </select>
+              </label>
+              <p class="text-label-sm text-light-on-surface-variant">Simulated UI permissions only; not backend security.</p>
+              <a href="../ngo-connect-admin-settings/NGOAdminSettings.html" class="flex items-center gap-2 px-2 py-1.5 rounded-md text-body-sm text-light-on-surface hover:bg-light-surface-container">Organisation Settings</a>
+              <a href="../ngo-connect-login/NGOConnectLogin.html" class="flex items-center gap-2 px-2 py-1.5 rounded-md text-body-sm text-light-error hover:bg-light-error-container">Sign Out</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT -->
+      <main id="main-content" class="flex-1 p-gutter-lg md:p-10 max-w-screen-2xl w-full mx-auto flex flex-col gap-gutter-xl">
+
+        <!-- Hero Header -->
+        <section id="procurement-header" class="rounded-xl bg-light-primary text-light-on-primary p-6 md:p-8 flex flex-col gap-5">
+          <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+            <div class="space-y-2 max-w-3xl">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-label text-label-sm uppercase tracking-wider text-accent">Connecting Generosity with Accountability</span>
+                <span id="hero-active-pos-pill" class="px-2.5 py-0.5 rounded-full bg-light-on-primary/15 text-light-on-primary font-label text-label-sm tabular-nums">0 Active POs</span>
+                <span id="hero-role-pill" class="px-2.5 py-0.5 rounded-full bg-accent text-on-accent font-label text-label-sm">Role: Executive Director</span>
+              </div>
+              <h1 class="font-headline text-display-md-mobile md:text-display-md text-light-on-primary text-balance">Procurement &amp; Vendor Management</h1>
+              <p class="font-body text-body-md text-light-on-primary/90 text-pretty max-w-prose">Manage purchasing requests, supplier relationships, competitive quotations, multi-stage approvals, purchase orders, goods receipt, and invoice reconciliation with clear accountability.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+              <button id="open-create-request-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-accent text-on-accent font-label text-label-md hover:opacity-95 transition-opacity">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_shopping_cart</span>
+                <span>Create Request</span>
+              </button>
+              <button id="open-add-supplier-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-light-on-primary/15 text-light-on-primary border border-light-on-primary/30 font-label text-label-md hover:bg-light-on-primary/25 transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">storefront</span>
+                <span>Add Supplier</span>
+              </button>
+              <button id="open-report-preview-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-light-on-primary/15 text-light-on-primary border border-light-on-primary/30 font-label text-label-md hover:bg-light-on-primary/25 transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">summarize</span>
+                <span>Report Preview</span>
+              </button>
+              <button id="open-history-modal-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-light-on-primary/15 text-light-on-primary border border-light-on-primary/30 font-label text-label-md hover:bg-light-on-primary/25 transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+                <span>View History</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Demo Data & Persistence Notice -->
+          <div class="rounded-lg bg-light-on-primary/10 border border-light-on-primary/20 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-body-sm text-light-on-primary/90">
+            <p><strong class="font-label">Demo Data &amp; Prototype Notice:</strong> All suppliers, requests, quotations, purchase orders, deliveries, and invoices are fictional sample records for Vidya Setu Foundation. Interactions run in browser memory only—no real suppliers are contacted, orders issued, payments made, or external accounting/inventory systems updated.</p>
+            <span class="font-mono text-label-sm tabular-nums shrink-0">Demo Session · 2026-12-18</span>
+          </div>
+        </section>
+
+        <!-- Action Status Banner -->
+        <div id="status-banner" hidden role="status" aria-live="polite" class="rounded-lg bg-light-secondary-container border border-light-outline-variant px-4 py-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2 text-light-on-secondary-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+            <span id="status-banner-text" class="font-label text-label-md"></span>
+          </div>
+          <button id="dismiss-banner-btn" type="button" aria-label="Dismiss notification" class="w-7 h-7 rounded-full hover:bg-light-surface-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- 1. PROCUREMENT OVERVIEW -->
+        <section id="overview-section" aria-labelledby="overview-heading" class="space-y-4">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 id="overview-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary">Procurement Overview</h2>
+              <p class="text-body-md text-light-on-surface-variant">Live metrics, status breakdown, and pending decisions derived from recorded sample procurement data.</p>
+            </div>
+            <span class="font-label text-label-sm text-light-on-surface-variant">Calculated from Demo Data records</span>
+          </div>
+
+          <div id="kpi-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4 items-stretch"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-stretch">
+            <div class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col gap-3">
+              <h3 class="font-headline text-headline-sm text-light-primary">Request Status Distribution</h3>
+              <div id="overview-status-dist" class="space-y-2.5 text-body-sm"></div>
+            </div>
+            <div class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col gap-3">
+              <h3 class="font-headline text-headline-sm text-light-primary">Monthly Purchasing Trends</h3>
+              <div id="overview-monthly-trends" class="space-y-2.5 text-body-sm"></div>
+            </div>
+            <div class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col gap-3">
+              <h3 class="font-headline text-headline-sm text-light-primary">Pending Decisions &amp; Upcoming Deliveries</h3>
+              <div id="overview-pending-deliveries" class="space-y-2 text-body-sm"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. PROCUREMENT REQUEST DIRECTORY -->
+        <section id="requests-section" aria-labelledby="requests-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 id="requests-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary">Procurement Request Directory</h2>
+              <p class="text-body-md text-light-on-surface-variant">Create, itemise, review, and track purchasing requests from draft through purchase order conversion.</p>
+            </div>
+            <button id="open-create-request-btn-2" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              <span>Create Procurement Request</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3">
+            <input id="req-search" type="search" placeholder="Search ID, title, dept, project..." aria-label="Search procurement requests" class="min-w-0 rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm">
+            <select id="req-filter-status" aria-label="Filter by approval status" class="min-w-0 rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm">
+              <option value="ALL">All Statuses</option>
+              <option value="Draft">Draft</option>
+              <option value="Submitted">Submitted</option>
+              <option value="Under Review">Under Review</option>
+              <option value="Approved">Approved</option>
+              <option value="Rejected">Rejected</option>
+              <option value="Cancelled">Cancelled</option>
+              <option value="Converted to Purchase Order">Converted to PO</option>
+            </select>
+            <select id="req-filter-priority" aria-label="Filter by priority" class="min-w-0 rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm">
+              <option value="ALL">All Priorities</option>
+              <option value="Critical">Critical</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+            <select id="req-filter-dept" aria-label="Filter by department" class="min-w-0 rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm">
+              <option value="ALL">All Departments</option>
+            </select>
+            <input id="req-filter-from" type="date" aria-label="Required by from date" class="min-w-0 rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm">
+            <div class="flex flex-wrap gap-2 min-w-0">
+              <select id="req-sort" aria-label="Sort requests" class="flex-1 min-w-0 rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm">
+                <option value="date-desc">Newest First</option>
+                <option value="required-asc">Required By (Soonest)</option>
+                <option value="cost-desc">Highest Cost</option>
+                <option value="title-asc">Title (A–Z)</option>
+              </select>
+              <button id="req-reset-filters" type="button" class="px-3 py-2 rounded-lg border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container shrink-0">Reset</button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto rounded-lg border border-light-outline-variant">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant font-label text-label-sm text-light-on-surface-variant">
+                <tr>
+                  <th class="py-3 px-3">Request ID &amp; Title</th>
+                  <th class="py-3 px-3">Department &amp; Project</th>
+                  <th class="py-3 px-3">Requested By</th>
+                  <th class="py-3 px-3">Estimated Cost</th>
+                  <th class="py-3 px-3">Priority</th>
+                  <th class="py-3 px-3">Dates</th>
+                  <th class="py-3 px-3">Approval Status</th>
+                  <th class="py-3 px-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="requests-tbody" class="divide-y divide-light-outline-variant text-body-sm"></tbody>
+            </table>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <span id="req-page-summary" class="font-label text-label-sm text-light-on-surface-variant">Showing 0 requests</span>
+            <div class="flex items-center gap-2">
+              <button id="req-prev-page" type="button" class="px-3 py-1.5 rounded-full border border-light-outline-variant font-label text-label-sm disabled:opacity-40">Previous</button>
+              <span id="req-page-indicator" class="font-mono text-label-sm tabular-nums">Page 1 / 1</span>
+              <button id="req-next-page" type="button" class="px-3 py-1.5 rounded-full border border-light-outline-variant font-label text-label-sm disabled:opacity-40">Next</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. SUPPLIER DIRECTORY -->
+        <section id="suppliers-section" aria-labelledby="suppliers-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 id="suppliers-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary">Supplier Directory</h2>
+              <p class="text-body-md text-light-on-surface-variant">Fictional sample vendor profiles with category, tax reference, contract status, and internal ratings (not externally verified).</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="open-schedule-sup-review-btn" type="button" class="px-3.5 py-2 rounded-full border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container">Schedule Supplier Review</button>
+              <button id="open-add-supplier-btn-2" type="button" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95">Add Supplier</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <input id="sup-search" type="search" placeholder="Search supplier ID, name, products..." aria-label="Search suppliers" class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm">
+            <select id="sup-filter-category" aria-label="Filter by supplier category" class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm">
+              <option value="ALL">All Categories</option>
+              <option value="Equipment Suppliers">Equipment Suppliers</option>
+              <option value="Educational Material Suppliers">Educational Material Suppliers</option>
+              <option value="Medical and Healthcare Suppliers">Medical and Healthcare Suppliers</option>
+              <option value="Construction and Infrastructure Suppliers">Construction and Infrastructure Suppliers</option>
+              <option value="Technology Providers">Technology Providers</option>
+              <option value="Transport and Logistics Providers">Transport and Logistics Providers</option>
+              <option value="Professional Service Providers">Professional Service Providers</option>
+              <option value="Other Vendors">Other Vendors</option>
+            </select>
+            <select id="sup-filter-status" aria-label="Filter by supplier status" class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm">
+              <option value="ALL">All Statuses</option>
+              <option value="Active">Active</option>
+              <option value="Pending Review">Pending Review</option>
+              <option value="Inactive">Inactive</option>
+              <option value="Suspended">Suspended</option>
+            </select>
+          </div>
+
+          <div id="suppliers-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 items-stretch"></div>
+        </section>
+
+        <!-- 4. SUPPLIER QUOTATIONS & COMPARISON -->
+        <section id="quotations-section" aria-labelledby="quotations-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 id="quotations-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary">Supplier Quotations &amp; Side-by-Side Comparison</h2>
+              <p class="text-body-md text-light-on-surface-variant">Record quotations, evaluate delivery, warranty, and payment terms side-by-side, and document selection rationale.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="open-record-quote-btn" type="button" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95">Record Quotation</button>
+              <button id="open-compare-quotes-btn" type="button" class="px-4 py-2 rounded-full border border-light-primary text-light-primary font-label text-label-md hover:bg-light-primary-container/40">Compare Quotations</button>
+              <button id="open-select-supplier-btn" type="button" class="px-4 py-2 rounded-full bg-accent text-on-accent font-label text-label-md hover:opacity-95">Record Selection Decision</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 min-w-0">
+            <label class="text-label-sm font-label text-light-on-surface-variant flex flex-wrap items-center gap-2 w-full sm:w-auto min-w-0">
+              <span>Compare by Request:</span>
+              <select id="quote-req-select" aria-label="Select request to compare quotations" class="w-full sm:w-auto max-w-full min-w-0 rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm"></select>
+            </label>
+          </div>
+
+          <div id="quote-comparison-box" class="overflow-x-auto rounded-lg border border-light-outline-variant"></div>
+          <div id="selection-decisions-list" class="space-y-2"></div>
+        </section>
+
+        <!-- 5. PROCUREMENT APPROVAL WORKFLOW -->
+        <section id="approvals-section" aria-labelledby="approvals-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 id="approvals-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary">Procurement Approval Workflow</h2>
+              <p class="text-body-md text-light-on-surface-variant">Staged review pipeline with simulated role-based permissions and separation-of-duties checks.</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Draft → Submitted → Dept Review → Financial Review → Final Approval</span>
+          </div>
+
+          <div id="approval-queue-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch"></div>
+        </section>
+
+        <!-- 6. PURCHASE ORDER MANAGEMENT -->
+        <section id="po-section" aria-labelledby="po-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 id="po-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary">Purchase Order Management</h2>
+              <p class="text-body-md text-light-on-surface-variant">Convert approved requests into purchase orders, inspect printable previews, and track order fulfilment.</p>
+            </div>
+            <button id="open-create-po-btn" type="button" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95">Create Purchase Order</button>
+          </div>
+
+          <div class="overflow-x-auto rounded-lg border border-light-outline-variant">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant font-label text-label-sm text-light-on-surface-variant">
+                <tr>
+                  <th class="py-3 px-3">PO Number &amp; Request</th>
+                  <th class="py-3 px-3">Selected Supplier</th>
+                  <th class="py-3 px-3">Ordered Qty &amp; Value</th>
+                  <th class="py-3 px-3">Expected Delivery</th>
+                  <th class="py-3 px-3">Approver &amp; Terms</th>
+                  <th class="py-3 px-3">PO Status</th>
+                  <th class="py-3 px-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="po-tbody" class="divide-y divide-light-outline-variant text-body-sm"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 7. DELIVERY & GOODS RECEIPT TRACKING -->
+        <section id="deliveries-section" aria-labelledby="deliveries-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 id="deliveries-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary">Delivery &amp; Goods Receipt Tracking</h2>
+              <p class="text-body-md text-light-on-surface-variant">Log partial or complete deliveries, confirm goods receipt, and report discrepancies without altering separate inventory records.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="open-record-delivery-btn" type="button" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95">Record Delivery</button>
+              <button id="open-discrepancy-btn" type="button" class="px-4 py-2 rounded-full border border-light-error text-light-error font-label text-label-md hover:bg-light-error-container/30">Report Discrepancy</button>
+            </div>
+          </div>
+
+          <div id="deliveries-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch"></div>
+        </section>
+
+        <!-- 8. INVOICE & PROCUREMENT RECONCILIATION -->
+        <section id="invoices-section" aria-labelledby="invoices-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 id="invoices-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary">Invoice &amp; Procurement Reconciliation</h2>
+              <p class="text-body-md text-light-on-surface-variant">Three-way comparison across Approved PO, Recorded Delivery, and Supplier Invoice. Actual payments remain in Financial Management.</p>
+            </div>
+            <button id="open-record-invoice-btn" type="button" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95">Record Supplier Invoice</button>
+          </div>
+
+          <div class="overflow-x-auto rounded-lg border border-light-outline-variant">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant font-label text-label-sm text-light-on-surface-variant">
+                <tr>
+                  <th class="py-3 px-3">Invoice Ref &amp; Date</th>
+                  <th class="py-3 px-3">Supplier &amp; PO</th>
+                  <th class="py-3 px-3">3-Way Comparison</th>
+                  <th class="py-3 px-3">Invoice Status</th>
+                  <th class="py-3 px-3">Reconciliation</th>
+                  <th class="py-3 px-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="invoices-tbody" class="divide-y divide-light-outline-variant text-body-sm"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 9. SUPPLIER PERFORMANCE ANALYTICS -->
+        <section id="performance-section" aria-labelledby="performance-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-6 space-y-5">
+          <div>
+            <h2 id="performance-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary">Supplier Performance Analytics</h2>
+            <p class="text-body-md text-light-on-surface-variant">Objective metrics derived from recorded sample POs and deliveries, kept distinct from subjective internal ratings.</p>
+          </div>
+          <div id="supplier-performance-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 items-stretch"></div>
+        </section>
+
+        <!-- 10. PROCUREMENT CALENDAR -->
+        <section id="calendar-section" aria-labelledby="calendar-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 id="calendar-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary">Procurement Calendar</h2>
+              <p class="text-body-md text-light-on-surface-variant">Required-by dates, quotation expiries, approval deadlines, expected deliveries, PO milestones, and supplier reviews.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="inline-flex rounded-full bg-light-surface-container-low p-1 border border-light-outline-variant" role="group" aria-label="Calendar view mode">
+                <button id="cal-view-month" type="button" class="px-3 py-1 rounded-full font-label text-label-sm bg-light-primary text-light-on-primary">Month</button>
+                <button id="cal-view-week" type="button" class="px-3 py-1 rounded-full font-label text-label-sm text-light-on-surface-variant">Week</button>
+                <button id="cal-view-agenda" type="button" class="px-3 py-1 rounded-full font-label text-label-sm text-light-on-surface-variant">Agenda</button>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button id="cal-prev-btn" type="button" aria-label="Previous period" class="w-8 h-8 rounded-full border border-light-outline-variant flex items-center justify-center hover:bg-light-surface-container">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+                </button>
+                <span id="cal-period-label" class="font-label text-label-md px-2 min-w-[140px] text-center">December 2026</span>
+                <button id="cal-next-btn" type="button" aria-label="Next period" class="w-8 h-8 rounded-full border border-light-outline-variant flex items-center justify-center hover:bg-light-surface-container">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div id="calendar-body"></div>
+        </section>
+
+        <!-- 11. PROCUREMENT REPORTS & ANALYTICS -->
+        <section id="reports-section" aria-labelledby="reports-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 id="reports-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary">Procurement Reports &amp; Analytics</h2>
+              <p class="text-body-md text-light-on-surface-variant">Dynamic breakdowns across category, department, project, supplier, and discrepancy tracking.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="rep-filter-dept" aria-label="Report department filter" class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm">
+                <option value="ALL">All Departments</option>
+              </select>
+              <select id="rep-filter-status" aria-label="Report status filter" class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm">
+                <option value="ALL">All Request Statuses</option>
+                <option value="Approved">Approved</option>
+                <option value="Converted to Purchase Order">Converted to PO</option>
+                <option value="Under Review">Under Review</option>
+              </select>
+              <button id="open-report-preview-btn-2" type="button" class="px-4 py-2 rounded-full border border-light-primary text-light-primary font-label text-label-md hover:bg-light-primary-container/40">Preview &amp; Export</button>
+            </div>
+          </div>
+          <div id="reports-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 items-stretch"></div>
+        </section>
+
+        <!-- 12. NOTIFICATIONS & AUDIT HISTORY -->
+        <section id="notifications-section" class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+          <div class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-headline text-headline-md text-light-primary">Notifications &amp; Reminders</h2>
+              <button id="mark-all-read-btn" type="button" class="px-3 py-1 rounded-full border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container">Mark All Read</button>
+            </div>
+            <p class="text-label-sm text-light-on-surface-variant">In-app demo alerts only (no email or SMS sent).</p>
+            <div id="notifications-list" class="space-y-2.5"></div>
+          </div>
+
+          <div class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-headline text-headline-md text-light-primary">Procurement Audit History</h2>
+              <button id="open-history-modal-btn-2" type="button" class="px-3 py-1 rounded-full border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container">Full Log</button>
+            </div>
+            <div id="audit-list" class="space-y-2.5"></div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Footer -->
+      <footer id="footer-support" class="border-t border-light-outline-variant bg-light-surface-container-low px-gutter-lg md:px-10 py-5 flex flex-wrap items-center justify-between gap-3 text-body-sm text-light-on-surface-variant">
+        <span>NGO Connect — Vidya Setu Foundation · Procurement &amp; Vendor Management (Demo Data)</span>
+        <div class="flex items-center gap-4">
+          <a href="../ngo-connect-admin-finance/NGOAdminFinance.html" class="hover:text-light-primary">Financial Management</a>
+          <a href="../ngo-connect-admin-inventory/NGOAdminInventory.html" class="hover:text-light-primary">Resource &amp; Inventory</a>
+          <a href="../ngo-connect-admin-compliance/NGOAdminCompliance.html" class="hover:text-light-primary">Compliance</a>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- MODALS (20+ Required Modals, all with max-h-[90vh] overflow-y-auto and accessible focus traps) -->
+
+  <!-- 1. Create Procurement Request Modal -->
+  <div id="create-request-modal" hidden role="dialog" aria-modal="true" aria-labelledby="cr-title" class="fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant w-full max-w-2xl max-h-[921px] overflow-y-auto p-6 space-y-4 shadow-xl" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+        <h2 id="cr-title" class="font-headline text-headline-md text-light-primary">Create Procurement Request</h2>
+        <button type="button" data-close-modal="create-request-modal" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <form id="create-request-form" class="space-y-3">
+        <div id="cr-error" hidden role="alert" class="p-3 rounded-lg bg-light-error-container text-light-on-error-container text-body-sm"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block text-label-sm font-label sm:col-span-2"><span>Request Title *</span><input id="cr-name" type="text" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label"><span>Requesting Department *</span>
+            <select id="cr-dept" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm">
+              <option value="Education Delivery">Education Delivery</option>
+              <option value="Community Health">Community Health</option>
+              <option value="Water &amp; Sanitation">Water &amp; Sanitation</option>
+              <option value="Operations &amp; Logistics">Operations &amp; Logistics</option>
+              <option value="Technology &amp; Systems">Technology &amp; Systems</option>
+            </select>
+          </label>
+          <label class="block text-label-sm font-label"><span>Linked Project *</span>
+            <select id="cr-project" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></select>
+          </label>
+          <label class="block text-label-sm font-label"><span>Budget Reference *</span><input id="cr-budget" type="text" required placeholder="e.g. BUD-2026-EDU-04" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label"><span>Priority *</span>
+            <select id="cr-priority" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm">
+              <option value="Critical">Critical</option><option value="High">High</option><option value="Medium" selected>Medium</option><option value="Low">Low</option>
+            </select>
+          </label>
+          <label class="block text-label-sm font-label"><span>Required By Date *</span><input id="cr-required" type="date" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label"><span>Supporting Doc Ref</span><input id="cr-doc" type="text" placeholder="e.g. DOC-NEED-2026-11" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label sm:col-span-2"><span>Description &amp; Justification *</span><textarea id="cr-desc" rows="2" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></textarea></label>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="create-request-modal" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-md">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Save Draft Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Edit Procurement Request Modal -->
+  <div id="edit-request-modal" hidden role="dialog" aria-modal="true" aria-labelledby="er-title" class="fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant w-full max-w-2xl max-h-[921px] overflow-y-auto p-6 space-y-4 shadow-xl" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+        <h2 id="er-title" class="font-headline text-headline-md text-light-primary">Edit Procurement Request</h2>
+        <button type="button" data-close-modal="edit-request-modal" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <form id="edit-request-form" class="space-y-3">
+        <input id="er-id" type="hidden">
+        <div id="er-error" hidden role="alert" class="p-3 rounded-lg bg-light-error-container text-light-on-error-container text-body-sm"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block text-label-sm font-label sm:col-span-2"><span>Request Title *</span><input id="er-name" type="text" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label"><span>Department *</span>
+            <select id="er-dept" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm">
+              <option value="Education Delivery">Education Delivery</option>
+              <option value="Community Health">Community Health</option>
+              <option value="Water &amp; Sanitation">Water &amp; Sanitation</option>
+              <option value="Operations &amp; Logistics">Operations &amp; Logistics</option>
+              <option value="Technology &amp; Systems">Technology &amp; Systems</option>
+            </select>
+          </label>
+          <label class="block text-label-sm font-label"><span>Linked Project *</span><select id="er-project" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></select></label>
+          <label class="block text-label-sm font-label"><span>Priority *</span>
+            <select id="er-priority" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm">
+              <option value="Critical">Critical</option><option value="High">High</option><option value="Medium">Medium</option><option value="Low">Low</option>
+            </select>
+          </label>
+          <label class="block text-label-sm font-label"><span>Required By Date *</span><input id="er-required" type="date" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label sm:col-span-2"><span>Description &amp; Justification *</span><textarea id="er-desc" rows="2" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></textarea></label>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="edit-request-modal" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-md">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. Add or Edit Requested Item Modal -->
+  <div id="item-modal" hidden role="dialog" aria-modal="true" aria-labelledby="itm-title" class="fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant w-full max-w-2xl max-h-[921px] overflow-y-auto p-6 space-y-4 shadow-xl" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+        <h2 id="itm-title" class="font-headline text-headline-md text-light-primary">Add Requested Item</h2>
+        <button type="button" data-close-modal="item-modal" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <form id="item-form" class="space-y-3">
+        <input id="itm-req-id" type="hidden">
+        <input id="itm-id" type="hidden">
+        <div id="itm-error" hidden role="alert" class="p-3 rounded-lg bg-light-error-container text-light-on-error-container text-body-sm"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block text-label-sm font-label sm:col-span-2"><span>Item Name *</span><input id="itm-name" type="text" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label"><span>Category *</span><input id="itm-cat" type="text" required placeholder="e.g. Solar &amp; Power Equipment" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label"><span>Unit of Measurement *</span><input id="itm-unit" type="text" required placeholder="e.g. Units, Kits, Boxes" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label"><span>Quantity *</span><input id="itm-qty" type="number" min="1" step="1" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label"><span>Estimated Unit Price (INR) *</span><input id="itm-price" type="number" min="1" step="1" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label"><span>Required Delivery Date *</span><input id="itm-date" type="date" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label"><span>Intended Use *</span><input id="itm-use" type="text" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label sm:col-span-2"><span>Detailed Specifications *</span><textarea id="itm-specs" rows="2" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></textarea></label>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="item-modal" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-md">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Save Item</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. Procurement Request Workspace Modal (7 Tabs) -->
+  <div id="request-workspace-modal" hidden role="dialog" aria-modal="true" aria-labelledby="ws-title" class="fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant w-full max-w-5xl max-h-[921px] overflow-y-auto p-6 space-y-4 shadow-xl" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex flex-wrap items-start justify-between gap-3 border-b border-light-outline-variant pb-3">
+        <div>
+          <p id="ws-subtitle" class="font-mono text-label-sm text-light-on-surface-variant"></p>
+          <h2 id="ws-title" class="font-headline text-headline-md text-light-primary"></h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <div id="ws-actions" class="flex flex-wrap gap-2"></div>
+          <button type="button" data-close-modal="request-workspace-modal" aria-label="Close workspace" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center"><span class="material-symbols-outlined">close</span></button>
+        </div>
+      </div>
+      <div id="ws-tablist" role="tablist" aria-label="Procurement Request Workspace Tabs" class="flex flex-wrap gap-1.5 border-b border-light-outline-variant pb-2"></div>
+      <div id="ws-tabpanel" role="tabpanel" tabindex="0" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- 5. Add or Edit Supplier Modal -->
+  <div id="supplier-modal" hidden role="dialog" aria-modal="true" aria-labelledby="supm-title" class="fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant w-full max-w-2xl max-h-[921px] overflow-y-auto p-6 space-y-4 shadow-xl" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+        <h2 id="supm-title" class="font-headline text-headline-md text-light-primary">Add Supplier</h2>
+        <button type="button" data-close-modal="supplier-modal" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <form id="supplier-form" class="space-y-3">
+        <input id="supf-id" type="hidden">
+        <div id="supf-error" hidden role="alert" class="p-3 rounded-lg bg-light-error-container text-light-on-error-container text-body-sm"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block text-label-sm font-label sm:col-span-2"><span>Organisation / Business Name *</span><input id="supf-name" type="text" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label"><span>Supplier Category *</span>
+            <select id="supf-cat" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm">
+              <option value="Equipment Suppliers">Equipment Suppliers</option>
+              <option value="Educational Material Suppliers">Educational Material Suppliers</option>
+              <option value="Medical and Healthcare Suppliers">Medical and Healthcare Suppliers</option>
+              <option value="Construction and Infrastructure Suppliers">Construction and Infrastructure Suppliers</option>
+              <option value="Technology Providers">Technology Providers</option>
+              <option value="Transport and Logistics Providers">Transport and Logistics Providers</option>
+              <option value="Professional Service Providers">Professional Service Providers</option>
+              <option value="Other Vendors">Other Vendors</option>
+            </select>
+          </label>
+          <label class="block text-label-sm font-label"><span>Status *</span>
+            <select id="supf-status" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm">
+              <option value="Active">Active</option><option value="Pending Review">Pending Review</option><option value="Inactive">Inactive</option><option value="Suspended">Suspended</option>
+            </select>
+          </label>
+          <label class="block text-label-sm font-label"><span>Contact Representative *</span><input id="supf-rep" type="text" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label"><span>Email *</span><input id="supf-email" type="email" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label"><span>Phone *</span><input id="supf-phone" type="text" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label"><span>Tax / Registration Ref</span><input id="supf-tax" type="text" placeholder="e.g. GSTIN-27DEMO001" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label"><span>Contract Status *</span><input id="supf-contract" type="text" required placeholder="e.g. Annual Framework" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label"><span>Internal Rating (1–5) *</span><input id="supf-rating" type="number" min="1" max="5" step="0.1" required value="4.2" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label sm:col-span-2"><span>Address *</span><input id="supf-addr" type="text" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label sm:col-span-2"><span>Products / Services Offered *</span><textarea id="supf-offer" rows="2" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></textarea></label>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="supplier-modal" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-md">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Save Supplier</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 6. Supplier Profile Details Modal -->
+  <div id="supplier-profile-modal" hidden role="dialog" aria-modal="true" aria-labelledby="supp-title" class="fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant w-full max-w-2xl max-h-[921px] overflow-y-auto p-6 space-y-4 shadow-xl" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+        <h2 id="supp-title" class="font-headline text-headline-md text-light-primary">Supplier Profile</h2>
+        <button type="button" data-close-modal="supplier-profile-modal" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <div id="supp-body" class="space-y-3 text-body-sm"></div>
+      <div class="flex justify-end pt-2">
+        <button type="button" data-close-modal="supplier-profile-modal" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Record Supplier Quotation Modal -->
+  <div id="quotation-modal" hidden role="dialog" aria-modal="true" aria-labelledby="qm-title" class="fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant w-full max-w-2xl max-h-[921px] overflow-y-auto p-6 space-y-4 shadow-xl" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+        <h2 id="qm-title" class="font-headline text-headline-md text-light-primary">Record Supplier Quotation</h2>
+        <button type="button" data-close-modal="quotation-modal" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <form id="quotation-form" class="space-y-3">
+        <div id="qf-error" hidden role="alert" class="p-3 rounded-lg bg-light-error-container text-light-on-error-container text-body-sm"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block text-label-sm font-label"><span>Procurement Request *</span><select id="qf-req" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></select></label>
+          <label class="block text-label-sm font-label"><span>Supplier *</span><select id="qf-sup" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></select></label>
+          <label class="block text-label-sm font-label"><span>Quotation Reference *</span><input id="qf-ref" type="text" required placeholder="e.g. QTN-VSF-2026-41" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label"><span>Document Reference *</span><input id="qf-doc" type="text" required placeholder="e.g. DOC-QTN-41" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label"><span>Quotation Date *</span><input id="qf-date" type="date" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label"><span>Validity Date *</span><input id="qf-valid" type="date" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label"><span>Item Subtotal (INR) *</span><input id="qf-sub" type="number" min="1" step="1" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label"><span>Taxes &amp; Charges (INR) *</span><input id="qf-tax" type="number" min="0" step="1" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label"><span>Delivery Estimate (Days) *</span><input id="qf-days" type="number" min="1" step="1" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label"><span>Payment Terms *</span><input id="qf-terms" type="text" required placeholder="e.g. Net 30 on Delivery" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label sm:col-span-2"><span>Warranty / Service Conditions *</span><input id="qf-warranty" type="text" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="quotation-modal" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-md">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Save Quotation</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 8. Compare Quotations Modal -->
+  <div id="compare-quotations-modal" hidden role="dialog" aria-modal="true" aria-labelledby="cq-title" class="fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant w-full max-w-4xl max-h-[921px] overflow-y-auto p-6 space-y-4 shadow-xl" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+        <h2 id="cq-title" class="font-headline text-headline-md text-light-primary">Side-by-Side Quotation Comparison</h2>
+        <button type="button" data-close-modal="compare-quotations-modal" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <div id="cq-body" class="space-y-3"></div>
+      <div class="flex justify-end pt-2">
+        <button type="button" data-close-modal="compare-quotations-modal" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. Record Supplier Selection Decision Modal -->
+  <div id="selection-decision-modal" hidden role="dialog" aria-modal="true" aria-labelledby="sd-title" class="fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant w-full max-w-xl max-h-[921px] overflow-y-auto p-6 space-y-4 shadow-xl" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+        <h2 id="sd-title" class="font-headline text-headline-md text-light-primary">Record Supplier Selection Decision</h2>
+        <button type="button" data-close-modal="selection-decision-modal" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <form id="selection-decision-form" class="space-y-3">
+        <div id="sdf-error" hidden role="alert" class="p-3 rounded-lg bg-light-error-container text-light-on-error-container text-body-sm"></div>
+        <label class="block text-label-sm font-label"><span>Quotation to Select *</span><select id="sdf-quote" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></select></label>
+        <label class="flex items-center gap-2 text-body-sm"><input id="sdf-exception" type="checkbox" class="rounded border-light-outline-variant text-light-primary"><span>Authorised Expiry Exception (Executive Director only if expired)</span></label>
+        <label class="block text-label-sm font-label"><span>Evaluation &amp; Selection Rationale *</span><textarea id="sdf-rationale" rows="3" required placeholder="Explain price, delivery, warranty, and supplier history criteria..." class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></textarea></label>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="selection-decision-modal" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-md">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Record Selection</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 10. Review Procurement Request Modal -->
+  <div id="review-request-modal" hidden role="dialog" aria-modal="true" aria-labelledby="rr-title" class="fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant w-full max-w-xl max-h-[921px] overflow-y-auto p-6 space-y-4 shadow-xl" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+        <h2 id="rr-title" class="font-headline text-headline-md text-light-primary">Review Procurement Request</h2>
+        <button type="button" data-close-modal="review-request-modal" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <form id="review-request-form" class="space-y-3">
+        <input id="rrf-id" type="hidden">
+        <div id="rrf-error" hidden role="alert" class="p-3 rounded-lg bg-light-error-container text-light-on-error-container text-body-sm"></div>
+        <p id="rrf-summary" class="text-body-sm p-3 rounded-lg bg-light-surface-container-low border border-light-outline-variant"></p>
+        <label class="block text-label-sm font-label"><span>Review Stage Decision *</span>
+          <select id="rrf-stage" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm">
+            <option value="Department Review">Pass Department Review → Financial Review</option>
+            <option value="Financial Review">Pass Financial Review → Final Approval</option>
+            <option value="Return">Return to Draft for Revision</option>
+          </select>
+        </label>
+        <label class="block text-label-sm font-label"><span>Review Comments *</span><textarea id="rrf-comments" rows="3" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></textarea></label>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="review-request-modal" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-md">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Record Stage Review</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 11. Approve or Reject Request Modal -->
+  <div id="approve-reject-modal" hidden role="dialog" aria-modal="true" aria-labelledby="ar-title" class="fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant w-full max-w-xl max-h-[921px] overflow-y-auto p-6 space-y-4 shadow-xl" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+        <h2 id="ar-title" class="font-headline text-headline-md text-light-primary">Final Approval / Rejection</h2>
+        <button type="button" data-close-modal="approve-reject-modal" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <form id="approve-reject-form" class="space-y-3">
+        <input id="arf-id" type="hidden">
+        <div id="arf-error" hidden role="alert" class="p-3 rounded-lg bg-light-error-container text-light-on-error-container text-body-sm"></div>
+        <p id="arf-summary" class="text-body-sm p-3 rounded-lg bg-light-surface-container-low border border-light-outline-variant"></p>
+        <label class="block text-label-sm font-label"><span>Final Decision *</span>
+          <select id="arf-decision" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm">
+            <option value="Approved">Approve Request</option>
+            <option value="Rejected">Reject Request</option>
+          </select>
+        </label>
+        <label class="block text-label-sm font-label"><span>Authorised Approver Comments *</span><textarea id="arf-comments" rows="3" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></textarea></label>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="approve-reject-modal" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-md">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Confirm Decision</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 12. Create Purchase Order Modal -->
+  <div id="create-po-modal" hidden role="dialog" aria-modal="true" aria-labelledby="cpo-title" class="fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant w-full max-w-2xl max-h-[921px] overflow-y-auto p-6 space-y-4 shadow-xl" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+        <h2 id="cpo-title" class="font-headline text-headline-md text-light-primary">Create Purchase Order</h2>
+        <button type="button" data-close-modal="create-po-modal" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <form id="create-po-form" class="space-y-3">
+        <div id="cpof-error" hidden role="alert" class="p-3 rounded-lg bg-light-error-container text-light-on-error-container text-body-sm"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block text-label-sm font-label"><span>Approved Request *</span><select id="cpof-req" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></select></label>
+          <label class="block text-label-sm font-label"><span>Selected Supplier *</span><select id="cpof-sup" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></select></label>
+          <label class="block text-label-sm font-label"><span>Agreed Order Subtotal (INR) *</span><input id="cpof-sub" type="number" min="1" step="1" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label"><span>Taxes &amp; Charges (INR) *</span><input id="cpof-tax" type="number" min="0" step="1" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label"><span>Expected Delivery Date *</span><input id="cpof-deliv" type="date" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label"><span>Payment Terms *</span><input id="cpof-terms" type="text" required value="Net 30 on Goods Receipt" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label sm:col-span-2"><span>Delivery Address *</span><input id="cpof-addr" type="text" required value="Vidya Setu Central Hub, Pune, Maharashtra" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="create-po-modal" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-md">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Create PO</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 13. Edit Purchase Order Modal -->
+  <div id="edit-po-modal" hidden role="dialog" aria-modal="true" aria-labelledby="epo-title" class="fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant w-full max-w-xl max-h-[921px] overflow-y-auto p-6 space-y-4 shadow-xl" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+        <h2 id="epo-title" class="font-headline text-headline-md text-light-primary">Edit Purchase Order</h2>
+        <button type="button" data-close-modal="edit-po-modal" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <form id="edit-po-form" class="space-y-3">
+        <input id="epof-id" type="hidden">
+        <div id="epof-error" hidden role="alert" class="p-3 rounded-lg bg-light-error-container text-light-on-error-container text-body-sm"></div>
+        <label class="block text-label-sm font-label"><span>PO Status *</span>
+          <select id="epof-status" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm">
+            <option value="Draft">Draft</option><option value="Issued">Issued</option><option value="Supplier Acknowledged">Supplier Acknowledged</option><option value="Closed">Closed</option>
+          </select>
+        </label>
+        <label class="block text-label-sm font-label"><span>Expected Delivery Date *</span><input id="epof-deliv" type="date" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+        <label class="block text-label-sm font-label"><span>Payment Terms *</span><input id="epof-terms" type="text" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="edit-po-modal" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-md">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Update PO</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 14. Record Delivery Modal -->
+  <div id="record-delivery-modal" hidden role="dialog" aria-modal="true" aria-labelledby="rd-title" class="fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant w-full max-w-xl max-h-[921px] overflow-y-auto p-6 space-y-4 shadow-xl" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+        <h2 id="rd-title" class="font-headline text-headline-md text-light-primary">Record Delivery</h2>
+        <button type="button" data-close-modal="record-delivery-modal" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <form id="record-delivery-form" class="space-y-3">
+        <div id="rdf-error" hidden role="alert" class="p-3 rounded-lg bg-light-error-container text-light-on-error-container text-body-sm"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block text-label-sm font-label sm:col-span-2"><span>Purchase Order *</span><select id="rdf-po" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></select></label>
+          <label class="block text-label-sm font-label"><span>Actual Delivery Date *</span><input id="rdf-date" type="date" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label"><span>Supplier Delivery Ref *</span><input id="rdf-ref" type="text" required placeholder="e.g. CHALLAN-904" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label"><span>Received Quantity *</span><input id="rdf-qty" type="number" min="1" step="1" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label"><span>Damaged / Missing Qty *</span><input id="rdf-damaged" type="number" min="0" step="1" value="0" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label"><span>Delivery Condition *</span>
+            <select id="rdf-cond" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm">
+              <option value="Good">Good</option><option value="Partial - Good">Partial - Good</option><option value="Minor Damage">Minor Damage</option>
+            </select>
+          </label>
+          <label class="block text-label-sm font-label"><span>Evidence Ref *</span><input id="rdf-ev" type="text" required placeholder="e.g. GRN-PHOTO-18" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label sm:col-span-2"><span>Inspection Notes *</span><textarea id="rdf-notes" rows="2" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></textarea></label>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="record-delivery-modal" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-md">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Save Delivery Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 15. Confirm Goods Receipt Modal -->
+  <div id="confirm-receipt-modal" hidden role="dialog" aria-modal="true" aria-labelledby="gr-title" class="fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant w-full max-w-lg max-h-[921px] overflow-y-auto p-6 space-y-4 shadow-xl" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+        <h2 id="gr-title" class="font-headline text-headline-md text-light-primary">Confirm Goods Receipt</h2>
+        <button type="button" data-close-modal="confirm-receipt-modal" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <form id="confirm-receipt-form" class="space-y-3">
+        <div id="grf-error" hidden role="alert" class="p-3 rounded-lg bg-light-error-container text-light-on-error-container text-body-sm"></div>
+        <input id="grf-id" type="hidden">
+        <p id="grf-summary" class="text-body-sm p-3 rounded-lg bg-light-surface-container-low border border-light-outline-variant"></p>
+        <p class="text-label-sm text-light-on-surface-variant">Confirming goods receipt records procurement acceptance only and does not automatically update the separate Resource &amp; Inventory system.</p>
+        <label class="block text-label-sm font-label"><span>Final Receipt Verification Note *</span><textarea id="grf-note" rows="2" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></textarea></label>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="confirm-receipt-modal" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-md">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Confirm Goods Receipt</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 16. Report Delivery Discrepancy Modal -->
+  <div id="discrepancy-modal" hidden role="dialog" aria-modal="true" aria-labelledby="dd-title" class="fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant w-full max-w-lg max-h-[921px] overflow-y-auto p-6 space-y-4 shadow-xl" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+        <h2 id="dd-title" class="font-headline text-headline-md text-light-primary">Report Delivery Discrepancy</h2>
+        <button type="button" data-close-modal="discrepancy-modal" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <form id="discrepancy-form" class="space-y-3">
+        <div id="ddf-error" hidden role="alert" class="p-3 rounded-lg bg-light-error-container text-light-on-error-container text-body-sm"></div>
+        <label class="block text-label-sm font-label"><span>Purchase Order *</span><select id="ddf-po" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></select></label>
+        <label class="block text-label-sm font-label"><span>Discrepancy Type *</span>
+          <select id="ddf-type" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm">
+            <option value="Short Delivery">Short Delivery</option><option value="Damaged Goods">Damaged Goods</option><option value="Spec Mismatch">Specification Mismatch</option><option value="Over-Delivery">Over-Delivery</option>
+          </select>
+        </label>
+        <label class="block text-label-sm font-label"><span>Discrepancy Details *</span><textarea id="ddf-detail" rows="3" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></textarea></label>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="discrepancy-modal" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-md">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-light-error text-light-on-error font-label text-label-md">Log Discrepancy</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 17. Record Supplier Invoice Modal -->
+  <div id="invoice-modal" hidden role="dialog" aria-modal="true" aria-labelledby="invm-title" class="fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant w-full max-w-xl max-h-[921px] overflow-y-auto p-6 space-y-4 shadow-xl" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+        <h2 id="invm-title" class="font-headline text-headline-md text-light-primary">Record Supplier Invoice</h2>
+        <button type="button" data-close-modal="invoice-modal" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <form id="invoice-form" class="space-y-3">
+        <div id="invf-error" hidden role="alert" class="p-3 rounded-lg bg-light-error-container text-light-on-error-container text-body-sm"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block text-label-sm font-label sm:col-span-2"><span>Linked Purchase Order *</span><select id="invf-po" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></select></label>
+          <label class="block text-label-sm font-label"><span>Invoice Reference *</span><input id="invf-ref" type="text" required placeholder="e.g. INV-2026-881" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label"><span>Invoice Date *</span><input id="invf-date" type="date" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label"><span>Invoice Amount (INR) *</span><input id="invf-amt" type="number" min="1" step="1" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+          <label class="block text-label-sm font-label"><span>Tax Amount (INR) *</span><input id="invf-tax" type="number" min="0" step="1" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="invoice-modal" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-md">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Record Invoice</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 18. Reconcile Invoice Modal -->
+  <div id="reconcile-invoice-modal" hidden role="dialog" aria-modal="true" aria-labelledby="rec-title" class="fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant w-full max-w-xl max-h-[921px] overflow-y-auto p-6 space-y-4 shadow-xl" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+        <h2 id="rec-title" class="font-headline text-headline-md text-light-primary">Reconcile Supplier Invoice</h2>
+        <button type="button" data-close-modal="reconcile-invoice-modal" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <form id="reconcile-invoice-form" class="space-y-3">
+        <input id="recf-id" type="hidden">
+        <div id="recf-summary" class="p-3 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-body-sm"></div>
+        <label class="block text-label-sm font-label"><span>Reconciliation Outcome *</span>
+          <select id="recf-status" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm">
+            <option value="Matched - Ready for Finance">Matched — Ready for Financial Management</option>
+            <option value="Discrepancy Flagged">Flag Discrepancy (Hold)</option>
+          </select>
+        </label>
+        <label class="block text-label-sm font-label"><span>Reconciliation Notes *</span><textarea id="recf-notes" rows="2" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></textarea></label>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="reconcile-invoice-modal" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-md">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Save Reconciliation</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 19. Schedule Supplier Review Modal -->
+  <div id="supplier-review-modal" hidden role="dialog" aria-modal="true" aria-labelledby="srvm-title" class="fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant w-full max-w-lg max-h-[921px] overflow-y-auto p-6 space-y-4 shadow-xl" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+        <h2 id="srvm-title" class="font-headline text-headline-md text-light-primary">Schedule Supplier Review</h2>
+        <button type="button" data-close-modal="supplier-review-modal" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <form id="supplier-review-form" class="space-y-3">
+        <div id="srvf-error" hidden role="alert" class="p-3 rounded-lg bg-light-error-container text-light-on-error-container text-body-sm"></div>
+        <label class="block text-label-sm font-label"><span>Supplier *</span><select id="srvf-sup" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></select></label>
+        <label class="block text-label-sm font-label"><span>Review Date *</span><input id="srvf-date" type="date" required class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+        <label class="block text-label-sm font-label"><span>Review Focus *</span><input id="srvf-focus" type="text" required placeholder="e.g. Annual SLA &amp; Delivery Performance" class="mt-1 w-full rounded-lg border-light-outline-variant text-body-sm"></label>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="supplier-review-modal" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-md">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Schedule Review</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 20. Procurement Report Preview Modal -->
+  <div id="report-preview-modal" hidden role="dialog" aria-modal="true" aria-labelledby="repm-title" class="fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant w-full max-w-3xl max-h-[921px] overflow-y-auto p-6 space-y-4 shadow-xl" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+        <h2 id="repm-title" class="font-headline text-headline-md text-light-primary">Procurement Report Preview (Demo Data)</h2>
+        <button type="button" data-close-modal="report-preview-modal" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <div id="repm-body" class="space-y-3 text-body-sm"></div>
+      <div id="repm-csv-wrap" hidden class="space-y-1.5">
+        <label for="repm-csv-text" class="block font-label text-label-sm text-light-on-surface-variant">Generated CSV Output (RFC-4180)</label>
+        <textarea id="repm-csv-text" readonly rows="6" class="w-full rounded-lg border-light-outline-variant bg-light-surface-container-low font-mono text-label-sm"></textarea>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="sim-export-csv-btn" type="button" class="px-4 py-2 rounded-full border border-light-primary text-light-primary font-label text-label-md">Generate CSV Output</button>
+        <button type="button" data-close-modal="report-preview-modal" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 21. View Procurement History Modal -->
+  <div id="history-modal" hidden role="dialog" aria-modal="true" aria-labelledby="hm-title" class="fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant w-full max-w-3xl max-h-[921px] overflow-y-auto p-6 space-y-4 shadow-xl" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+        <h2 id="hm-title" class="font-headline text-headline-md text-light-primary">Procurement Audit History</h2>
+        <button type="button" data-close-modal="history-modal" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <div id="hm-body" class="space-y-2.5 text-body-sm"></div>
+      <div class="flex justify-end pt-2">
+        <button type="button" data-close-modal="history-modal" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Printable PO Preview Modal -->
+  <div id="po-preview-modal" hidden role="dialog" aria-modal="true" aria-labelledby="pop-title" class="fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant w-full max-w-2xl max-h-[921px] overflow-y-auto p-6 space-y-4 shadow-xl" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+        <h2 id="pop-title" class="font-headline text-headline-md text-light-primary">Purchase Order Preview (Simulated)</h2>
+        <button type="button" data-close-modal="po-preview-modal" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <div id="pop-body" class="space-y-3 text-body-sm"></div>
+      <div class="flex justify-end pt-2">
+        <button type="button" data-close-modal="po-preview-modal" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Close Preview</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal for Destructive Actions -->
+  <div id="confirm-modal" hidden role="dialog" aria-modal="true" aria-labelledby="cfm-title" class="fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant w-full max-w-md max-h-[921px] overflow-y-auto p-6 space-y-4 shadow-xl" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <h2 id="cfm-title" class="font-headline text-headline-sm text-light-primary">Confirm Action</h2>
+      <p id="cfm-msg" class="text-body-md text-light-on-surface-variant"></p>
+      <div class="flex justify-end gap-2">
+        <button id="cfm-cancel" type="button" data-close-modal="confirm-modal" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-md">Cancel</button>
+        <button id="cfm-ok" type="button" class="px-4 py-2 rounded-full bg-light-error text-light-on-error font-label text-label-md">Confirm</button>
+      </div>
+    </div>
+  </div>
+<script src="./assets/js/procurement-vendors.js"></script>
+
+
+</body></html>

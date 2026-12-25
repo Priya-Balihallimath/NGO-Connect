@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NGO Connect — Super Admin Dashboard</title>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <script id="tailwind-config">
+    /** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'accent': '#D6A337',
+            'on-accent': '#271900',
+            'success': '#1B4332',
+            'on-success': '#FFFFFF',
+            'light-primary': '#1B4332',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#D8E8DF',
+            'light-on-primary-container': '#0E3727',
+            'light-secondary': '#3F665C',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#E9F0EC',
+            'light-on-secondary-container': '#274E45',
+            'light-tertiary': '#7B5800',
+            'light-on-tertiary': '#FFFFFF',
+            'light-tertiary-container': '#FFEFD7',
+            'light-on-tertiary-container': '#412D00',
+            'light-error': '#BA1A1A',
+            'light-on-error': '#FFFFFF',
+            'light-error-container': '#FFDAD6',
+            'light-on-error-container': '#93000A',
+            'light-background': '#FBF9F4',
+            'light-on-background': '#1B1C19',
+            'light-surface': '#FBF9F4',
+            'light-surface-dim': '#DBDAD5',
+            'light-surface-bright': '#FBF9F4',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#F5F3EE',
+            'light-surface-container': '#F0EEE9',
+            'light-surface-container-high': '#EAE8E3',
+            'light-surface-container-highest': '#E4E2DD',
+            'light-on-surface': '#1B1C19',
+            'light-surface-variant': '#DDE4DE',
+            'light-on-surface-variant': '#414844',
+            'light-outline': '#717973',
+            'light-outline-variant': '#C1C8C2',
+            'light-inverse-surface': '#30312E',
+            'light-inverse-on-surface': '#F2F1EC',
+            'light-inverse-primary': '#A5D0B9',
+            'dark-primary': '#A5D0B9',
+            'dark-on-primary': '#0E3727',
+            'dark-primary-container': '#1B4332',
+            'dark-on-primary-container': '#86AF99',
+            'dark-secondary': '#A6CFC3',
+            'dark-on-secondary': '#0D372F',
+            'dark-secondary-container': '#274E45',
+            'dark-on-secondary-container': '#95BDB2',
+            'dark-tertiary': '#F5BE50',
+            'dark-on-tertiary': '#412D00',
+            'dark-tertiary-container': '#503800',
+            'dark-on-tertiary-container': '#D19E33',
+            'dark-error': '#FFB4AB',
+            'dark-on-error': '#690005',
+            'dark-error-container': '#93000A',
+            'dark-on-error-container': '#FFDAD6',
+            'dark-background': '#131411',
+            'dark-on-background': '#E4E2DD',
+            'dark-surface': '#131411',
+            'dark-surface-dim': '#131411',
+            'dark-surface-bright': '#393936',
+            'dark-surface-container-lowest': '#0E0E0C',
+            'dark-surface-container-low': '#1B1C19',
+            'dark-surface-container': '#1F201D',
+            'dark-surface-container-high': '#2A2A27',
+            'dark-surface-container-highest': '#343532',
+            'dark-on-surface': '#E4E2DD',
+            'dark-surface-variant': '#414844',
+            'dark-on-surface-variant': '#C1C8C2',
+            'dark-outline': '#8B938D',
+            'dark-outline-variant': '#414844',
+            'dark-inverse-surface': '#E4E2DD',
+            'dark-inverse-on-surface': '#30312E',
+            'dark-inverse-primary': '#3F6653',
+          },
+          borderRadius: {
+            'sm': '4px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '64px',
+            'page-margin': '24px',
+          },
+          fontFamily: {
+            'display': ['"Cormorant Garamond"', 'sans-serif'],
+            'headline': ['"Cormorant Garamond"', 'sans-serif'],
+            'title': ['"Lato"', 'sans-serif'],
+            'body': ['"Lato"', 'sans-serif'],
+            'label': ['"Lato"', 'sans-serif'],
+            'mono': ['"Spline Sans Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+            'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.2px', fontWeight: '600' }],
+            'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+            'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.1px', fontWeight: '700' }],
+            'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+            'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+            'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+            'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+            'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+            'surface-enter': '200ms',
+            'surface-exit': '150ms',
+          },
+          transitionDelay: {
+            'state-change': '0ms',
+            'surface-enter': '0ms',
+            'surface-exit': '0ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+            'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+          },
+        },
+      },
+    };
+
+    if (typeof module !== 'undefined') {
+      module.exports = globalThis.tailwind.config;
+    }
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=Lato:wght@400;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/common.css">
+</head>
+
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <div class="min-h-screen flex flex-col lg:flex-row overflow-x-clip">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-light-inverse-surface/60 lg:hidden"></div>
+
+    <!-- SUPER ADMIN SIDEBAR -->
+    <aside id="super-sidebar" class="fixed inset-y-0 left-0 z-50 w-64 h-dvh lg:sticky lg:top-0 lg:h-dvh overflow-y-auto bg-light-surface-container-low border-r border-light-outline-variant flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter ease-surface-enter shrink-0">
+
+      <div class="flex flex-col gap-gutter-md p-gutter-md">
+
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between gap-2 px-1 pt-1">
+          <a href="./public-landing.html" class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3C7.029 3 3 7.029 3 12C3 16.971 7.029 21 12 21C16.971 21 21 16.971 21 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                <path d="M8.5 12.5C8.5 10.567 10.067 9 12 9C13.933 9 15.5 10.567 15.5 12.5C15.5 14.433 13.933 16 12 16" stroke="#D6A337" stroke-width="2" stroke-linecap="round"></path>
+                <circle cx="17.5" cy="6.5" r="2.25" fill="#D6A337"></circle>
+              </svg>
+            </div>
+
+            <div class="flex flex-col min-w-0">
+              <span class="font-headline text-headline-sm text-light-primary leading-none" data-design-text-token="headline-sm">NGO Connect</span>
+              <span class="font-label text-label-sm text-light-tertiary leading-tight" data-design-text-token="label-sm">Super Admin Console</span>
+            </div>
+          </a>
+
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation sidebar" class="lg:hidden w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center text-light-on-surface shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Super Admin Navigation -->
+        <nav aria-label="Super Admin Navigation" class="flex flex-col gap-0.5">
+
+          <a href="#overview-section" data-nav-target="overview-section" aria-current="page" class="sa-nav-link flex items-center gap-2.5 px-3 py-2 rounded-lg bg-light-primary-container text-light-on-primary-container font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span>Dashboard Overview</span>
+          </a>
+
+          <a href="#quick-actions-section" data-nav-target="quick-actions-section" data-module-placeholder="User Management" class="sa-nav-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">manage_accounts</span>
+            <span>User Management</span>
+          </a>
+
+          <a href="#ngo-verification-section" data-nav-target="ngo-verification-section" class="sa-nav-link flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
+              <span>NGO Verification</span>
+            </span>
+            <span id="sidebar-pending-ngos" class="px-2 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-mono text-label-sm tabular-nums">4</span>
+          </a>
+
+          <a href="#ngo-verification-section" data-nav-target="ngo-verification-section" data-module-placeholder="Organisation Management" class="sa-nav-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">apartment</span>
+            <span>Organisation Management</span>
+          </a>
+
+          <a href="#financial-oversight-section" data-nav-target="financial-oversight-section" data-module-placeholder="Donor Management" class="sa-nav-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">volunteer_activism</span>
+            <span>Donor Management</span>
+          </a>
+
+          <a href="#growth-analytics-section" data-nav-target="growth-analytics-section" data-module-placeholder="Volunteer Management" class="sa-nav-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">diversity_3</span>
+            <span>Volunteer Management</span>
+          </a>
+
+          <a href="#growth-analytics-section" data-nav-target="growth-analytics-section" data-module-placeholder="Platform Projects" class="sa-nav-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">folder_open</span>
+            <span>Platform Projects</span>
+          </a>
+
+          <a href="#financial-oversight-section" data-nav-target="financial-oversight-section" class="sa-nav-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">payments</span>
+            <span>Donations &amp; Transactions</span>
+          </a>
+
+          <a href="#financial-oversight-section" data-nav-target="financial-oversight-section" class="sa-nav-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance</span>
+            <span>Financial Oversight</span>
+          </a>
+
+          <a href="#platform-activity-section" data-nav-target="platform-activity-section" data-module-placeholder="Resource Exchange" class="sa-nav-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">swap_horiz</span>
+            <span>Resource Exchange</span>
+          </a>
+
+          <a href="#growth-analytics-section" data-nav-target="growth-analytics-section" class="sa-nav-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">analytics</span>
+            <span>Reports &amp; Analytics</span>
+          </a>
+
+          <a href="#platform-activity-section" data-nav-target="platform-activity-section" data-module-placeholder="Complaints &amp; Grievances" class="sa-nav-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">report_problem</span>
+            <span>Complaints &amp; Grievances</span>
+          </a>
+
+          <a href="#security-health-section" data-nav-target="security-health-section" class="sa-nav-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">gavel</span>
+            <span>Compliance &amp; Audit</span>
+          </a>
+
+          <a href="#security-health-section" data-nav-target="security-health-section" class="sa-nav-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">shield_lock</span>
+            <span>Security &amp; Access Control</span>
+          </a>
+
+          <a href="#quick-actions-section" data-nav-target="quick-actions-section" data-module-placeholder="Platform Settings" class="sa-nav-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+            <span>Platform Settings</span>
+          </a>
+
+          <a href="#security-health-section" data-nav-target="security-health-section" class="sa-nav-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+            <span>System Activity Logs</span>
+          </a>
+
+          <a href="#footer-support" data-nav-target="footer-support" class="sa-nav-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">support_agent</span>
+            <span>Support &amp; Helpdesk</span>
+          </a>
+
+        </nav>
+      </div>
+
+      <!-- Bottom Admin Card -->
+      <div class="p-gutter-md border-t border-light-outline-variant flex flex-col gap-2">
+        <div class="flex items-center gap-2.5 p-2.5 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+          <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-label text-label-md flex items-center justify-center shrink-0">VS</div>
+          <div class="min-w-0 flex-1">
+            <p class="font-label text-label-md text-light-on-surface truncate">Vikramaditya Sen</p>
+            <p class="font-body text-label-sm text-light-tertiary truncate">Super Administrator</p>
+          </div>
+        </div>
+
+        <a href="./login.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-light-error hover:bg-light-error-container font-label text-label-md transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span>Sign Out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN SHELL -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP NAVIGATION BAR -->
+      <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+
+        <div class="px-gutter-lg md:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
+
+          <!-- Left: Mobile/Collapse + Context -->
+          <div class="flex items-center gap-3 min-w-0">
+            <button id="open-sidebar-btn" type="button" aria-label="Open navigation sidebar" class="lg:hidden w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-on-surface shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+            </button>
+
+            <button id="collapse-sidebar-btn" type="button" aria-label="Toggle sidebar" aria-expanded="true" class="hidden lg:inline-flex w-9 h-9 rounded-full bg-light-surface-container-low border border-light-outline-variant items-center justify-center text-light-on-surface hover:bg-light-secondary-container shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_open</span>
+            </button>
+
+            <div class="hidden sm:flex flex-col min-w-0">
+              <span class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Platform Command Center</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant truncate" data-design-text-token="label-sm">Global NGO Connect Governance &amp; Oversight</span>
+            </div>
+          </div>
+
+          <!-- Global Search -->
+          <div class="hidden md:flex flex-1 max-w-md relative">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="global-search-input" type="search" aria-label="Search NGOs, users, transactions, or logs" placeholder="Search NGOs, users, transactions, logs..." class="w-full pl-10 pr-4 py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-body-sm focus:border-light-primary focus:ring-light-primary">
+          </div>
+
+          <!-- Right Side Controls -->
+          <div class="flex items-center gap-2 shrink-0">
+
+            <span class="hidden xl:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container border border-accent font-label text-label-sm">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">info</span>
+              <span>Illustrative Demo Data</span>
+            </span>
+
+            <span title="Illustrative prototype status indicator" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">
+              <span class="w-2 h-2 rounded-full bg-light-primary" aria-hidden="true"></span>
+              <span>Demo Status: Operational</span>
+            </span>
+
+            <!-- Quick Actions Dropdown -->
+            <div class="relative">
+              <button id="quick-actions-btn" type="button" aria-haspopup="true" aria-expanded="false" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-on-primary-container transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+                <span class="hidden sm:inline">Quick Actions</span>
+              </button>
+
+              <div id="quick-actions-dropdown" hidden class="absolute right-0 mt-2 w-60 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-lg p-2 z-50 flex flex-col gap-1">
+                <button type="button" data-quick-action="verify" class="w-full text-left px-3 py-2 rounded-lg text-body-sm hover:bg-light-surface-container-low flex items-center gap-2">
+                  <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">verified_user</span>
+                  <span>Review NGO Applications</span>
+                </button>
+
+                <button type="button" data-quick-action="report" class="w-full text-left px-3 py-2 rounded-lg text-body-sm hover:bg-light-surface-container-low flex items-center gap-2">
+                  <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">assessment</span>
+                  <span>Generate Platform Report</span>
+                </button>
+
+                <button type="button" data-quick-action="announcement" class="w-full text-left px-3 py-2 rounded-lg text-body-sm hover:bg-light-surface-container-low flex items-center gap-2">
+                  <span class="material-symbols-outlined text-title-md text-light-tertiary" aria-hidden="true">campaign</span>
+                  <span>Publish Announcement</span>
+                </button>
+
+                <button type="button" data-quick-action="audit" class="w-full text-left px-3 py-2 rounded-lg text-body-sm hover:bg-light-surface-container-low flex items-center gap-2">
+                  <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">history</span>
+                  <span>Inspect Audit Logs</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Notifications Dropdown -->
+            <div class="relative">
+              <button id="notif-toggle-btn" type="button" aria-label="Open platform notifications" aria-expanded="false" class="relative w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center hover:bg-light-secondary-container">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+                <span id="topbar-notif-badge" class="absolute -top-1 -right-1 min-w-4 h-4 px-1 rounded-full bg-accent text-on-accent font-mono text-label-sm flex items-center justify-center">3</span>
+              </button>
+
+              <div id="notif-dropdown" hidden class="absolute right-0 mt-2 w-80 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-lg p-3 z-50 flex flex-col gap-2">
+                <div class="flex items-center justify-between border-b border-light-outline-variant pb-2">
+                  <span class="font-label text-label-md text-light-on-surface">Platform Alerts (Demo)</span>
+                  <button id="mark-notifs-read-btn" type="button" class="font-label text-label-sm text-light-primary hover:underline">Mark all read</button>
+                </div>
+                <div id="notif-dropdown-list" class="flex flex-col gap-1.5 text-body-sm"></div>
+              </div>
+            </div>
+
+            <!-- Profile Menu -->
+            <div class="relative">
+              <button id="account-menu-btn" type="button" aria-expanded="false" class="inline-flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant hover:bg-light-secondary-container">
+                <span class="w-7 h-7 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center">VS</span>
+                <span class="hidden md:inline font-label text-label-md text-light-on-surface">Vikramaditya Sen</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+              </button>
+
+              <div id="account-dropdown" hidden class="absolute right-0 mt-2 w-56 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-lg p-2 z-50 flex flex-col gap-1">
+                <div class="px-3 py-2 border-b border-light-outline-variant">
+                  <p class="font-label text-label-md text-light-on-surface">Vikramaditya Sen</p>
+                  <p class="font-body text-label-sm text-light-tertiary">Super Administrator · Root Access</p>
+                </div>
+
+                <a href="#security-health-section" class="px-3 py-2 rounded-lg text-body-sm hover:bg-light-surface-container-low">Security &amp; Access Control</a>
+                <a href="#platform-activity-section" class="px-3 py-2 rounded-lg text-body-sm hover:bg-light-surface-container-low">System Activity Logs</a>
+                <a href="./login.html" class="px-3 py-2 rounded-lg text-body-sm text-light-error hover:bg-light-error-container">Sign Out</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Search -->
+        <div class="md:hidden px-gutter-lg pb-3">
+          <div class="relative">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="mobile-search-input" type="search" aria-label="Search platform" placeholder="Search NGOs, users, transactions..." class="w-full pl-10 pr-4 py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-body-sm">
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT -->
+      <main class="flex-1 p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-xl max-w-[1440px] w-full mx-auto">
+
+        <!-- AUTHORITY HEADER & KPI CARDS -->
+        <section id="overview-section" aria-labelledby="sa-overview-heading" class="flex flex-col gap-gutter-lg">
+
+          <div class="rounded-xl bg-light-primary text-light-on-primary p-6 md:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-lg">
+            <div class="space-y-2 max-w-2xl">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 rounded-full bg-accent text-on-accent font-label text-label-sm">Super Administrator · Platform-Wide Control</span>
+                <span class="px-3 py-1 rounded-full bg-light-on-primary/15 text-light-on-primary font-label text-label-sm">Illustrative Prototype Telemetry</span>
+              </div>
+
+              <h1 id="sa-overview-heading" class="font-headline text-headline-lg text-light-on-primary text-balance" data-design-text-token="headline-lg">NGO Connect Global Platform Oversight</h1>
+
+              <p class="font-body text-body-md text-light-primary-container text-pretty" data-design-text-token="body-md">
+                Centralized governance across registered organisations, verification queues, donation settlement, user access, and platform compliance. All figures below are illustrative demo data.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+              <button type="button" data-quick-action="verify" class="px-5 py-2.5 rounded-full bg-accent text-on-accent font-label text-label-lg hover:opacity-95 transition-opacity">Review Pending NGOs</button>
+              <button type="button" data-quick-action="report" class="px-5 py-2.5 rounded-full bg-light-on-primary/15 text-light-on-primary border border-light-on-primary/30 font-label text-label-lg hover:bg-light-on-primary/25 transition-colors">Generate Report (Demo)</button>
+            </div>
+          </div>
+
+          <div id="kpi-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch"></div>
+        </section>
+
+        <!-- QUICK ADMIN ACTIONS -->
+        <section id="quick-actions-section" aria-labelledby="quick-actions-heading" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 id="quick-actions-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Quick Admin Actions</h2>
+            <span class="font-label text-label-sm text-light-on-surface-variant">Platform-level administrative shortcuts (Prototype)</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-gutter-md items-stretch">
+
+            <button type="button" data-quick-action="verify" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-4 text-left hover:border-light-primary transition-colors flex flex-col gap-2 h-full">
+              <span class="w-9 h-9 rounded-lg bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span></span>
+              <span class="font-label text-label-md text-light-on-surface">Review NGO Applications</span>
+            </button>
+
+            <button type="button" data-quick-action="users" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-4 text-left hover:border-light-primary transition-colors flex flex-col gap-2 h-full">
+              <span class="w-9 h-9 rounded-lg bg-light-primary-container text-light-on-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">manage_accounts</span></span>
+              <span class="font-label text-label-md text-light-on-surface">Manage Users</span>
+            </button>
+
+            <button type="button" data-quick-action="flagged" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-4 text-left hover:border-light-primary transition-colors flex flex-col gap-2 h-full">
+              <span class="w-9 h-9 rounded-lg bg-light-error-container text-light-on-error-container flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">flag</span></span>
+              <span class="font-label text-label-md text-light-on-surface">Review Flagged Content</span>
+            </button>
+
+            <button type="button" data-quick-action="report" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-4 text-left hover:border-light-primary transition-colors flex flex-col gap-2 h-full">
+              <span class="w-9 h-9 rounded-lg bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">summarize</span></span>
+              <span class="font-label text-label-md text-light-on-surface">Generate Platform Reports</span>
+            </button>
+
+            <button type="button" data-quick-action="audit" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-4 text-left hover:border-light-primary transition-colors flex flex-col gap-2 h-full">
+              <span class="w-9 h-9 rounded-lg bg-light-primary-container text-light-on-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">policy</span></span>
+              <span class="font-label text-label-md text-light-on-surface">View Audit Logs</span>
+            </button>
+
+            <button type="button" data-quick-action="announcement" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-4 text-left hover:border-light-primary transition-colors flex flex-col gap-2 h-full">
+              <span class="w-9 h-9 rounded-lg bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">campaign</span></span>
+              <span class="font-label text-label-md text-light-on-surface">Platform Announcements</span>
+            </button>
+
+          </div>
+        </section>
+
+        <!-- NGO VERIFICATION OVERVIEW -->
+        <section id="ngo-verification-section" aria-labelledby="ngo-verif-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col gap-5 shadow-[0_4px_20px_rgba(27,67,50,0.06)]">
+
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <h2 id="ngo-verif-heading" class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">NGO Verification Overview</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Review incoming NGO onboarding applications, statutory documents, and execute prototype verification decisions.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="ngo-verif-filter" aria-label="Filter NGO applications by verification status" class="rounded-lg bg-light-surface-container-low border border-light-outline-variant text-body-sm">
+                <option value="ALL">All Applications</option>
+                <option value="Pending Review">Pending Review</option>
+                <option value="Info Requested">Info Requested</option>
+                <option value="Approved">Approved</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface-variant">
+                  <th class="py-3 px-3">Organisation Name</th>
+                  <th class="py-3 px-3">Registration Date</th>
+                  <th class="py-3 px-3">Location</th>
+                  <th class="py-3 px-3">Submitted Documents</th>
+                  <th class="py-3 px-3">Status</th>
+                  <th class="py-3 px-3 text-right">Review Actions (Prototype)</th>
+                </tr>
+              </thead>
+              <tbody id="ngo-verif-tbody" class="divide-y divide-light-outline-variant/60 text-body-sm"></tbody>
+            </table>
+          </div>
+
+          <p id="ngo-verif-empty" hidden class="py-6 text-center text-body-sm text-light-on-surface-variant">No NGO applications match your current filter or search.</p>
+        </section>
+
+        <!-- PLATFORM GROWTH ANALYTICS -->
+        <section id="growth-analytics-section" aria-labelledby="growth-heading" class="flex flex-col gap-gutter-lg">
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 id="growth-heading" class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Platform Growth Analytics</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Illustrative cross-platform growth metrics across users, NGOs, donations, volunteers, projects, and regions.</p>
+            </div>
+
+            <div class="inline-flex rounded-full bg-light-surface-container-low border border-light-outline-variant p-1 self-start" role="group" aria-label="Analytics timeframe">
+              <button type="button" data-tf="6M" aria-pressed="true" class="tf-btn px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">6 Months</button>
+              <button type="button" data-tf="12M" aria-pressed="false" class="tf-btn px-3.5 py-1.5 rounded-full text-light-on-surface-variant font-label text-label-sm hover:text-light-primary">12 Months</button>
+              <button type="button" data-tf="YTD" aria-pressed="false" class="tf-btn px-3.5 py-1.5 rounded-full text-light-on-surface-variant font-label text-label-sm hover:text-light-primary">YTD</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-lg items-stretch">
+
+            <!-- User Registration Trends -->
+            <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col justify-between gap-3 h-full">
+              <div class="flex items-center justify-between">
+                <h3 class="font-title text-title-md text-light-on-surface">User Registration Trends</h3>
+                <span class="font-mono text-label-sm text-light-primary">+18.4%</span>
+              </div>
+              <svg id="chart-users" viewBox="0 0 320 140" class="w-full h-36" role="img" aria-label="User registration trends chart" aria-describedby="summary-chart-users"></svg>
+              <p class="text-label-sm text-light-on-surface-variant">Monthly new donors, volunteers, and NGO staff (Sample)</p>
+              <details class="rounded-lg bg-light-surface-container-low border border-light-outline-variant/70 px-3 py-2 text-label-sm">
+                <summary class="cursor-pointer font-label text-light-primary select-none">Accessible data summary</summary>
+                <p id="summary-chart-users" class="mt-1.5 text-light-on-surface-variant leading-relaxed"></p>
+              </details>
+            </article>
+
+            <!-- NGO Growth -->
+            <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col justify-between gap-3 h-full">
+              <div class="flex items-center justify-between">
+                <h3 class="font-title text-title-md text-light-on-surface">NGO Onboarding Growth</h3>
+                <span class="font-mono text-label-sm text-light-primary">+12.1%</span>
+              </div>
+              <svg id="chart-ngos" viewBox="0 0 320 140" class="w-full h-36" role="img" aria-label="NGO growth bar chart" aria-describedby="summary-chart-ngos"></svg>
+              <p class="text-label-sm text-light-on-surface-variant">Verified organisations added per period (Sample)</p>
+              <details class="rounded-lg bg-light-surface-container-low border border-light-outline-variant/70 px-3 py-2 text-label-sm">
+                <summary class="cursor-pointer font-label text-light-primary select-none">Accessible data summary</summary>
+                <p id="summary-chart-ngos" class="mt-1.5 text-light-on-surface-variant leading-relaxed"></p>
+              </details>
+            </article>
+
+            <!-- Donation Trends -->
+            <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col justify-between gap-3 h-full">
+              <div class="flex items-center justify-between">
+                <h3 class="font-title text-title-md text-light-on-surface">Donation Volume Trends</h3>
+                <span class="font-mono text-label-sm text-light-tertiary">+22.6%</span>
+              </div>
+              <svg id="chart-donations" viewBox="0 0 320 140" class="w-full h-36" role="img" aria-label="Donation volume trends chart" aria-describedby="summary-chart-donations"></svg>
+              <p class="text-label-sm text-light-on-surface-variant">Gross platform donations in ₹ Lakhs (Sample)</p>
+              <details class="rounded-lg bg-light-surface-container-low border border-light-outline-variant/70 px-3 py-2 text-label-sm">
+                <summary class="cursor-pointer font-label text-light-primary select-none">Accessible data summary</summary>
+                <p id="summary-chart-donations" class="mt-1.5 text-light-on-surface-variant leading-relaxed"></p>
+              </details>
+            </article>
+
+            <!-- Volunteer Participation -->
+            <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col justify-between gap-3 h-full">
+              <div class="flex items-center justify-between">
+                <h3 class="font-title text-title-md text-light-on-surface">Volunteer Participation</h3>
+                <span class="font-mono text-label-sm text-light-primary">+15.8%</span>
+              </div>
+              <svg id="chart-volunteers" viewBox="0 0 320 140" class="w-full h-36" role="img" aria-label="Volunteer participation chart" aria-describedby="summary-chart-volunteers"></svg>
+              <p class="text-label-sm text-light-on-surface-variant">Active monthly contributors logging field hours (Sample)</p>
+              <details class="rounded-lg bg-light-surface-container-low border border-light-outline-variant/70 px-3 py-2 text-label-sm">
+                <summary class="cursor-pointer font-label text-light-primary select-none">Accessible data summary</summary>
+                <p id="summary-chart-volunteers" class="mt-1.5 text-light-on-surface-variant leading-relaxed"></p>
+              </details>
+            </article>
+
+            <!-- Project Activity -->
+            <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col justify-between gap-3 h-full">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-title text-title-md text-light-on-surface truncate">Project Activity by Sector</h3>
+                <span class="font-mono text-label-sm text-light-primary shrink-0">418 Active</span>
+              </div>
+              <div id="chart-projects-bars" class="flex flex-col gap-2.5"></div>
+              <details class="rounded-lg bg-light-surface-container-low border border-light-outline-variant/70 px-3 py-2 text-label-sm">
+                <summary class="cursor-pointer font-label text-light-primary select-none">Accessible data summary</summary>
+                <p id="summary-chart-projects" class="mt-1.5 text-light-on-surface-variant leading-relaxed"></p>
+              </details>
+            </article>
+
+            <!-- Geographic Distribution -->
+            <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col justify-between gap-3 h-full">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-title text-title-md text-light-on-surface truncate">Geographic Distribution</h3>
+                <span class="font-mono text-label-sm text-light-on-surface-variant shrink-0">24 States</span>
+              </div>
+              <div id="chart-geo-bars" class="flex flex-col gap-2.5"></div>
+              <details class="rounded-lg bg-light-surface-container-low border border-light-outline-variant/70 px-3 py-2 text-label-sm">
+                <summary class="cursor-pointer font-label text-light-primary select-none">Accessible data summary</summary>
+                <p id="summary-chart-geo" class="mt-1.5 text-light-on-surface-variant leading-relaxed"></p>
+              </details>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- FINANCIAL OVERSIGHT -->
+        <section id="financial-oversight-section" aria-labelledby="fin-oversight-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col gap-5 shadow-[0_4px_20px_rgba(27,67,50,0.06)]">
+
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <h2 id="fin-oversight-heading" class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Platform Financial Oversight</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Consolidated settlement monitoring, failed/pending transactions, and refund activity across all NGOs (Illustrative Demo).</p>
+            </div>
+
+            <select id="txn-status-filter" aria-label="Filter transactions by status" class="rounded-lg bg-light-surface-container-low border border-light-outline-variant text-body-sm">
+              <option value="ALL">All Transactions</option>
+              <option value="Successful">Successful</option>
+              <option value="Pending">Pending</option>
+              <option value="Failed">Failed</option>
+              <option value="Refunded">Refunded</option>
+            </select>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 text-label-sm text-light-on-surface-variant">
+            <span class="font-label text-light-primary">Illustrative Demo Ledger Summary (Derived from sample transaction dataset)</span>
+            <span id="txn-dataset-meta" class="font-mono">Showing 5 of 5 recent sample records</span>
+          </div>
+
+          <!-- Financial Summary Tiles -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+
+            <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3.5">
+              <p class="text-label-sm text-light-on-surface-variant">Successful Amount</p>
+              <p id="fin-successful-amount" class="font-headline text-headline-md text-light-primary tabular-nums">₹2,95,000</p>
+              <p class="text-label-sm text-light-on-surface-variant">Sample settled sum</p>
+            </div>
+
+            <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3.5">
+              <p class="text-label-sm text-light-on-surface-variant">Successful Txns</p>
+              <p id="fin-successful-count" class="font-headline text-headline-md text-light-primary tabular-nums">2</p>
+              <p class="text-label-sm text-light-on-surface-variant">Sample count</p>
+            </div>
+
+            <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3.5">
+              <p class="text-label-sm text-light-on-surface-variant">Pending Txns</p>
+              <p id="fin-pending-count" class="font-headline text-headline-md text-light-tertiary tabular-nums">1</p>
+              <p class="text-label-sm text-light-on-surface-variant">Awaiting settlement</p>
+            </div>
+
+            <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3.5">
+              <p class="text-label-sm text-light-on-surface-variant">Failed Txns</p>
+              <p id="fin-failed-count" class="font-headline text-headline-md text-light-error tabular-nums">1</p>
+              <p class="text-label-sm text-light-on-surface-variant">Sample count</p>
+            </div>
+
+            <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3.5">
+              <p class="text-label-sm text-light-on-surface-variant">Refunded Txns</p>
+              <p id="fin-refunded-count" class="font-headline text-headline-md text-light-on-surface tabular-nums">1</p>
+              <p class="text-label-sm text-light-on-surface-variant">Sample count</p>
+            </div>
+
+            <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3.5">
+              <p class="text-label-sm text-light-on-surface-variant">Settlement Rate</p>
+              <p id="fin-settlement-rate" class="font-headline text-headline-md text-light-primary tabular-nums">40.0%</p>
+              <p class="text-label-sm text-light-on-surface-variant">Successful / Total</p>
+            </div>
+
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface-variant">
+                  <th class="py-3 px-3">Transaction ID</th>
+                  <th class="py-3 px-3">Recipient NGO</th>
+                  <th class="py-3 px-3">Amount</th>
+                  <th class="py-3 px-3">Method</th>
+                  <th class="py-3 px-3">Timestamp</th>
+                  <th class="py-3 px-3">Status</th>
+                </tr>
+              </thead>
+              <tbody id="txn-tbody" class="divide-y divide-light-outline-variant/60 text-body-sm"></tbody>
+            </table>
+          </div>
+
+          <div id="txn-empty" hidden class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-6 text-center flex flex-col items-center gap-2">
+            <span class="material-symbols-outlined text-headline-md text-light-on-surface-variant" aria-hidden="true">receipt_long</span>
+            <p class="font-label text-label-md text-light-on-surface">No sample transactions match your current filter or search.</p>
+            <button type="button" id="txn-reset-filter-btn" class="px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Reset Transaction Filter</button>
+          </div>
+
+        </section>
+
+        <!-- PLATFORM ACTIVITY FEED + SECURITY -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Platform Activity Feed -->
+          <section id="platform-activity-section" aria-labelledby="activity-heading" class="xl:col-span-6 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col gap-4 shadow-[0_4px_20px_rgba(27,67,50,0.06)]">
+
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 id="activity-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Recent Platform Activity</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Live-style prototype feed across registrations, approvals, donations, and concerns.</p>
+              </div>
+
+              <select id="activity-type-filter" aria-label="Filter platform activity" class="rounded-lg bg-light-surface-container-low border border-light-outline-variant text-body-sm">
+                <option value="ALL">All Events</option>
+                <option value="NGO">NGOs &amp; Verifications</option>
+                <option value="User">User Registrations</option>
+                <option value="Donation">Donations</option>
+                <option value="Project">Project Approvals</option>
+                <option value="Concern">Reported Concerns</option>
+                <option value="Admin">Admin Actions</option>
+              </select>
+            </div>
+
+            <div id="platform-activity-list" class="flex flex-col gap-2.5"></div>
+          </section>
+
+          <!-- Security & System Health -->
+          <section id="security-health-section" aria-labelledby="security-heading" class="xl:col-span-6 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col gap-4 shadow-[0_4px_20px_rgba(27,67,50,0.06)]">
+
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 id="security-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Security &amp; System Health</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Illustrative security telemetry — not connected to live backend monitoring.</p>
+              </div>
+
+              <span class="px-2.5 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Demo Health: 99.98%</span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+
+              <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3">
+                <p class="text-label-sm text-light-on-surface-variant">Availability</p>
+                <p class="font-headline text-headline-sm text-light-primary tabular-nums">99.98%</p>
+              </div>
+
+              <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3">
+                <p class="text-label-sm text-light-on-surface-variant">2FA Enforcement</p>
+                <p class="font-headline text-headline-sm text-light-primary tabular-nums">100% Demo</p>
+              </div>
+
+              <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3">
+                <p class="text-label-sm text-light-on-surface-variant">Failed Logins (24h)</p>
+                <p class="font-headline text-headline-sm text-light-error tabular-nums">19</p>
+              </div>
+
+              <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3">
+                <p class="text-label-sm text-light-on-surface-variant">Suspicious IPs</p>
+                <p class="font-headline text-headline-sm text-light-on-surface tabular-nums truncate">3 Blocked</p>
+              </div>
+
+            </div>
+
+            <!-- Admin Roles, Sessions, Severity & Lockout Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+
+              <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3.5 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-label text-label-md text-light-on-surface">Admin Roles &amp; Permissions</h3>
+                  <span class="font-label text-label-sm text-light-on-surface-variant">Demo</span>
+                </div>
+
+                <ul class="space-y-1.5 text-label-sm text-light-on-surface-variant">
+                  <li class="flex items-center justify-between gap-2"><span>Super Admin (1)</span><span class="font-mono text-light-primary">Full Root · 2FA</span></li>
+                  <li class="flex items-center justify-between gap-2"><span>Compliance Reviewer (3)</span><span class="font-mono text-light-primary">Verify / Audit · 2FA</span></li>
+                  <li class="flex items-center justify-between gap-2"><span>Finance Auditor (2)</span><span class="font-mono text-light-tertiary">Read Ledger · 2FA</span></li>
+                </ul>
+              </div>
+
+              <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3.5 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-label text-label-md text-light-on-surface">Active Admin Sessions</h3>
+                  <span class="font-label text-label-sm text-light-on-surface-variant">Demo</span>
+                </div>
+
+                <div id="active-sessions-list" class="space-y-1.5 text-label-sm"></div>
+              </div>
+
+            </div>
+
+            <!-- Lockout History & Security Event Severity -->
+            <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3.5 space-y-2">
+
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-label text-label-md text-light-on-surface">Security Events &amp; Lockout History (Demo)</h3>
+
+                <div class="flex items-center gap-1.5 text-label-sm">
+                  <span class="px-2 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container">2 Low</span>
+                  <span class="px-2 py-0.5 rounded-full bg-light-error-container text-light-on-error-container">1 Medium Lockout</span>
+                </div>
+              </div>
+
+              <ul class="space-y-1 text-label-sm text-light-on-surface-variant">
+                <li class="flex items-center justify-between gap-2"><span>Lockout: reviewer-02@ngoconnect.org (15m cooldown)</span><span class="font-mono shrink-0">Today, 09:45 AM</span></li>
+                <li class="flex items-center justify-between gap-2"><span>Rate-limit triggered on API key #44 (Illustrative)</span><span class="font-mono shrink-0">Yesterday, 04:12 PM</span></li>
+              </ul>
+            </div>
+
+            <!-- Recent Administrator Actions -->
+            <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-4 space-y-2.5">
+
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-label text-label-md text-light-on-surface text-balance">Recent Administrator Actions (Sample Audit Trail)</h3>
+
+                <select id="audit-category-filter" aria-label="Filter administrator audit log" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant text-label-sm py-1 px-2.5">
+                  <option value="ALL">All Audit Events</option>
+                  <option value="Verification">Verification</option>
+                  <option value="Security">Security &amp; Policy</option>
+                  <option value="System">System</option>
+                </select>
+              </div>
+
+              <div id="admin-audit-list" class="flex flex-col gap-2 text-body-sm"></div>
+            </div>
+
+          </section>
+        </div>
+
+        <!-- FOOTER -->
+        <footer id="footer-support" class="pt-4 pb-6 border-t border-light-outline-variant flex flex-col sm:flex-row items-center justify-between gap-2 text-body-sm text-light-on-surface-variant">
+          <p>NGO Connect — Super Administrator Console (Prototype UI with Illustrative Data)</p>
+          <p>Platform Security Desk: <span class="font-mono">ops-support@ngoconnect.org</span></p>
+        </footer>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- MODALS -->
+
+  <!-- NGO Review / Action Modal -->
+  <div id="modal-ngo-review" hidden role="dialog" aria-modal="true" aria-labelledby="mnr-title" class="fixed inset-0 z-50 bg-light-on-surface/50 flex items-center justify-center p-4 overflow-y-auto">
+
+    <div class="w-full max-w-xl rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-6 shadow-xl flex flex-col gap-4 my-auto">
+
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm mb-1">Prototype Verification Action</span>
+          <h3 id="mnr-title" class="font-headline text-headline-md text-light-on-surface">NGO Application Review</h3>
+        </div>
+
+        <button type="button" data-close-modal="modal-ngo-review" aria-label="Close review modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container-low flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div id="mnr-body" class="space-y-3 text-body-sm text-light-on-surface"></div>
+
+      <div id="mnr-doc-preview" class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3.5 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-label text-label-sm text-light-on-surface flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">description</span>
+            <span>Statutory Document Preview (Placeholder)</span>
+          </span>
+          <span class="font-mono text-label-sm text-light-primary">PDF · Sample</span>
+        </div>
+
+        <div id="mnr-doc-frame" class="rounded-md bg-light-surface-container-lowest border border-dashed border-light-outline-variant p-3 text-label-sm text-light-on-surface-variant"></div>
+      </div>
+
+      <div>
+        <label for="mnr-notes" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Reviewer Notes / Rejection Reason (Required for Rejection)</label>
+        <textarea id="mnr-notes" rows="2" placeholder="Enter verification notes, requested clarifications, or rejection reason..." class="w-full rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm"></textarea>
+        <p id="mnr-error" hidden class="mt-1 text-label-sm text-light-error font-label"></p>
+      </div>
+
+      <div id="mnr-confirm-box" hidden class="rounded-lg bg-light-tertiary-container/60 border border-accent p-3.5 flex flex-col gap-2.5">
+        <p id="mnr-confirm-text" class="font-label text-label-md text-light-on-surface"></p>
+
+        <div class="flex justify-end gap-2">
+          <button type="button" id="mnr-confirm-cancel" class="px-3.5 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm">Back</button>
+          <button type="button" id="mnr-confirm-exec" class="px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Confirm Prototype Decision</button>
+        </div>
+      </div>
+
+      <div id="mnr-action-row" class="flex flex-wrap justify-end gap-2 pt-2 border-t border-light-outline-variant">
+        <button type="button" id="mnr-reject-btn" class="px-4 py-2 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-md">Reject</button>
+        <button type="button" id="mnr-info-btn" class="px-4 py-2 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-md">Request Information</button>
+        <button type="button" id="mnr-approve-btn" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Approve NGO</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Quick Action Modal -->
+  <div id="modal-quick-action" hidden role="dialog" aria-modal="true" aria-labelledby="mqa-title" class="fixed inset-0 z-50 bg-light-on-surface/50 flex items-center justify-center p-4">
+
+    <div class="w-full max-w-md rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-6 shadow-xl flex flex-col gap-4">
+
+      <div class="flex items-start justify-between gap-3">
+        <h3 id="mqa-title" class="font-headline text-headline-md text-light-on-surface">Platform Action</h3>
+
+        <button type="button" data-close-modal="modal-quick-action" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container-low flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div id="mqa-body" class="space-y-3 text-body-sm text-light-on-surface"></div>
+
+      <div class="flex justify-end gap-2 pt-2 border-t border-light-outline-variant">
+        <button type="button" data-close-modal="modal-quick-action" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-md">Close</button>
+        <button type="button" id="mqa-confirm-btn" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Run Prototype Action</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm"></div>
+
+  <script src="./assets/js/super-admin-dashboard.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,796 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account Settings &amp; Privacy — NGO Connect</title>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    /** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'accent': '#D6A337',
+            'on-accent': '#271900',
+            'success': '#1B4332',
+            'on-success': '#FFFFFF',
+            'light-primary': '#1B4332',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#D8E8DF',
+            'light-on-primary-container': '#0E3727',
+            'light-secondary': '#3F665C',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#E9F0EC',
+            'light-on-secondary-container': '#274E45',
+            'light-tertiary': '#7B5800',
+            'light-on-tertiary': '#FFFFFF',
+            'light-tertiary-container': '#FFEFD7',
+            'light-on-tertiary-container': '#412D00',
+            'light-error': '#BA1A1A',
+            'light-on-error': '#FFFFFF',
+            'light-error-container': '#FFDAD6',
+            'light-on-error-container': '#93000A',
+            'light-background': '#FBF9F4',
+            'light-on-background': '#1B1C19',
+            'light-surface': '#FBF9F4',
+            'light-surface-dim': '#DBDAD5',
+            'light-surface-bright': '#FBF9F4',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#F5F3EE',
+            'light-surface-container': '#F0EEE9',
+            'light-surface-container-high': '#EAE8E3',
+            'light-surface-container-highest': '#E4E2DD',
+            'light-on-surface': '#1B1C19',
+            'light-surface-variant': '#DDE4DE',
+            'light-on-surface-variant': '#414844',
+            'light-outline': '#717973',
+            'light-outline-variant': '#C1C8C2',
+            'light-inverse-surface': '#30312E',
+            'light-inverse-on-surface': '#F2F1EC',
+            'light-inverse-primary': '#A5D0B9',
+            'dark-primary': '#A5D0B9',
+            'dark-on-primary': '#0E3727',
+            'dark-primary-container': '#1B4332',
+            'dark-on-primary-container': '#86AF99',
+            'dark-secondary': '#A6CFC3',
+            'dark-on-secondary': '#0D372F',
+            'dark-secondary-container': '#274E45',
+            'dark-on-secondary-container': '#95BDB2',
+            'dark-tertiary': '#F5BE50',
+            'dark-on-tertiary': '#412D00',
+            'dark-tertiary-container': '#503800',
+            'dark-on-tertiary-container': '#D19E33',
+            'dark-error': '#FFB4AB',
+            'dark-on-error': '#690005',
+            'dark-error-container': '#93000A',
+            'dark-on-error-container': '#FFDAD6',
+            'dark-background': '#131411',
+            'dark-on-background': '#E4E2DD',
+            'dark-surface': '#131411',
+            'dark-surface-dim': '#131411',
+            'dark-surface-bright': '#393936',
+            'dark-surface-container-lowest': '#0E0E0C',
+            'dark-surface-container-low': '#1B1C19',
+            'dark-surface-container': '#1F201D',
+            'dark-surface-container-high': '#2A2A27',
+            'dark-surface-container-highest': '#343532',
+            'dark-on-surface': '#E4E2DD',
+            'dark-surface-variant': '#414844',
+            'dark-on-surface-variant': '#C1C8C2',
+            'dark-outline': '#8B938D',
+            'dark-outline-variant': '#414844',
+            'dark-inverse-surface': '#E4E2DD',
+            'dark-inverse-on-surface': '#30312E',
+            'dark-inverse-primary': '#3F6653',
+          },
+          borderRadius: {
+            'sm': '4px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '64px',
+            'page-margin': '24px',
+          },
+          fontFamily: {
+            'display': ['"Cormorant Garamond"', 'sans-serif'],
+            'headline': ['"Cormorant Garamond"', 'sans-serif'],
+            'title': ['"Lato"', 'sans-serif'],
+            'body': ['"Lato"', 'sans-serif'],
+            'label': ['"Lato"', 'sans-serif'],
+            'mono': ['"Spline Sans Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+            'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.2px', fontWeight: '600' }],
+            'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+            'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.1px', fontWeight: '700' }],
+            'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+            'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+            'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+            'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+            'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+            'surface-enter': '200ms',
+            'surface-exit': '150ms',
+          },
+          transitionDelay: {
+            'state-change': '0ms',
+            'surface-enter': '0ms',
+            'surface-exit': '0ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+            'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+          },
+        },
+      },
+    };
+    if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=Lato:wght@400;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/common.css">
+</head>
+
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-light-inverse-surface/60 lg:hidden"></div>
+
+    <!-- VOLUNTEER SIDEBAR -->
+    <aside id="dashboard-sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-light-surface-container-low border-r border-light-outline-variant flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static lg:min-h-screen transition-transform duration-surface-enter ease-surface-enter shrink-0">
+      <div class="flex flex-col gap-gutter-lg p-gutter-lg">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between gap-2">
+          <a href="../ngo-connect-landing/NGOConnectLanding.html" class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3C7.029 3 3 7.029 3 12C3 16.971 7.029 21 12 21C16.971 21 21 16.971 21 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                <path d="M8.5 12.5C8.5 10.567 10.067 9 12 9C13.933 9 15.5 10.567 15.5 12.5C15.5 14.433 13.933 16 12 16" stroke="#D6A337" stroke-width="2" stroke-linecap="round"></path>
+                <circle cx="17.5" cy="6.5" r="2.25" fill="#D6A337"></circle>
+              </svg>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span class="font-headline text-headline-sm text-light-primary leading-none" data-design-text-token="headline-sm">NGO Connect</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant leading-tight" data-design-text-token="label-sm">Connecting Generosity with Accountability</span>
+            </div>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation sidebar" class="lg:hidden w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center text-light-on-surface shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Sidebar Links -->
+        <nav aria-label="Volunteer Navigation" class="flex flex-col gap-1">
+          <a href="../ngo-connect-volunteer-dashboard/VolunteerDashboard.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="../ngo-connect-volunteer-profile/VolunteerProfile.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+            <span data-design-text-token="label-lg">My Profile</span>
+          </a>
+          <a href="../ngo-connect-volunteer-opportunities/VolunteerOpportunities.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">explore</span>
+            <span data-design-text-token="label-lg">Explore Opportunities</span>
+          </a>
+          <a href="../ngo-connect-volunteer-applications/VolunteerApplications.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">assignment</span>
+            <span data-design-text-token="label-lg">My Applications</span>
+          </a>
+          <a href="../ngo-connect-volunteer-schedule/VolunteerSchedule.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg">My Schedule</span>
+          </a>
+          <a href="../ngo-connect-volunteer-hours/VolunteerHours.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">workspace_premium</span>
+            <span data-design-text-token="label-lg">Hours &amp; Certificates</span>
+          </a>
+          <a href="../ngo-connect-volunteer-messages/VolunteerMessages.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat_bubble_outline</span>
+            <span data-design-text-token="label-lg">Messages</span>
+          </a>
+          <a href="../ngo-connect-volunteer-notifications/VolunteerNotifications.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+            <span data-design-text-token="label-lg">Notifications</span>
+          </a>
+          <a href="#settings-header" aria-current="page" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg bg-light-primary-container text-light-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings &amp; Privacy</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Profile Summary + Logout -->
+      <div class="p-gutter-lg border-t border-light-outline-variant flex flex-col gap-3">
+        <div class="flex items-center gap-2.5 p-2 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+          <div data-flask-field="user.initials" class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-label text-label-md flex items-center justify-center shrink-0">AK</div>
+          <div class="min-w-0 flex-1">
+            <p data-flask-field="user.full_name" class="font-label text-label-md text-light-on-surface truncate">Aarav Kulkarni</p>
+            <p class="font-body text-label-sm text-light-on-surface-variant truncate">Sample Volunteer · Bengaluru</p>
+          </div>
+        </div>
+        <a href="../ngo-connect-login/NGOConnectLogin.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-error hover:bg-light-error-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP HEADER -->
+      <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant h-20 px-gutter-lg md:px-10 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-3 flex-1 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation sidebar" class="lg:hidden w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-on-surface shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+
+          <button id="collapse-sidebar-btn" type="button" aria-label="Toggle sidebar" class="hidden lg:inline-flex w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant items-center justify-center text-light-on-surface hover:bg-light-secondary-container transition-colors shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_right</span>
+          </button>
+
+          <nav aria-label="Breadcrumb" class="hidden sm:flex items-center gap-1.5 font-label text-label-md text-light-on-surface-variant">
+            <a href="../ngo-connect-volunteer-dashboard/VolunteerDashboard.html" class="hover:text-light-primary">Volunteer Dashboard</a>
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">chevron_right</span>
+            <span class="text-light-primary" aria-current="page">Settings &amp; Privacy</span>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0 relative">
+          <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">info</span>
+            Demo Data
+          </span>
+
+          <a href="../ngo-connect-volunteer-notifications/VolunteerNotifications.html" aria-label="View notifications" class="relative w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:bg-light-secondary-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-accent"></span>
+          </a>
+
+          <button id="account-menu-btn" type="button" aria-expanded="false" class="flex items-center gap-2.5 pl-1.5 pr-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary transition-colors duration-state-change ease-state-change">
+            <div data-flask-field="user.initials" class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary font-label text-label-md flex items-center justify-center shrink-0">AK</div>
+            <div class="hidden sm:flex flex-col text-left">
+              <span data-flask-field="user.full_name" class="font-label text-label-md text-light-on-surface leading-tight" data-design-text-token="label-md">Aarav Kulkarni</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant leading-tight">Sample Volunteer Profile</span>
+            </div>
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+          </button>
+
+          <div id="account-dropdown" hidden class="absolute right-0 top-14 w-56 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-md p-2 z-40">
+            <div class="px-3 py-2 border-b border-light-outline-variant mb-1">
+              <p data-flask-field="user.full_name" class="font-label text-label-md text-light-on-surface">Aarav Kulkarni</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Sample Volunteer Portal</p>
+            </div>
+            <a href="../ngo-connect-volunteer-dashboard/VolunteerDashboard.html" class="flex items-center gap-2 px-3 py-2 rounded-lg font-body text-body-sm text-light-on-surface hover:bg-light-surface-container">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+              Overview
+            </a>
+            <a href="../ngo-connect-volunteer-profile/VolunteerProfile.html" class="flex items-center gap-2 px-3 py-2 rounded-lg font-body text-body-sm text-light-on-surface hover:bg-light-surface-container">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+              My Profile
+            </a>
+            <div class="border-t border-light-outline-variant mt-1 pt-1">
+              <a href="../ngo-connect-login/NGOConnectLogin.html" class="flex items-center gap-2 px-3 py-2 rounded-lg font-body text-body-sm text-light-error hover:bg-light-error-container">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+                Logout
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Feedback Toast -->
+      <div id="proto-toast" hidden role="status" aria-live="polite" class="mx-gutter-lg md:mx-10 mt-4 p-3.5 rounded-xl bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="proto-toast-icon" class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">check_circle</span>
+          <span id="proto-toast-msg" class="font-body text-body-sm"></span>
+        </div>
+        <button id="close-proto-toast" type="button" aria-label="Dismiss notice" class="text-light-on-secondary-container hover:opacity-75 shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Unsaved Changes Bar -->
+      <div id="unsaved-bar" hidden role="region" aria-label="Unsaved changes" class="mx-gutter-lg md:mx-10 mt-4 p-3.5 rounded-xl bg-light-tertiary-container text-light-on-tertiary-container border border-light-tertiary/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">edit_note</span>
+          <span class="font-label text-label-md">You have unsaved changes in this local preview.</span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="global-cancel-btn" type="button" class="px-3.5 py-1.5 rounded-full border border-light-on-tertiary-container/30 font-label text-label-sm hover:bg-light-on-tertiary-container/10 transition-colors">Cancel</button>
+          <button id="global-save-btn" type="button" class="px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:opacity-95 transition-opacity">Save Changes</button>
+        </div>
+      </div>
+
+      <!-- MAIN CONTENT -->
+      <main class="flex-1 p-gutter-lg md:p-10 flex flex-col gap-gutter-xl max-w-7xl w-full mx-auto">
+
+        <!-- PAGE HEADER -->
+        <section id="settings-header" class="rounded-xl bg-light-primary text-light-on-primary p-gutter-lg md:p-gutter-xl shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1.5">
+            <div class="flex flex-wrap items-center gap-2 text-accent font-label text-label-sm" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">verified_user</span>
+              <span id="account-status-pill">Sample Account Active</span>
+              <span>·</span>
+              <span class="px-2 py-0.5 rounded-full bg-accent text-on-accent font-label text-label-sm">Demo Data</span>
+            </div>
+            <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-primary text-balance" data-design-text-token="headline-lg">Account Settings &amp; Privacy</h1>
+            <p class="font-body text-body-md text-light-primary-container max-w-2xl text-pretty" data-design-text-token="body-md">Manage your personal information, privacy, and account security.</p>
+          </div>
+
+          <div class="px-3.5 py-2.5 rounded-lg bg-light-on-primary/10 border border-light-on-primary/20 text-left shrink-0">
+            <span class="font-label text-label-sm text-light-primary-container block">Prototype Notice</span>
+            <span class="font-body text-body-sm text-light-on-primary">Changes preview locally and are not saved to a backend</span>
+          </div>
+        </section>
+
+        <!-- SETTINGS NAVIGATION + CONTENT GRID -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+          <nav aria-label="Settings Sections" class="lg:col-span-3 lg:sticky lg:top-24 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-gutter-md">
+            <p class="font-label text-label-sm text-light-on-surface-variant px-2 pb-2 hidden lg:block">Settings Sections</p>
+            <div class="flex flex-wrap lg:flex-col gap-1.5">
+              <a href="#section-personal" data-settings-nav="section-personal" class="settings-nav-link flex items-center gap-2.5 px-3 py-2 rounded-lg font-label text-label-md bg-light-primary-container text-light-on-primary-container transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">badge</span>
+                <span>Personal Information</span>
+              </a>
+              <a href="#section-visibility" data-settings-nav="section-visibility" class="settings-nav-link flex items-center gap-2.5 px-3 py-2 rounded-lg font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                <span>Profile Visibility</span>
+              </a>
+              <a href="#section-privacy" data-settings-nav="section-privacy" class="settings-nav-link flex items-center gap-2.5 px-3 py-2 rounded-lg font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">shield_person</span>
+                <span>Privacy Preferences</span>
+              </a>
+              <a href="#section-security" data-settings-nav="section-security" class="settings-nav-link flex items-center gap-2.5 px-3 py-2 rounded-lg font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+                <span>Account Security</span>
+              </a>
+              <a href="#section-communication" data-settings-nav="section-communication" class="settings-nav-link flex items-center gap-2.5 px-3 py-2 rounded-lg font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+                <span>Communication Settings</span>
+              </a>
+              <a href="#section-account" data-settings-nav="section-account" class="settings-nav-link flex items-center gap-2.5 px-3 py-2 rounded-lg font-label text-label-md text-light-on-surface-variant hover:bg-light-error-container/50 hover:text-light-error transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">manage_accounts</span>
+                <span>Account Management</span>
+              </a>
+            </div>
+          </nav>
+
+          <!-- SETTINGS SECTIONS -->
+          <div class="lg:col-span-9 flex flex-col gap-gutter-lg">
+
+            <!-- PERSONAL INFORMATION -->
+            <section id="section-personal" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-light-outline-variant">
+                <div>
+                  <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Personal Information</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Update your sample volunteer identity and contact details.</p>
+                </div>
+                <button id="toggle-edit-personal-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-sm text-light-primary hover:bg-light-secondary-container transition-colors self-start sm:self-auto">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                  <span>Edit Details</span>
+                </button>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center gap-4 p-4 rounded-xl bg-light-surface-container-low border border-light-outline-variant">
+                <div id="settings-avatar-preview" data-flask-field="user.initials" class="w-16 h-16 rounded-full bg-light-primary text-light-on-primary font-headline text-headline-md flex items-center justify-center shrink-0">AK</div>
+                <div class="flex-1 min-w-0">
+                  <p class="font-label text-label-md text-light-on-surface">Profile Photo</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Displayed to coordinators on accepted applications. Simulated photo selection in prototype.</p>
+                </div>
+                <button id="change-photo-btn" type="button" class="px-4 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-primary hover:bg-light-secondary-container transition-colors shrink-0 self-start sm:self-auto">Change Photo</button>
+              </div>
+
+              <form id="personal-form" novalidate class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-1">
+                  <label for="input-full-name" class="font-label text-label-md text-light-on-surface">Full Name</label>
+                  <input id="input-full-name" name="full_name" type="text" value="Aarav Kulkarni" disabled class="personal-input w-full rounded-lg border-light-outline-variant bg-light-surface-container-low disabled:opacity-75 text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                  <p id="err-full-name" hidden class="font-body text-label-sm text-light-error"></p>
+                </div>
+
+                <div class="flex flex-col gap-1">
+                  <label for="input-email" class="font-label text-label-md text-light-on-surface">Email Address</label>
+                  <input id="input-email" name="email" type="email" value="aarav.kulkarni@sample-volunteer.org" disabled class="personal-input w-full rounded-lg border-light-outline-variant bg-light-surface-container-low disabled:opacity-75 text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                  <p id="err-email" hidden class="font-body text-label-sm text-light-error"></p>
+                </div>
+
+                <div class="flex flex-col gap-1">
+                  <label for="input-phone" class="font-label text-label-md text-light-on-surface">Phone Number</label>
+                  <input id="input-phone" name="phone" type="tel" value="+91 98450 12345" disabled class="personal-input w-full rounded-lg border-light-outline-variant bg-light-surface-container-low disabled:opacity-75 text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                  <p id="err-phone" hidden class="font-body text-label-sm text-light-error"></p>
+                </div>
+
+                <div class="flex flex-col gap-1">
+                  <label for="input-location" class="font-label text-label-md text-light-on-surface">City and State</label>
+                  <input id="input-location" name="location" type="text" value="Bengaluru, Karnataka" disabled class="personal-input w-full rounded-lg border-light-outline-variant bg-light-surface-container-low disabled:opacity-75 text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                  <p id="err-location" hidden class="font-body text-label-sm text-light-error"></p>
+                </div>
+
+                <div class="md:col-span-2 flex flex-col gap-1">
+                  <label for="input-bio" class="font-label text-label-md text-light-on-surface">Short Volunteer Introduction</label>
+                  <textarea id="input-bio" name="bio" rows="3" disabled class="personal-input w-full rounded-lg border-light-outline-variant bg-light-surface-container-low disabled:opacity-75 text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">Community education volunteer with three years of experience supporting weekend literacy drives and digital skills workshops.</textarea>
+                  <p id="err-bio" hidden class="font-body text-label-sm text-light-error"></p>
+                </div>
+
+                <div id="personal-form-actions" hidden class="md:col-span-2 flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-light-outline-variant">
+                  <button id="cancel-personal-btn" type="button" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-container transition-colors">Cancel</button>
+                  <button type="submit" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95 transition-opacity">Save Changes</button>
+                </div>
+              </form>
+            </section>
+
+            <!-- PROFILE VISIBILITY -->
+            <section id="section-visibility" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="pb-3 border-b border-light-outline-variant">
+                <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Profile Visibility</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Control which sections of your volunteer profile verified NGOs can view.</p>
+              </div>
+
+              <div data-flask-field="settings.visibility" class="flex flex-col divide-y divide-light-outline-variant">
+                <div class="py-3 first:pt-0 flex items-center justify-between gap-4">
+                  <div class="min-w-0">
+                    <p class="font-label text-label-md text-light-on-surface">Show profile in NGO volunteer searches</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">Allows verified NGOs to discover your profile when seeking volunteers with matching skills.</p>
+                  </div>
+                  <button type="button" role="switch" aria-checked="true" aria-label="Show profile in NGO volunteer searches" data-setting-key="vis_search" class="setting-switch relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-light-primary transition-colors duration-state-change ease-state-change">
+                    <span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-light-on-primary shadow transition duration-state-change ease-state-change translate-x-5"></span>
+                  </button>
+                </div>
+
+                <div class="py-3 flex items-center justify-between gap-4">
+                  <div class="min-w-0">
+                    <p class="font-label text-label-md text-light-on-surface">Display skills and interests</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">Shows your listed competencies such as teaching, logistics, or healthcare support.</p>
+                  </div>
+                  <button type="button" role="switch" aria-checked="true" aria-label="Display skills and interests" data-setting-key="vis_skills" class="setting-switch relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-light-primary transition-colors duration-state-change ease-state-change">
+                    <span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-light-on-primary shadow transition duration-state-change ease-state-change translate-x-5"></span>
+                  </button>
+                </div>
+
+                <div class="py-3 flex items-center justify-between gap-4">
+                  <div class="min-w-0">
+                    <p class="font-label text-label-md text-light-on-surface">Display volunteer experience</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">Shares your past NGO engagements and verified hours summary on your profile.</p>
+                  </div>
+                  <button type="button" role="switch" aria-checked="true" aria-label="Display volunteer experience" data-setting-key="vis_experience" class="setting-switch relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-light-primary transition-colors duration-state-change ease-state-change">
+                    <span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-light-on-primary shadow transition duration-state-change ease-state-change translate-x-5"></span>
+                  </button>
+                </div>
+
+                <div class="py-3 flex items-center justify-between gap-4">
+                  <div class="min-w-0">
+                    <p class="font-label text-label-md text-light-on-surface">Display availability</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">Lets coordinators know which weekdays or weekends you are available to volunteer.</p>
+                  </div>
+                  <button type="button" role="switch" aria-checked="true" aria-label="Display availability" data-setting-key="vis_availability" class="setting-switch relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-light-primary transition-colors duration-state-change ease-state-change">
+                    <span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-light-on-primary shadow transition duration-state-change ease-state-change translate-x-5"></span>
+                  </button>
+                </div>
+
+                <div class="py-3 flex items-center justify-between gap-4">
+                  <div class="min-w-0">
+                    <p class="font-label text-label-md text-light-on-surface">Display location</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">Shows your city and state only—never your street address—for local field matching.</p>
+                  </div>
+                  <button type="button" role="switch" aria-checked="true" aria-label="Display location" data-setting-key="vis_location" class="setting-switch relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-light-primary transition-colors duration-state-change ease-state-change">
+                    <span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-light-on-primary shadow transition duration-state-change ease-state-change translate-x-5"></span>
+                  </button>
+                </div>
+
+                <div class="py-3 last:pb-0 flex items-center justify-between gap-4">
+                  <div class="min-w-0">
+                    <p class="font-label text-label-md text-light-on-surface">Allow NGOs to send volunteer invitations</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">Permits verified NGO coordinators to invite you directly to upcoming projects.</p>
+                  </div>
+                  <button type="button" role="switch" aria-checked="false" aria-label="Allow NGOs to send volunteer invitations" data-setting-key="vis_invitations" class="setting-switch relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-light-outline-variant transition-colors duration-state-change ease-state-change">
+                    <span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-light-surface-container-lowest shadow transition duration-state-change ease-state-change translate-x-0"></span>
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- PRIVACY PREFERENCES -->
+            <section id="section-privacy" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="pb-3 border-b border-light-outline-variant">
+                <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Privacy Preferences</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Control visibility of contact information. Private details are never exposed publicly.</p>
+              </div>
+
+              <div class="rounded-lg bg-light-secondary-container/60 border border-light-outline-variant p-3.5 flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">privacy_tip</span>
+                <p class="font-body text-body-sm text-light-on-secondary-container text-pretty">Your private contact information is never listed on public pages. Only NGOs you explicitly interact with can view permitted contact fields.</p>
+              </div>
+
+              <div class="flex flex-col divide-y divide-light-outline-variant">
+                <div class="py-3 first:pt-0 flex items-center justify-between gap-4">
+                  <div class="min-w-0">
+                    <p class="font-label text-label-md text-light-on-surface">Phone number visible to approved NGOs</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">Coordinators can view your phone number only after your application is accepted.</p>
+                  </div>
+                  <button type="button" role="switch" aria-checked="true" aria-label="Phone number visible to approved NGOs" data-setting-key="priv_phone" class="setting-switch relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-light-primary transition-colors duration-state-change ease-state-change">
+                    <span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-light-on-primary shadow transition duration-state-change ease-state-change translate-x-5"></span>
+                  </button>
+                </div>
+
+                <div class="py-3 flex items-center justify-between gap-4">
+                  <div class="min-w-0">
+                    <p class="font-label text-label-md text-light-on-surface">Email address visible to approved NGOs</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">Allows approved NGO teams to send shift briefs directly to your email.</p>
+                  </div>
+                  <button type="button" role="switch" aria-checked="true" aria-label="Email address visible to approved NGOs" data-setting-key="priv_email" class="setting-switch relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-light-primary transition-colors duration-state-change ease-state-change">
+                    <span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-light-on-primary shadow transition duration-state-change ease-state-change translate-x-5"></span>
+                  </button>
+                </div>
+
+                <div class="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="min-w-0">
+                    <label for="privacy-sharing-scope" class="font-label text-label-md text-light-on-surface block">Profile Information Sharing</label>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">Choose which organisations can access your full volunteer profile details.</p>
+                  </div>
+                  <select id="privacy-sharing-scope" class="sm:w-64 rounded-lg border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                    <option value="approved">Approved NGOs only</option>
+                    <option value="applied">Verified NGOs I apply to</option>
+                    <option value="private">Private until I accept</option>
+                  </select>
+                </div>
+              </div>
+            </section>
+
+            <!-- ACCOUNT SECURITY -->
+            <section id="section-security" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-gutter-lg flex flex-col gap-gutter-lg">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-light-outline-variant">
+                <div>
+                  <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Account Security</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Manage your password and review active sessions.</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm self-start sm:self-auto">Simulated in Prototype</span>
+              </div>
+
+              <form id="password-form" novalidate class="flex flex-col gap-gutter-md">
+                <h3 class="font-title text-title-md text-light-on-surface">Change Password</h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+                  <div class="flex flex-col gap-1">
+                    <label for="pw-current" class="font-label text-label-md text-light-on-surface">Current Password</label>
+                    <div class="relative">
+                      <input id="pw-current" type="password" autocomplete="current-password" placeholder="Enter current password" class="w-full pr-10 rounded-lg border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                      <button type="button" data-pw-toggle="pw-current" aria-label="Show current password" aria-pressed="false" class="pw-toggle-btn absolute right-2.5 top-1/2 -translate-y-1/2 text-light-on-surface-variant hover:text-light-primary">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                      </button>
+                    </div>
+                    <p id="err-pw-current" hidden class="font-body text-label-sm text-light-error"></p>
+                  </div>
+
+                  <div class="flex flex-col gap-1">
+                    <label for="pw-new" class="font-label text-label-md text-light-on-surface">New Password</label>
+                    <div class="relative">
+                      <input id="pw-new" type="password" autocomplete="new-password" placeholder="Minimum 8 characters" class="w-full pr-10 rounded-lg border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                      <button type="button" data-pw-toggle="pw-new" aria-label="Show new password" aria-pressed="false" class="pw-toggle-btn absolute right-2.5 top-1/2 -translate-y-1/2 text-light-on-surface-variant hover:text-light-primary">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                      </button>
+                    </div>
+                    <p id="err-pw-new" hidden class="font-body text-label-sm text-light-error"></p>
+                  </div>
+
+                  <div class="flex flex-col gap-1">
+                    <label for="pw-confirm" class="font-label text-label-md text-light-on-surface">Confirm New Password</label>
+                    <div class="relative">
+                      <input id="pw-confirm" type="password" autocomplete="new-password" placeholder="Re-enter new password" class="w-full pr-10 rounded-lg border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                      <button type="button" data-pw-toggle="pw-confirm" aria-label="Show confirm password" aria-pressed="false" class="pw-toggle-btn absolute right-2.5 top-1/2 -translate-y-1/2 text-light-on-surface-variant hover:text-light-primary">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                      </button>
+                    </div>
+                    <p id="err-pw-confirm" hidden class="font-body text-label-sm text-light-error"></p>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-1.5 max-w-md">
+                  <div class="flex items-center justify-between font-label text-label-sm">
+                    <span class="text-light-on-surface-variant">Password Strength</span>
+                    <span id="pw-strength-label" class="text-light-on-surface-variant">Not entered</span>
+                  </div>
+                  <div class="grid grid-cols-4 gap-1.5 h-1.5">
+                    <span id="pw-bar-1" class="rounded-full bg-light-surface-container-high transition-colors"></span>
+                    <span id="pw-bar-2" class="rounded-full bg-light-surface-container-high transition-colors"></span>
+                    <span id="pw-bar-3" class="rounded-full bg-light-surface-container-high transition-colors"></span>
+                    <span id="pw-bar-4" class="rounded-full bg-light-surface-container-high transition-colors"></span>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between flex-wrap gap-3">
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Prototype notice: Password updates are validated locally and not persisted.</p>
+                  <button type="submit" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95 transition-opacity">Save Password</button>
+                </div>
+              </form>
+
+              <!-- Active Sessions -->
+              <div class="pt-4 border-t border-light-outline-variant flex flex-col gap-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <h3 class="font-title text-title-md text-light-on-surface">Active Sessions (Sample Data)</h3>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">Devices currently signed in to your sample volunteer account.</p>
+                  </div>
+                  <button id="sign-out-sessions-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-light-outline-variant font-label text-label-sm text-light-error hover:bg-light-error-container hover:border-light-error transition-colors self-start sm:self-auto">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+                    <span>Sign Out of Other Sessions</span>
+                  </button>
+                </div>
+
+                <div id="sessions-list" class="flex flex-col gap-2.5">
+                  <div class="p-3.5 rounded-xl bg-light-primary-container/25 border border-light-primary/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                      <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">laptop_mac</span>
+                      <div>
+                        <p class="font-label text-label-md text-light-on-surface">Chrome on Linux Desktop · Bengaluru, IN</p>
+                        <p class="font-mono text-label-sm text-light-on-surface-variant">Last active: Just now</p>
+                      </div>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm self-start sm:self-auto">Current Session</span>
+                  </div>
+
+                  <div class="other-session-row p-3.5 rounded-xl bg-light-surface-container-low border border-light-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                      <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant" aria-hidden="true">smartphone</span>
+                      <div>
+                        <p class="font-label text-label-md text-light-on-surface">Safari on iOS Mobile · Bengaluru, IN</p>
+                        <p class="font-mono text-label-sm text-light-on-surface-variant">Last active: 15 Dec 2026 · 08:20 PM</p>
+                      </div>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm self-start sm:self-auto">Sample Session</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- COMMUNICATION SETTINGS -->
+            <section id="section-communication" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="pb-3 border-b border-light-outline-variant">
+                <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Communication Settings</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Choose which optional account-level email communications you receive from NGO Connect.</p>
+              </div>
+
+              <div class="flex flex-col divide-y divide-light-outline-variant">
+                <div class="py-3 first:pt-0 flex items-center justify-between gap-4">
+                  <div class="min-w-0">
+                    <p class="font-label text-label-md text-light-on-surface">Email communication preference</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">Receive weekly digests of your volunteer schedule and application activity.</p>
+                  </div>
+                  <button type="button" role="switch" aria-checked="true" aria-label="Email communication preference" data-setting-key="comm_email" class="setting-switch relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-light-primary transition-colors duration-state-change ease-state-change">
+                    <span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-light-on-primary shadow transition duration-state-change ease-state-change translate-x-5"></span>
+                  </button>
+                </div>
+
+                <div class="py-3 flex items-center justify-between gap-4">
+                  <div class="min-w-0">
+                    <p class="font-label text-label-md text-light-on-surface">Platform announcements preference</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">Occasional updates on new NGO Connect features and community impact reports.</p>
+                  </div>
+                  <button type="button" role="switch" aria-checked="false" aria-label="Platform announcements preference" data-setting-key="comm_platform" class="setting-switch relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-light-outline-variant transition-colors duration-state-change ease-state-change">
+                    <span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-light-surface-container-lowest shadow transition duration-state-change ease-state-change translate-x-0"></span>
+                  </button>
+                </div>
+
+                <div class="py-3 flex items-center justify-between gap-4">
+                  <div class="min-w-0">
+                    <p class="font-label text-label-md text-light-on-surface">Volunteer opportunity updates</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">Curated email alerts when verified NGOs post roles matching your city and skills.</p>
+                  </div>
+                  <button type="button" role="switch" aria-checked="true" aria-label="Volunteer opportunity updates" data-setting-key="comm_opportunities" class="setting-switch relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-light-primary transition-colors duration-state-change ease-state-change">
+                    <span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-light-on-primary shadow transition duration-state-change ease-state-change translate-x-5"></span>
+                  </button>
+                </div>
+
+                <div class="py-3 last:pb-0 flex items-center justify-between gap-4">
+                  <div class="min-w-0">
+                    <p class="font-label text-label-md text-light-on-surface">Important account-related communications</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">Essential security alerts, password notices, and policy updates may still be sent.</p>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm shrink-0">Always Active</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- ACCOUNT MANAGEMENT -->
+            <section id="section-account" class="rounded-xl bg-light-surface-container-lowest border border-light-error/40 shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-light-outline-variant">
+                <div>
+                  <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Account Management</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Export your personal data or manage your volunteer account status. All actions below are simulated in this prototype.</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm self-start sm:self-auto">Simulated Actions</span>
+              </div>
+
+              <div class="flex flex-col divide-y divide-light-outline-variant">
+                <div class="py-3 first:pt-0 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="min-w-0">
+                    <p class="font-label text-label-md text-light-on-surface">Download Personal Account Data</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">Request a portable summary of your sample profile, applications, and logged volunteer hours.</p>
+                  </div>
+                  <button id="download-data-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-sm text-light-primary hover:bg-light-secondary-container transition-colors shrink-0 self-start sm:self-auto">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                    <span>Request Data Export</span>
+                  </button>
+                </div>
+
+                <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="min-w-0">
+                    <p class="font-label text-label-md text-light-on-surface">Temporarily Deactivate Account</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">Hides your profile from NGO searches and pauses invitations until you sign back in.</p>
+                  </div>
+                  <button id="deactivate-account-btn" type="button" class="px-4 py-2 rounded-full border border-light-tertiary text-light-tertiary font-label text-label-sm hover:bg-light-tertiary-container transition-colors shrink-0 self-start sm:self-auto">Deactivate Account</button>
+                </div>
+
+                <div class="py-3 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="min-w-0">
+                    <p class="font-label text-label-md text-light-error">Request Account Deletion</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">Permanently removes your volunteer profile and preferences after a 14-day grace period.</p>
+                  </div>
+                  <button id="delete-account-btn" type="button" class="px-4 py-2 rounded-full bg-light-error text-light-on-error font-label text-label-sm hover:opacity-95 transition-opacity shrink-0 self-start sm:self-auto">Request Account Deletion</button>
+                </div>
+              </div>
+            </section>
+
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- CONFIRMATION DIALOG -->
+  <div id="confirm-modal" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-light-inverse-surface/60">
+    <div class="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-lg p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-light-error-container text-light-on-error-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">warning</span>
+          </div>
+          <h2 id="confirm-modal-title" class="font-headline text-headline-sm text-light-on-surface">Confirm Action</h2>
+        </div>
+        <button id="confirm-modal-close" type="button" aria-label="Close confirmation dialog" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center text-light-on-surface-variant shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <p id="confirm-modal-desc" class="font-body text-body-md text-light-on-surface-variant text-pretty"></p>
+
+      <div class="flex items-center justify-end gap-2 pt-2 border-t border-light-outline-variant">
+        <button id="confirm-cancel-btn" type="button" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-container transition-colors">Cancel</button>
+        <button id="confirm-proceed-btn" type="button" class="px-4 py-2 rounded-full bg-light-error text-light-on-error font-label text-label-md hover:opacity-95 transition-opacity">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./assets/js/account-setting.js"></script>
+</body>
+</html>

@@ -1,0 +1,1258 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NGO Admin — Logistics, Distribution &amp; Field Operations — NGO Connect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D6A337',
+        'on-accent': '#271900',
+        'success': '#1B4332',
+        'on-success': '#FFFFFF',
+        'light-primary': '#1B4332',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D8E8DF',
+        'light-on-primary-container': '#0E3727',
+        'light-secondary': '#3F665C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E9F0EC',
+        'light-on-secondary-container': '#274E45',
+        'light-tertiary': '#7B5800',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEFD7',
+        'light-on-tertiary-container': '#412D00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F4',
+        'light-on-background': '#1B1C19',
+        'light-surface': '#FBF9F4',
+        'light-surface-dim': '#DBDAD5',
+        'light-surface-bright': '#FBF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EE',
+        'light-surface-container': '#F0EEE9',
+        'light-surface-container-high': '#EAE8E3',
+        'light-surface-container-highest': '#E4E2DD',
+        'light-on-surface': '#1B1C19',
+        'light-surface-variant': '#DDE4DE',
+        'light-on-surface-variant': '#414844',
+        'light-outline': '#717973',
+        'light-outline-variant': '#C1C8C2',
+        'light-inverse-surface': '#30312E',
+        'light-inverse-on-surface': '#F2F1EC',
+        'light-inverse-primary': '#A5D0B9',
+        'dark-primary': '#A5D0B9',
+        'dark-on-primary': '#0E3727',
+        'dark-primary-container': '#1B4332',
+        'dark-on-primary-container': '#86AF99',
+        'dark-secondary': '#A6CFC3',
+        'dark-on-secondary': '#0D372F',
+        'dark-secondary-container': '#274E45',
+        'dark-on-secondary-container': '#95BDB2',
+        'dark-tertiary': '#F5BE50',
+        'dark-on-tertiary': '#412D00',
+        'dark-tertiary-container': '#503800',
+        'dark-on-tertiary-container': '#D19E33',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131411',
+        'dark-on-background': '#E4E2DD',
+        'dark-surface': '#131411',
+        'dark-surface-dim': '#131411',
+        'dark-surface-bright': '#393936',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1B1C19',
+        'dark-surface-container': '#1F201D',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-surface-container-highest': '#343532',
+        'dark-on-surface': '#E4E2DD',
+        'dark-surface-variant': '#414844',
+        'dark-on-surface-variant': '#C1C8C2',
+        'dark-outline': '#8B938D',
+        'dark-outline-variant': '#414844',
+        'dark-inverse-surface': '#E4E2DD',
+        'dark-inverse-on-surface': '#30312E',
+        'dark-inverse-primary': '#3F6653',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=Lato:wght@400;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/common.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-light-inverse-surface/60 lg:hidden"></div>
+
+    <!-- NGO ADMIN LEFT SIDEBAR -->
+    <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-light-surface-container-low border-r border-light-outline-variant flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static lg:min-h-[1024px] transition-transform duration-surface-enter ease-surface-enter shrink-0" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-md p-gutter-lg">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between gap-2">
+          <a href="../ngo-connect-landing/NGOConnectLanding.html" class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3C7.029 3 3 7.029 3 12C3 16.971 7.029 21 12 21C16.971 21 21 16.971 21 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                <path d="M8.5 12.5C8.5 10.567 10.067 9 12 9C13.933 9 15.5 10.567 15.5 12.5C15.5 14.433 13.933 16 12 16" stroke="#D6A337" stroke-width="2" stroke-linecap="round"></path>
+                <circle cx="17.5" cy="6.5" r="2.25" fill="#D6A337"></circle>
+              </svg>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span class="font-headline text-headline-sm text-light-primary leading-none" data-design-text-token="headline-sm">NGO Connect</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant leading-tight" data-design-text-token="label-sm">NGO Admin Portal</span>
+            </div>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation sidebar" class="lg:hidden w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center text-light-on-surface shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Primary Admin Navigation -->
+        <nav aria-label="NGO Admin Navigation" class="flex flex-col gap-1">
+          <a href="../ngo-connect-admin-dashboard/NGOAdminDashboard.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="../ngo-connect-admin-projects/NGOAdminProjects.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">folder_open</span>
+            <span>Projects</span>
+          </a>
+          <a href="../ngo-connect-admin-team/NGOAdminTeam.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span>
+            <span>Team &amp; Members</span>
+          </a>
+          <a href="../ngo-connect-admin-settings/NGOAdminSettings.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+            <span>Organisation Settings</span>
+          </a>
+          <a href="../ngo-connect-admin-finance/NGOAdminFinance.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance_wallet</span>
+            <span>Financial Management</span>
+          </a>
+          <a href="../ngo-connect-admin-inventory/NGOAdminInventory.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span>
+            <span>Resource &amp; Inventory</span>
+          </a>
+          <a href="../ngo-connect-admin-reports/NGOAdminReports.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">bar_chart</span>
+            <span>Reports &amp; Analytics</span>
+          </a>
+          <a href="../ngo-connect-admin-events/NGOAdminEvents.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">campaign</span>
+            <span>Events &amp; Campaigns</span>
+          </a>
+          <a href="../ngo-connect-admin-beneficiaries/NGOAdminBeneficiaries.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">diversity_3</span>
+            <span>Beneficiaries</span>
+          </a>
+          <a href="../ngo-connect-admin-grievances/NGOAdminGrievances.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">support_agent</span>
+            <span>Feedback &amp; Grievances</span>
+          </a>
+          <a href="../ngo-connect-admin-monitoring/NGOAdminMonitoring.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">fact_check</span>
+            <span>Monitoring &amp; Evaluation</span>
+          </a>
+          <a href="../ngo-connect-admin-compliance/NGOAdminCompliance.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
+            <span>Compliance &amp; Regulatory</span>
+          </a>
+          <a href="../ngo-connect-admin-risk/NGOAdminRisk.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">shield</span>
+            <span>Risk &amp; Safeguarding</span>
+          </a>
+          <a href="../ngo-connect-admin-training/NGOAdminTraining.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+            <span>Training &amp; Capacity Building</span>
+          </a>
+          <a href="../ngo-connect-admin-partnerships/NGOAdminPartnerships.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">handshake</span>
+            <span>Partnerships &amp; Stakeholders</span>
+          </a>
+          <a href="../ngo-connect-admin-strategy/NGOAdminStrategy.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">track_changes</span>
+            <span>Strategic Planning</span>
+          </a>
+          <a href="../ngo-connect-admin-procurement/NGOAdminProcurement.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_cart</span>
+            <span>Procurement &amp; Vendor</span>
+          </a>
+          <a href="../ngo-connect-admin-inventory-assets/NGOAdminInventoryAssets.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">warehouse</span>
+            <span>Inventory, Stock &amp; Assets</span>
+          </a>
+          <a href="#logistics-header" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded-lg bg-light-primary-container text-light-on-primary-container font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_shipping</span>
+            <span>Logistics &amp; Field Ops</span>
+          </a>
+          <a href="../ngo-connect-admin-settings/NGOAdminSettings.html#preferences" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">manage_accounts</span>
+            <span>Account Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Help, Admin Profile & Logout -->
+      <div class="p-gutter-lg border-t border-light-outline-variant flex flex-col gap-2.5">
+        <a href="#footer-support" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">help_outline</span>
+          <span>Help &amp; Support</span>
+        </a>
+
+        <div class="flex items-center gap-2.5 p-2 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+          <div id="sidebar-avatar" class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-label text-label-md flex items-center justify-center shrink-0">AS</div>
+          <div class="min-w-0 flex-1">
+            <p id="sidebar-user-name" class="font-label text-label-md text-light-on-surface truncate">Ananya Sharma</p>
+            <p id="sidebar-role-label" class="font-body text-label-sm text-light-on-surface-variant truncate">Super Admin · Demo</p>
+          </div>
+        </div>
+
+        <a href="../ngo-connect-login/NGOConnectLogin.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-error hover:bg-light-error-container font-label text-label-md transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP HEADER -->
+      <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant px-gutter-lg md:px-10 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation sidebar" aria-controls="admin-sidebar" aria-expanded="false" class="lg:hidden w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-on-surface shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+
+          <button id="collapse-sidebar-btn" type="button" aria-label="Toggle sidebar" aria-controls="admin-sidebar" aria-expanded="true" class="hidden lg:inline-flex w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant items-center justify-center text-light-on-surface hover:bg-light-secondary-container transition-colors shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_right</span>
+          </button>
+
+          <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 font-label text-label-md text-light-on-surface-variant">
+            <a href="../ngo-connect-admin-dashboard/NGOAdminDashboard.html" class="hover:text-light-primary">Dashboard</a>
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">chevron_right</span>
+            <span class="text-light-primary" aria-current="page">Logistics, Distribution &amp; Field Operations</span>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="relative hidden sm:block">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="header-search-input" type="search" placeholder="Search deliveries, vehicles, routes..." aria-label="Search deliveries, vehicles, or routes" class="w-56 pl-9 pr-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-body-sm text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+          </div>
+
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">science</span>
+            <span>Demo Data</span>
+          </span>
+
+          <!-- Urgent Alerts & Notifications Dropdown -->
+          <div class="relative">
+            <button id="notif-menu-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Open urgent logistics notifications" class="w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:bg-light-secondary-container transition-colors relative">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+              <span id="notif-badge" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-light-error text-light-on-error font-label text-label-sm flex items-center justify-center tabular-nums">0</span>
+            </button>
+            <div id="notif-dropdown" hidden class="absolute right-0 mt-2 w-80 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-lg p-3 z-40">
+              <div class="flex items-center justify-between pb-2 border-b border-light-outline-variant">
+                <span class="font-label text-label-lg text-light-on-surface">Urgent Logistics Alerts</span>
+                <a href="#issues-section" class="font-label text-label-sm text-light-primary hover:underline">View all</a>
+              </div>
+              <div id="notif-dropdown-list" class="flex flex-col gap-2 pt-2 text-body-sm max-h-72 overflow-y-auto"></div>
+            </div>
+          </div>
+
+          <!-- Account & Role Switcher Dropdown -->
+          <div class="relative">
+            <button id="account-menu-btn" type="button" aria-haspopup="true" aria-expanded="false" class="flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant hover:bg-light-secondary-container transition-colors">
+              <span id="header-avatar" class="w-7 h-7 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center">AS</span>
+              <span id="header-user-name" class="hidden md:inline font-label text-label-md text-light-on-surface">Ananya Sharma</span>
+              <span class="material-symbols-outlined text-label-lg text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="account-dropdown" hidden class="absolute right-0 mt-2 w-80 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-lg p-3 z-40 space-y-2">
+              <div class="pb-2 border-b border-light-outline-variant">
+                <p class="font-label text-label-md text-light-on-surface">Role &amp; Permission Context</p>
+                <p class="font-body text-label-sm text-light-on-surface-variant">Vidya Setu Foundation · Browser LocalStorage Persistence</p>
+              </div>
+              <label class="block text-label-sm font-label text-light-on-surface-variant">
+                <span>Active Role</span>
+                <select id="demo-role-select" class="mt-1 w-full rounded-md border-light-outline-variant bg-light-surface-container-low text-body-sm">
+                  <option value="Super Admin">Super Admin (Full Control &amp; Dispatch)</option>
+                  <option value="NGO Admin">NGO Admin (Operations &amp; Approvals)</option>
+                  <option value="Logistics Coordinator">Logistics Coordinator (Deliveries &amp; Dispatch)</option>
+                  <option value="Fleet Manager">Fleet Manager (Transport &amp; Maintenance)</option>
+                  <option value="Field Operations Lead">Field Operations Lead (Field Teams &amp; POD)</option>
+                  <option value="Warehouse Officer">Warehouse Officer (Dispatch &amp; Loading)</option>
+                  <option value="Auditor">Auditor (Inspect Logs &amp; Reports)</option>
+                  <option value="Read-only Viewer">Read-only Viewer (View &amp; Export Only)</option>
+                </select>
+              </label>
+              <p class="text-label-sm text-light-on-surface-variant">Prototype persists state to browser storage; production authorization &amp; persistence are enforced by the backend API.</p>
+              <button id="reset-demo-data-btn" type="button" class="w-full text-left px-2 py-1.5 rounded-md text-body-sm text-light-primary hover:bg-light-surface-container font-label">Reset Demo Data</button>
+              <a href="../ngo-connect-admin-settings/NGOAdminSettings.html" class="flex items-center gap-2 px-2 py-1.5 rounded-md text-body-sm text-light-on-surface hover:bg-light-surface-container">Organisation Settings</a>
+              <a href="../ngo-connect-login/NGOConnectLogin.html" class="flex items-center gap-2 px-2 py-1.5 rounded-md text-body-sm text-light-error hover:bg-light-error-container">Sign Out</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT -->
+      <main id="main-content" class="flex-1 p-gutter-lg md:p-10 max-w-screen-2xl w-full mx-auto flex flex-col gap-gutter-xl">
+
+        <!-- 1. PAGE HEADER -->
+        <section id="logistics-header" class="rounded-xl bg-light-primary text-light-on-primary p-6 md:p-8 flex flex-col gap-5">
+          <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+            <div class="space-y-2 max-w-3xl">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-label text-label-sm uppercase tracking-wider text-accent">Connecting Generosity with Accountability</span>
+                <span id="hero-routes-pill" class="px-2.5 py-0.5 rounded-full bg-light-on-primary/15 text-light-on-primary font-label text-label-sm tabular-nums">5 Active Corridors</span>
+                <span id="hero-role-pill" class="px-2.5 py-0.5 rounded-full bg-accent text-on-accent font-label text-label-sm">Role: Super Admin</span>
+              </div>
+              <h1 class="font-headline text-display-md-mobile md:text-display-md text-light-on-primary text-balance">Logistics, Distribution &amp; Field Operations</h1>
+              <p class="font-body text-body-md text-light-on-primary/90 text-pretty max-w-prose">Plan, coordinate, dispatch, and verify the movement of relief materials, supplies, and field equipment from regional hubs to last-mile distribution points.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+              <button id="open-create-delivery-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-accent text-on-accent font-label text-label-md hover:opacity-95 transition-opacity">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_road</span>
+                <span>Add New Delivery</span>
+              </button>
+              <button id="open-schedule-dist-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-light-on-primary/15 text-light-on-primary border border-light-on-primary/25 font-label text-label-md hover:bg-light-on-primary/25 transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">event_note</span>
+                <span>Schedule Distribution</span>
+              </button>
+              <button id="header-export-report-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-light-on-primary/10 text-light-on-primary border border-light-on-primary/25 font-label text-label-md hover:bg-light-on-primary/20 transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                <span>Export Report</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Section Jump Pills -->
+          <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-light-on-primary/15">
+            <a href="#delivery-management" class="px-3 py-1 rounded-full bg-light-on-primary/10 hover:bg-light-on-primary/20 text-light-on-primary font-label text-label-sm transition-colors">Delivery Management</a>
+            <a href="#distribution-planning" class="px-3 py-1 rounded-full bg-light-on-primary/10 hover:bg-light-on-primary/20 text-light-on-primary font-label text-label-sm transition-colors">Distribution Planning</a>
+            <a href="#transport-management" class="px-3 py-1 rounded-full bg-light-on-primary/10 hover:bg-light-on-primary/20 text-light-on-primary font-label text-label-sm transition-colors">Transport Fleet</a>
+            <a href="#field-operations" class="px-3 py-1 rounded-full bg-light-on-primary/10 hover:bg-light-on-primary/20 text-light-on-primary font-label text-label-sm transition-colors">Field Operations</a>
+            <a href="#delivery-tracking" class="px-3 py-1 rounded-full bg-light-on-primary/10 hover:bg-light-on-primary/20 text-light-on-primary font-label text-label-sm transition-colors">Delivery Tracking</a>
+            <a href="#delivery-confirmation" class="px-3 py-1 rounded-full bg-light-on-primary/10 hover:bg-light-on-primary/20 text-light-on-primary font-label text-label-sm transition-colors">Delivery Confirmation</a>
+            <a href="#issues-section" class="px-3 py-1 rounded-full bg-light-on-primary/10 hover:bg-light-on-primary/20 text-light-on-primary font-label text-label-sm transition-colors">Logistics Issues</a>
+            <a href="#reports-analytics" class="px-3 py-1 rounded-full bg-light-on-primary/10 hover:bg-light-on-primary/20 text-light-on-primary font-label text-label-sm transition-colors">Reports &amp; Analytics</a>
+          </div>
+        </section>
+
+        <!-- Role Notice Banner (visible for read-only/auditor roles) -->
+        <div id="role-notice-banner" hidden class="rounded-lg bg-light-tertiary-container border border-light-outline-variant px-4 py-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 text-light-on-tertiary-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+            <p id="role-notice-text" class="font-body text-body-sm">Your current role has read-only access. Switch to Logistics Coordinator, NGO Admin, or Super Admin to dispatch or confirm deliveries.</p>
+          </div>
+        </div>
+
+        <!-- 2. LOGISTICS OVERVIEW (6 KPI Cards) -->
+        <section aria-labelledby="overview-heading" class="flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 id="overview-heading" class="font-headline text-headline-md text-light-on-surface">Logistics Overview</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Real-time dispatch, transit, and distribution readiness across all active corridors.</p>
+            </div>
+            <span class="font-label text-label-sm text-light-on-surface-variant">Synced with Vidya Setu Field Operations</span>
+          </div>
+
+          <div id="kpi-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
+            <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col justify-between gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-light-on-surface-variant">Active Deliveries</span>
+                <span class="w-9 h-9 rounded-lg bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_shipping</span>
+                </span>
+              </div>
+              <div>
+                <p id="kpi-active-deliveries" class="font-headline text-headline-lg text-light-on-surface tabular-nums">0</p>
+                <p class="font-body text-label-sm text-light-on-surface-variant mt-1">Shipments currently in transit or delayed en route</p>
+              </div>
+            </article>
+
+            <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col justify-between gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-light-on-surface-variant">Scheduled Distributions</span>
+                <span class="w-9 h-9 rounded-lg bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">event_available</span>
+                </span>
+              </div>
+              <div>
+                <p id="kpi-scheduled-distributions" class="font-headline text-headline-lg text-light-on-surface tabular-nums">0</p>
+                <p class="font-body text-label-sm text-light-on-surface-variant mt-1">Planned or active community distribution drives</p>
+              </div>
+            </article>
+
+            <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col justify-between gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-light-on-surface-variant">Completed Deliveries</span>
+                <span class="w-9 h-9 rounded-lg bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">task_alt</span>
+                </span>
+              </div>
+              <div>
+                <p id="kpi-completed-deliveries" class="font-headline text-headline-lg text-light-on-surface tabular-nums">0</p>
+                <p class="font-body text-label-sm text-light-on-surface-variant mt-1">Verified with signed proof of delivery</p>
+              </div>
+            </article>
+
+            <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col justify-between gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-light-on-surface-variant">Delayed Deliveries</span>
+                <span class="w-9 h-9 rounded-lg bg-light-error-container text-light-on-error-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
+                </span>
+              </div>
+              <div>
+                <p id="kpi-delayed-deliveries" class="font-headline text-headline-lg text-light-error tabular-nums">0</p>
+                <p class="font-body text-label-sm text-light-on-surface-variant mt-1">Flagged for route, weather, or vehicle delays</p>
+              </div>
+            </article>
+
+            <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col justify-between gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-light-on-surface-variant">Pending Dispatches</span>
+                <span class="w-9 h-9 rounded-lg bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory</span>
+                </span>
+              </div>
+              <div>
+                <p id="kpi-pending-dispatches" class="font-headline text-headline-lg text-light-on-surface tabular-nums">0</p>
+                <p class="font-body text-label-sm text-light-on-surface-variant mt-1">Staged at warehouses awaiting dispatch confirmation</p>
+              </div>
+            </article>
+
+            <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col justify-between gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-light-on-surface-variant">Total Items in Transit</span>
+                <span class="w-9 h-9 rounded-lg bg-accent/25 text-on-accent flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">package_2</span>
+                </span>
+              </div>
+              <div>
+                <p id="kpi-items-in-transit" class="font-headline text-headline-lg text-light-on-surface tabular-nums">0</p>
+                <p class="font-body text-label-sm text-light-on-surface-variant mt-1">Total units across all active shipments</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 3. DELIVERY MANAGEMENT -->
+        <section id="delivery-management" aria-labelledby="delivery-mgmt-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 md:p-6 flex flex-col gap-5">
+          <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+            <div>
+              <h2 id="delivery-mgmt-heading" class="font-headline text-headline-md text-light-on-surface">Delivery Management</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Track, dispatch, assign transport, and confirm every outbound relief and equipment shipment.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="table-create-delivery-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95 transition-opacity">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                <span>Create Delivery</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Filters & Search -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <div class="lg:col-span-2 relative">
+              <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input id="delivery-search-input" type="search" placeholder="Search by ID, name, destination, driver..." aria-label="Search deliveries" class="w-full pl-9 pr-3 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-body-sm text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+            </div>
+            <select id="delivery-status-filter" aria-label="Filter deliveries by status" class="rounded-lg bg-light-surface-container-low border border-light-outline-variant text-body-sm text-light-on-surface py-2 px-3">
+              <option value="ALL">All Statuses</option>
+              <option value="Pending Dispatch">Pending Dispatch</option>
+              <option value="In Transit">In Transit</option>
+              <option value="Delayed">Delayed</option>
+              <option value="Delivered">Delivered</option>
+              <option value="Partially Delivered">Partially Delivered</option>
+              <option value="Undelivered">Undelivered</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+            <select id="delivery-priority-filter" aria-label="Filter deliveries by priority" class="rounded-lg bg-light-surface-container-low border border-light-outline-variant text-body-sm text-light-on-surface py-2 px-3">
+              <option value="ALL">All Priorities</option>
+              <option value="Critical">Critical</option>
+              <option value="High">High</option>
+              <option value="Normal">Normal</option>
+              <option value="Low">Low</option>
+            </select>
+            <select id="delivery-sort-select" aria-label="Sort deliveries" class="rounded-lg bg-light-surface-container-low border border-light-outline-variant text-body-sm text-light-on-surface py-2 px-3">
+              <option value="dispatch-desc">Dispatch Date (Newest)</option>
+              <option value="dispatch-asc">Dispatch Date (Oldest)</option>
+              <option value="priority-desc">Priority (Highest First)</option>
+              <option value="name-asc">Delivery Name (A–Z)</option>
+            </select>
+          </div>
+
+          <!-- Deliveries Table -->
+          <div class="overflow-x-auto border border-light-outline-variant rounded-lg">
+            <table class="w-full text-left border-collapse min-w-[980px]">
+              <thead>
+                <tr class="bg-light-surface-container-low border-b border-light-outline-variant font-label text-label-sm text-light-on-surface-variant">
+                  <th class="py-3 px-4">Delivery ID</th>
+                  <th class="py-3 px-4">Delivery Name</th>
+                  <th class="py-3 px-4">Source Warehouse</th>
+                  <th class="py-3 px-4">Destination</th>
+                  <th class="py-3 px-4">Assigned Driver / Transporter</th>
+                  <th class="py-3 px-4">Dispatch Date</th>
+                  <th class="py-3 px-4">Expected Arrival</th>
+                  <th class="py-3 px-4">Status</th>
+                  <th class="py-3 px-4">Priority</th>
+                  <th class="py-3 px-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="deliveries-tbody" class="divide-y divide-light-outline-variant text-body-sm"></tbody>
+            </table>
+          </div>
+
+          <!-- Empty State & Pagination -->
+          <div id="deliveries-empty-state" hidden class="rounded-lg bg-light-surface-container-low border border-dashed border-light-outline-variant p-8 text-center">
+            <span class="material-symbols-outlined text-headline-lg text-light-on-surface-variant mb-2" aria-hidden="true">local_shipping</span>
+            <p class="font-label text-label-lg text-light-on-surface">No deliveries match your current filters</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Try clearing the search query or create a new delivery manifest.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <p id="deliveries-pagination-info" class="font-body text-label-sm text-light-on-surface-variant tabular-nums">Showing 0–0 of 0 deliveries</p>
+            <div class="flex items-center gap-2">
+              <button id="deliveries-prev-btn" type="button" class="px-3 py-1.5 rounded-lg border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface hover:bg-light-surface-container disabled:opacity-40">Previous</button>
+              <span id="deliveries-page-label" class="font-label text-label-sm text-light-on-surface-variant tabular-nums px-2">Page 1 of 1</span>
+              <button id="deliveries-next-btn" type="button" class="px-3 py-1.5 rounded-lg border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface hover:bg-light-surface-container disabled:opacity-40">Next</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. DISTRIBUTION PLANNING -->
+        <section id="distribution-planning" aria-labelledby="dist-plan-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 md:p-6 flex flex-col gap-5">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <h2 id="dist-plan-heading" class="font-headline text-headline-md text-light-on-surface">Distribution Planning</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Allocate warehouse inventory to target beneficiary groups, assign field teams, and monitor planned vs. completed distributions.</p>
+            </div>
+            <button id="section-schedule-dist-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95 transition-opacity self-start sm:self-auto">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">event_note</span>
+              <span>Schedule Distribution</span>
+            </button>
+          </div>
+
+          <div id="distributions-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- 5. TRANSPORT MANAGEMENT & 6. FIELD OPERATIONS -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+
+          <!-- 5. TRANSPORT MANAGEMENT -->
+          <section id="transport-management" aria-labelledby="transport-heading" class="xl:col-span-7 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 md:p-6 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 id="transport-heading" class="font-headline text-headline-md text-light-on-surface">Transport Management</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Fleet availability, driver assignments, capacity, and maintenance readiness.</p>
+              </div>
+              <button id="open-register-vehicle-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface hover:bg-light-secondary-container transition-colors">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">directions_bus</span>
+                <span>Register Vehicle</span>
+              </button>
+            </div>
+
+            <div class="overflow-x-auto border border-light-outline-variant rounded-lg">
+              <table class="w-full text-left border-collapse min-w-[700px]">
+                <thead>
+                  <tr class="bg-light-surface-container-low border-b border-light-outline-variant font-label text-label-sm text-light-on-surface-variant">
+                    <th class="py-2.5 px-3">Vehicle ID</th>
+                    <th class="py-2.5 px-3">Type &amp; Reg. No.</th>
+                    <th class="py-2.5 px-3">Assigned Driver</th>
+                    <th class="py-2.5 px-3">Capacity</th>
+                    <th class="py-2.5 px-3">Availability</th>
+                    <th class="py-2.5 px-3">Maintenance</th>
+                    <th class="py-2.5 px-3 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="vehicles-tbody" class="divide-y divide-light-outline-variant text-body-sm"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 6. FIELD OPERATIONS -->
+          <section id="field-operations" aria-labelledby="field-ops-heading" class="xl:col-span-5 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 md:p-6 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 id="field-ops-heading" class="font-headline text-headline-md text-light-on-surface">Field Operations</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Active field teams, coordinators, and on-ground completion progress.</p>
+              </div>
+              <button id="open-assign-team-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface hover:bg-light-secondary-container transition-colors">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">group_add</span>
+                <span>Assign Team</span>
+              </button>
+            </div>
+
+            <div id="field-ops-list" class="flex flex-col gap-3"></div>
+          </section>
+        </div>
+
+        <!-- 7. DELIVERY TRACKING & 8. DELIVERY CONFIRMATION -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+
+          <!-- 7. DELIVERY TRACKING -->
+          <section id="delivery-tracking" aria-labelledby="tracking-heading" class="xl:col-span-6 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 md:p-6 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 id="tracking-heading" class="font-headline text-headline-md text-light-on-surface">Delivery Tracking</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Milestone timeline from warehouse staging to signed proof of delivery.</p>
+              </div>
+              <select id="tracking-delivery-select" aria-label="Select delivery to track" class="rounded-lg bg-light-surface-container-low border border-light-outline-variant text-body-sm text-light-on-surface py-1.5 px-3 max-w-xs"></select>
+            </div>
+
+            <div id="tracking-panel" class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-4"></div>
+          </section>
+
+          <!-- 8. DELIVERY CONFIRMATION -->
+          <section id="delivery-confirmation" aria-labelledby="confirmation-heading" class="xl:col-span-6 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 md:p-6 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 id="confirmation-heading" class="font-headline text-headline-md text-light-on-surface">Delivery Confirmation</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Verify quantities received, log damaged or missing items, and archive proof of delivery.</p>
+              </div>
+              <button id="open-confirm-delivery-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:opacity-95 transition-opacity">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">fact_check</span>
+                <span>Confirm Delivery</span>
+              </button>
+            </div>
+
+            <div id="confirmations-list" class="flex flex-col gap-3"></div>
+          </section>
+        </div>
+
+        <!-- 9. LOGISTICS ISSUES -->
+        <section id="issues-section" aria-labelledby="issues-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 md:p-6 flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 id="issues-heading" class="font-headline text-headline-md text-light-on-surface">Logistics Issues &amp; Incident Register</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Track delays, vehicle breakdowns, missing or damaged goods, and route access disruptions.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="issue-status-filter" aria-label="Filter issues by resolution status" class="rounded-lg bg-light-surface-container-low border border-light-outline-variant text-body-sm text-light-on-surface py-1.5 px-3">
+                <option value="ALL">All Issues</option>
+                <option value="Open">Open</option>
+                <option value="Investigating">Investigating</option>
+                <option value="Resolved">Resolved</option>
+              </select>
+              <button id="open-report-issue-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-error text-light-on-error font-label text-label-sm hover:opacity-95 transition-opacity">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">report_problem</span>
+                <span>Report Logistics Issue</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto border border-light-outline-variant rounded-lg">
+            <table class="w-full text-left border-collapse min-w-[820px]">
+              <thead>
+                <tr class="bg-light-surface-container-low border-b border-light-outline-variant font-label text-label-sm text-light-on-surface-variant">
+                  <th class="py-2.5 px-3">Issue ID</th>
+                  <th class="py-2.5 px-3">Category</th>
+                  <th class="py-2.5 px-3">Related Delivery / Vehicle</th>
+                  <th class="py-2.5 px-3">Description</th>
+                  <th class="py-2.5 px-3">Priority</th>
+                  <th class="py-2.5 px-3">Assigned To</th>
+                  <th class="py-2.5 px-3">Status</th>
+                  <th class="py-2.5 px-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="issues-tbody" class="divide-y divide-light-outline-variant text-body-sm"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 10. REPORTS & ANALYTICS -->
+        <section id="reports-analytics" aria-labelledby="reports-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 md:p-6 flex flex-col gap-5">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <h2 id="reports-heading" class="font-headline text-headline-md text-light-on-surface">Reports &amp; Analytics</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Operational efficiency, on-time performance, fleet utilization, and regional distribution summaries.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="analytics-warehouse-filter" aria-label="Filter analytics by warehouse" class="rounded-lg bg-light-surface-container-low border border-light-outline-variant text-body-sm text-light-on-surface py-1.5 px-3">
+                <option value="ALL">All Warehouses</option>
+                <option value="Delhi Central Hub">Delhi Central Hub</option>
+                <option value="Jaipur Regional Depot">Jaipur Regional Depot</option>
+                <option value="Patna Relief Warehouse">Patna Relief Warehouse</option>
+                <option value="Guwahati East Hub">Guwahati East Hub</option>
+              </select>
+              <button id="export-csv-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:opacity-95 transition-opacity">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">download</span>
+                <span>Export CSV Report</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="analytics-metrics-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-4">
+              <h3 class="font-label text-label-lg text-light-on-surface mb-3">Location-Wise Distribution Summary</h3>
+              <div id="location-summary-list" class="flex flex-col gap-2.5"></div>
+            </div>
+            <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-4">
+              <h3 class="font-label text-label-lg text-light-on-surface mb-3">Delayed Delivery &amp; Cost Summary</h3>
+              <div id="delay-cost-summary" class="flex flex-col gap-2.5"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 11. ACTIVITY & AUDIT LOG -->
+        <section id="audit-log-section" aria-labelledby="audit-log-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 md:p-6 flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 id="audit-log-heading" class="font-headline text-headline-md text-light-on-surface">Activity &amp; Audit Log</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Immutable operational trail of dispatches, deliveries, fleet assignments, and incident resolutions.</p>
+            </div>
+            <span id="audit-count-pill" class="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm tabular-nums">0 events</span>
+          </div>
+
+          <div class="overflow-x-auto border border-light-outline-variant rounded-lg">
+            <table class="w-full text-left border-collapse min-w-[740px]">
+              <thead>
+                <tr class="bg-light-surface-container-low border-b border-light-outline-variant font-label text-label-sm text-light-on-surface-variant">
+                  <th class="py-2.5 px-3">User &amp; Role</th>
+                  <th class="py-2.5 px-3">Action Performed</th>
+                  <th class="py-2.5 px-3">Related Delivery / Distribution</th>
+                  <th class="py-2.5 px-3">Timestamp</th>
+                  <th class="py-2.5 px-3">Status</th>
+                </tr>
+              </thead>
+              <tbody id="audit-tbody" class="divide-y divide-light-outline-variant text-body-sm"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Footer Support -->
+        <footer id="footer-support" class="pt-4 pb-8 border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-3 text-label-sm text-light-on-surface-variant">
+          <p>NGO Connect · Vidya Setu Foundation · Demo Prototype (Browser LocalStorage — Connect Backend Database API for Production)</p>
+          <p>Need dispatch support? Contact <span class="text-light-primary font-label">logistics-desk@vidyasetu.org</span></p>
+        </footer>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Live Region -->
+  <div id="toast-container" aria-live="polite" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 max-w-sm"></div>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Modal: Create Delivery -->
+  <div id="modal-create-delivery" hidden role="dialog" aria-modal="true" aria-labelledby="modal-create-delivery-title" class="fixed inset-0 z-[60] bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-xl max-h-[921px] overflow-y-auto p-6 flex flex-col gap-4" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between pb-3 border-b border-light-outline-variant">
+        <h3 id="modal-create-delivery-title" class="font-headline text-headline-md text-light-on-surface">Create New Delivery</h3>
+        <button type="button" data-close-modal="modal-create-delivery" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form id="form-create-delivery" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <label class="sm:col-span-2 flex flex-col gap-1 text-label-sm font-label">
+          <span>Delivery Name *</span>
+          <input id="cd-name" type="text" required placeholder="e.g. Winter Hygiene Kits — Chamoli Relief" class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm">
+        </label>
+        <label class="flex flex-col gap-1 text-label-sm font-label">
+          <span>Source Warehouse *</span>
+          <select id="cd-warehouse" required class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm">
+            <option value="Delhi Central Hub">Delhi Central Hub</option>
+            <option value="Jaipur Regional Depot">Jaipur Regional Depot</option>
+            <option value="Patna Relief Warehouse">Patna Relief Warehouse</option>
+            <option value="Guwahati East Hub">Guwahati East Hub</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1 text-label-sm font-label">
+          <span>Destination Point *</span>
+          <input id="cd-destination" type="text" required placeholder="e.g. Chamoli Block Community Centre" class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm">
+        </label>
+        <label class="flex flex-col gap-1 text-label-sm font-label">
+          <span>Assign Vehicle &amp; Driver</span>
+          <select id="cd-vehicle" class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm"></select>
+        </label>
+        <label class="flex flex-col gap-1 text-label-sm font-label">
+          <span>Priority *</span>
+          <select id="cd-priority" required class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm">
+            <option value="Normal">Normal</option>
+            <option value="High">High</option>
+            <option value="Critical">Critical</option>
+            <option value="Low">Low</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1 text-label-sm font-label">
+          <span>Dispatch Date *</span>
+          <input id="cd-dispatch-date" type="date" required class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm">
+        </label>
+        <label class="flex flex-col gap-1 text-label-sm font-label">
+          <span>Expected Arrival *</span>
+          <input id="cd-expected-arrival" type="date" required class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm">
+        </label>
+        <label class="flex flex-col gap-1 text-label-sm font-label">
+          <span>Cargo Summary *</span>
+          <input id="cd-cargo" type="text" required placeholder="e.g. Family Hygiene Kits, Solar Lanterns" class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm">
+        </label>
+        <label class="flex flex-col gap-1 text-label-sm font-label">
+          <span>Total Units *</span>
+          <input id="cd-units" type="number" min="1" step="1" required value="120" class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm tabular-nums">
+        </label>
+        <label class="sm:col-span-2 flex flex-col gap-1 text-label-sm font-label">
+          <span>Estimated Freight Cost (INR)</span>
+          <input id="cd-cost" type="number" min="0" step="100" value="14500" class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm tabular-nums">
+        </label>
+        <p id="cd-error" hidden class="sm:col-span-2 text-body-sm text-light-error font-label"></p>
+        <div class="sm:col-span-2 flex justify-end gap-2 pt-2 border-t border-light-outline-variant">
+          <button type="button" data-close-modal="modal-create-delivery" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-md">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Create Delivery</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Schedule Distribution -->
+  <div id="modal-schedule-distribution" hidden role="dialog" aria-modal="true" aria-labelledby="modal-schedule-dist-title" class="fixed inset-0 z-[60] bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-xl max-h-[921px] overflow-y-auto p-6 flex flex-col gap-4" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between pb-3 border-b border-light-outline-variant">
+        <h3 id="modal-schedule-dist-title" class="font-headline text-headline-md text-light-on-surface">Schedule Distribution Plan</h3>
+        <button type="button" data-close-modal="modal-schedule-distribution" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form id="form-schedule-distribution" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <label class="sm:col-span-2 flex flex-col gap-1 text-label-sm font-label">
+          <span>Distribution Plan Title *</span>
+          <input id="sd-title" type="text" required placeholder="e.g. Maternal Nutrition Kits — Barmer Cluster" class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm">
+        </label>
+        <label class="flex flex-col gap-1 text-label-sm font-label">
+          <span>Target Location *</span>
+          <input id="sd-location" type="text" required placeholder="e.g. Barmer Rural Health Centre" class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm">
+        </label>
+        <label class="flex flex-col gap-1 text-label-sm font-label">
+          <span>Beneficiary Group *</span>
+          <input id="sd-beneficiary" type="text" required placeholder="e.g. 320 Expectant &amp; Nursing Mothers" class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm">
+        </label>
+        <label class="flex flex-col gap-1 text-label-sm font-label">
+          <span>Allocated Inventory Item *</span>
+          <input id="sd-item" type="text" required placeholder="e.g. Iron-Fortified Nutrition Packs" class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm">
+        </label>
+        <label class="flex flex-col gap-1 text-label-sm font-label">
+          <span>Planned Quantity *</span>
+          <input id="sd-qty" type="number" min="1" step="1" required value="320" class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm tabular-nums">
+        </label>
+        <label class="flex flex-col gap-1 text-label-sm font-label">
+          <span>Distribution Date *</span>
+          <input id="sd-date" type="date" required class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm">
+        </label>
+        <label class="flex flex-col gap-1 text-label-sm font-label">
+          <span>Assigned Field Team *</span>
+          <select id="sd-team" required class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm">
+            <option value="Field Team Alpha (Meera Nair)">Field Team Alpha (Meera Nair)</option>
+            <option value="Field Team Bravo (Raghav Joshi)">Field Team Bravo (Raghav Joshi)</option>
+            <option value="Field Team Delta (Kavita Rao)">Field Team Delta (Kavita Rao)</option>
+            <option value="Field Team North-East (Bikash Das)">Field Team North-East (Bikash Das)</option>
+          </select>
+        </label>
+        <p id="sd-error" hidden class="sm:col-span-2 text-body-sm text-light-error font-label"></p>
+        <div class="sm:col-span-2 flex justify-end gap-2 pt-2 border-t border-light-outline-variant">
+          <button type="button" data-close-modal="modal-schedule-distribution" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-md">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Schedule Plan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Assign Vehicle & Driver -->
+  <div id="modal-assign-vehicle" hidden role="dialog" aria-modal="true" aria-labelledby="modal-assign-vehicle-title" class="fixed inset-0 z-[60] bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-xl max-h-[921px] overflow-y-auto p-6 flex flex-col gap-4" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between pb-3 border-b border-light-outline-variant">
+        <h3 id="modal-assign-vehicle-title" class="font-headline text-headline-md text-light-on-surface">Assign Vehicle &amp; Driver</h3>
+        <button type="button" data-close-modal="modal-assign-vehicle" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form id="form-assign-vehicle" class="flex flex-col gap-4">
+        <label class="flex flex-col gap-1 text-label-sm font-label">
+          <span>Target Delivery *</span>
+          <select id="av-delivery-id" required class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm"></select>
+        </label>
+        <label class="flex flex-col gap-1 text-label-sm font-label">
+          <span>Select Vehicle *</span>
+          <select id="av-vehicle-id" required class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm"></select>
+        </label>
+        <p id="av-error" hidden class="text-body-sm text-light-error font-label"></p>
+        <div class="flex justify-end gap-2 pt-2 border-t border-light-outline-variant">
+          <button type="button" data-close-modal="modal-assign-vehicle" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-md">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Assign Transport</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Assign Field Team -->
+  <div id="modal-assign-team" hidden role="dialog" aria-modal="true" aria-labelledby="modal-assign-team-title" class="fixed inset-0 z-[60] bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-xl max-h-[921px] overflow-y-auto p-6 flex flex-col gap-4" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between pb-3 border-b border-light-outline-variant">
+        <h3 id="modal-assign-team-title" class="font-headline text-headline-md text-light-on-surface">Assign Field Team</h3>
+        <button type="button" data-close-modal="modal-assign-team" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form id="form-assign-team" class="flex flex-col gap-4">
+        <label class="flex flex-col gap-1 text-label-sm font-label">
+          <span>Field Operation / Distribution *</span>
+          <select id="at-op-id" required class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm"></select>
+        </label>
+        <label class="flex flex-col gap-1 text-label-sm font-label">
+          <span>Team Name *</span>
+          <select id="at-team-name" required class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm">
+            <option value="Field Team Alpha">Field Team Alpha</option>
+            <option value="Field Team Bravo">Field Team Bravo</option>
+            <option value="Field Team Delta">Field Team Delta</option>
+            <option value="Field Team North-East">Field Team North-East</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1 text-label-sm font-label">
+          <span>Field Coordinator *</span>
+          <input id="at-coordinator" type="text" required placeholder="e.g. Meera Nair" class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm">
+        </label>
+        <div class="flex justify-end gap-2 pt-2 border-t border-light-outline-variant">
+          <button type="button" data-close-modal="modal-assign-team" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-md">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Assign Team</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Confirm Dispatch -->
+  <div id="modal-confirm-dispatch" hidden role="dialog" aria-modal="true" aria-labelledby="modal-confirm-dispatch-title" class="fixed inset-0 z-[60] bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-xl max-h-[921px] overflow-y-auto p-6 flex flex-col gap-4" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between pb-3 border-b border-light-outline-variant">
+        <h3 id="modal-confirm-dispatch-title" class="font-headline text-headline-md text-light-on-surface">Confirm Dispatch</h3>
+        <button type="button" data-close-modal="modal-confirm-dispatch" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form id="form-confirm-dispatch" class="flex flex-col gap-4">
+        <input id="dp-delivery-id" type="hidden">
+        <p id="dp-summary" class="font-body text-body-sm text-light-on-surface-variant bg-light-surface-container-low p-3 rounded-lg border border-light-outline-variant"></p>
+        <label class="flex flex-col gap-1 text-label-sm font-label">
+          <span>Gate Pass / Seal Reference *</span>
+          <input id="dp-seal" type="text" required placeholder="e.g. GP-2026-4418" class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm">
+        </label>
+        <label class="flex flex-col gap-1 text-label-sm font-label">
+          <span>Dispatched By *</span>
+          <input id="dp-officer" type="text" required placeholder="Warehouse Dispatch Officer" class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm">
+        </label>
+        <p id="dp-error" hidden class="text-body-sm text-light-error font-label"></p>
+        <div class="flex justify-end gap-2 pt-2 border-t border-light-outline-variant">
+          <button type="button" data-close-modal="modal-confirm-dispatch" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-md">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Confirm Dispatch</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Confirm Delivery -->
+  <div id="modal-confirm-delivery" hidden role="dialog" aria-modal="true" aria-labelledby="modal-confirm-delivery-title" class="fixed inset-0 z-[60] bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-xl max-h-[921px] overflow-y-auto p-6 flex flex-col gap-4" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between pb-3 border-b border-light-outline-variant">
+        <h3 id="modal-confirm-delivery-title" class="font-headline text-headline-md text-light-on-surface">Confirm Delivery &amp; Proof of Receipt</h3>
+        <button type="button" data-close-modal="modal-confirm-delivery" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form id="form-confirm-delivery" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <label class="sm:col-span-2 flex flex-col gap-1 text-label-sm font-label">
+          <span>Select Delivery to Confirm *</span>
+          <select id="dc-delivery-id" required class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm"></select>
+        </label>
+        <label class="flex flex-col gap-1 text-label-sm font-label">
+          <span>Received By *</span>
+          <input id="dc-received-by" type="text" required placeholder="e.g. Sunita Rawat (Block Coordinator)" class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm">
+        </label>
+        <label class="flex flex-col gap-1 text-label-sm font-label">
+          <span>Receiving Organization / Location *</span>
+          <input id="dc-org" type="text" required placeholder="e.g. Chamoli Block Community Centre" class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm">
+        </label>
+        <label class="sm:col-span-2 flex flex-col gap-1 text-label-sm font-label">
+          <span>Items Delivered *</span>
+          <input id="dc-items" type="text" required class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm">
+        </label>
+        <label class="flex flex-col gap-1 text-label-sm font-label">
+          <span>Quantity Dispatched *</span>
+          <input id="dc-qty-dispatched" type="number" min="1" required readonly class="rounded-lg border-light-outline-variant bg-light-surface-container text-body-sm tabular-nums">
+        </label>
+        <label class="flex flex-col gap-1 text-label-sm font-label">
+          <span>Quantity Received (Intact) *</span>
+          <input id="dc-qty-received" type="number" min="0" required class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm tabular-nums">
+        </label>
+        <label class="flex flex-col gap-1 text-label-sm font-label">
+          <span>Damaged Items</span>
+          <input id="dc-damaged" type="number" min="0" value="0" class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm tabular-nums">
+        </label>
+        <label class="flex flex-col gap-1 text-label-sm font-label">
+          <span>Shortage / Missing Items</span>
+          <input id="dc-shortage" type="number" min="0" value="0" class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm tabular-nums">
+        </label>
+        <label class="flex flex-col gap-1 text-label-sm font-label">
+          <span>Confirmation Date *</span>
+          <input id="dc-date" type="date" required class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm">
+        </label>
+        <label class="flex flex-col gap-1 text-label-sm font-label">
+          <span>Proof of Delivery Reference *</span>
+          <input id="dc-pod" type="text" required placeholder="e.g. POD-CHAMOLI-signed.pdf" class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm">
+        </label>
+        <label class="sm:col-span-2 flex flex-col gap-1 text-label-sm font-label">
+          <span>Remarks</span>
+          <textarea id="dc-remarks" rows="2" placeholder="Condition on arrival, seal integrity, or variance notes..." class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm"></textarea>
+        </label>
+        <p id="dc-error" hidden class="sm:col-span-2 text-body-sm text-light-error font-label"></p>
+        <div class="sm:col-span-2 flex justify-end gap-2 pt-2 border-t border-light-outline-variant">
+          <button type="button" data-close-modal="modal-confirm-delivery" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-md">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Save Confirmation</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Report Logistics Issue -->
+  <div id="modal-report-issue" hidden role="dialog" aria-modal="true" aria-labelledby="modal-report-issue-title" class="fixed inset-0 z-[60] bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-xl max-h-[921px] overflow-y-auto p-6 flex flex-col gap-4" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between pb-3 border-b border-light-outline-variant">
+        <h3 id="modal-report-issue-title" class="font-headline text-headline-md text-light-on-surface">Report Logistics Issue</h3>
+        <button type="button" data-close-modal="modal-report-issue" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form id="form-report-issue" class="flex flex-col gap-4">
+        <label class="flex flex-col gap-1 text-label-sm font-label">
+          <span>Issue Category *</span>
+          <select id="ri-category" required class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm">
+            <option value="Delayed Delivery">Delayed Delivery</option>
+            <option value="Vehicle Breakdown">Vehicle Breakdown</option>
+            <option value="Missing Supplies">Missing Supplies</option>
+            <option value="Damaged Goods">Damaged Goods</option>
+            <option value="Incorrect Quantities">Incorrect Quantities</option>
+            <option value="Route / Access Difficulty">Route / Access Difficulty</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1 text-label-sm font-label">
+          <span>Related Delivery / Vehicle *</span>
+          <input id="ri-related" type="text" required placeholder="e.g. DEL-4002 / VEH-104" class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm">
+        </label>
+        <label class="flex flex-col gap-1 text-label-sm font-label">
+          <span>Priority *</span>
+          <select id="ri-priority" required class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm">
+            <option value="High">High</option>
+            <option value="Critical">Critical</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1 text-label-sm font-label">
+          <span>Assigned Person *</span>
+          <input id="ri-assigned" type="text" required placeholder="e.g. Vikram Kulkarni (Fleet Lead)" class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm">
+        </label>
+        <label class="flex flex-col gap-1 text-label-sm font-label">
+          <span>Description *</span>
+          <textarea id="ri-description" rows="3" required placeholder="Describe the operational impact and immediate mitigation needed..." class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm"></textarea>
+        </label>
+        <div class="flex justify-end gap-2 pt-2 border-t border-light-outline-variant">
+          <button type="button" data-close-modal="modal-report-issue" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-md">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-light-error text-light-on-error font-label text-label-md">Log Incident</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: View Delivery Details -->
+  <div id="modal-view-delivery" hidden role="dialog" aria-modal="true" aria-labelledby="modal-view-delivery-title" class="fixed inset-0 z-[60] bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-xl max-h-[921px] overflow-y-auto p-6 flex flex-col gap-4" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between pb-3 border-b border-light-outline-variant">
+        <h3 id="modal-view-delivery-title" class="font-headline text-headline-md text-light-on-surface">Delivery Details</h3>
+        <button type="button" data-close-modal="modal-view-delivery" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="view-delivery-body" class="flex flex-col gap-4 text-body-sm"></div>
+      <div class="flex justify-end gap-2 pt-2 border-t border-light-outline-variant">
+        <button type="button" data-close-modal="modal-view-delivery" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Register Vehicle -->
+  <div id="modal-register-vehicle" hidden role="dialog" aria-modal="true" aria-labelledby="modal-register-vehicle-title" class="fixed inset-0 z-[60] bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-xl max-h-[921px] overflow-y-auto p-6 flex flex-col gap-4" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between pb-3 border-b border-light-outline-variant">
+        <h3 id="modal-register-vehicle-title" class="font-headline text-headline-md text-light-on-surface">Register Fleet Vehicle</h3>
+        <button type="button" data-close-modal="modal-register-vehicle" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form id="form-register-vehicle" class="flex flex-col gap-4">
+        <label class="flex flex-col gap-1 text-label-sm font-label">
+          <span>Vehicle Type *</span>
+          <input id="rv-type" type="text" required placeholder="e.g. 4x4 Relief Pickup" class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm">
+        </label>
+        <label class="flex flex-col gap-1 text-label-sm font-label">
+          <span>Registration Number *</span>
+          <input id="rv-reg" type="text" required placeholder="e.g. DL-01-VC-8842" class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm">
+        </label>
+        <label class="flex flex-col gap-1 text-label-sm font-label">
+          <span>Assigned Driver *</span>
+          <input id="rv-driver" type="text" required placeholder="e.g. Rajesh Verma" class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm">
+        </label>
+        <label class="flex flex-col gap-1 text-label-sm font-label">
+          <span>Load Capacity *</span>
+          <input id="rv-capacity" type="text" required placeholder="e.g. 3.5 Tons" class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm">
+        </label>
+        <div class="flex justify-end gap-2 pt-2 border-t border-light-outline-variant">
+          <button type="button" data-close-modal="modal-register-vehicle" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-md">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Register Vehicle</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Export CSV Report -->
+  <div id="modal-export-csv" hidden role="dialog" aria-modal="true" aria-labelledby="modal-export-csv-title" class="fixed inset-0 z-[60] bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-xl max-h-[921px] overflow-y-auto p-6 flex flex-col gap-4" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between pb-3 border-b border-light-outline-variant">
+        <h3 id="modal-export-csv-title" class="font-headline text-headline-md text-light-on-surface">Logistics Report (CSV)</h3>
+        <button type="button" data-close-modal="modal-export-csv" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p class="font-body text-body-sm text-light-on-surface-variant">RFC-4180 compliant export with formula-injection neutralization applied. Copy the generated CSV data below.</p>
+      <textarea id="export-csv-textarea" readonly rows="10" class="w-full rounded-lg border-light-outline-variant bg-light-surface-container-low font-mono text-label-sm p-3"></textarea>
+      <div class="flex justify-end gap-2 pt-2 border-t border-light-outline-variant">
+        <button type="button" data-close-modal="modal-export-csv" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-md">Close</button>
+        <button id="copy-csv-btn" type="button" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Copy CSV to Clipboard</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Confirmation Dialog -->
+  <div id="modal-confirm-action" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-action-title" class="fixed inset-0 z-[65] bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-xl max-h-[921px] overflow-y-auto p-6 flex flex-col gap-4" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <h3 id="confirm-action-title" class="font-headline text-headline-sm text-light-on-surface">Confirm Action</h3>
+      <p id="confirm-action-message" class="font-body text-body-sm text-light-on-surface-variant"></p>
+      <div class="flex justify-end gap-2 pt-2 border-t border-light-outline-variant">
+        <button id="confirm-action-cancel" type="button" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-md">Cancel</button>
+        <button id="confirm-action-proceed" type="button" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Record Distribution Completion -->
+  <div id="modal-complete-distribution" hidden role="dialog" aria-modal="true" aria-labelledby="modal-complete-dist-title" class="fixed inset-0 z-[60] bg-light-inverse-surface/60 flex items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-xl max-h-[921px] overflow-y-auto p-6 flex flex-col gap-4" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between pb-3 border-b border-light-outline-variant">
+        <h3 id="modal-complete-dist-title" class="font-headline text-headline-md text-light-on-surface">Record Distribution Completion</h3>
+        <button type="button" data-close-modal="modal-complete-distribution" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form id="form-complete-distribution" class="flex flex-col gap-4">
+        <input id="cdist-id" type="hidden">
+        <p id="cdist-summary" class="font-body text-body-sm text-light-on-surface-variant bg-light-surface-container-low p-3 rounded-lg border border-light-outline-variant"></p>
+        <label class="flex flex-col gap-1 text-label-sm font-label">
+          <span>Planned Quantity</span>
+          <input id="cdist-planned-qty" type="number" readonly class="rounded-lg border-light-outline-variant bg-light-surface-container text-body-sm tabular-nums">
+        </label>
+        <label class="flex flex-col gap-1 text-label-sm font-label">
+          <span>Actual Quantity Distributed *</span>
+          <input id="cdist-actual-qty" type="number" min="1" step="1" required placeholder="Enter verified distributed units" class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm tabular-nums">
+        </label>
+        <label class="flex flex-col gap-1 text-label-sm font-label">
+          <span>Field Verification Notes</span>
+          <textarea id="cdist-notes" rows="2" placeholder="Record beneficiary sign-off or variance explanation..." class="rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm"></textarea>
+        </label>
+        <p id="cdist-error" hidden class="text-body-sm text-light-error font-label"></p>
+        <div class="flex justify-end gap-2 pt-2 border-t border-light-outline-variant">
+          <button type="button" data-close-modal="modal-complete-distribution" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-md">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Record &amp; Complete</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+ <script src="./assets/js/logistics-field-operations.js"></script>
+
+
+</body></html>

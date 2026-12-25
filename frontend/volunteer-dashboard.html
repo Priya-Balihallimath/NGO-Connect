@@ -1,0 +1,1295 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NGO Connect Volunteer Dashboard — manage opportunities, applications, activities, hours and your volunteer profile.">
+  <title>Volunteer Dashboard — NGO Connect</title>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <script id="tailwind-config">
+    /** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'accent': '#D6A337',
+            'on-accent': '#271900',
+            'success': '#1B4332',
+            'on-success': '#FFFFFF',
+            'light-primary': '#1B4332',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#D8E8DF',
+            'light-on-primary-container': '#0E3727',
+            'light-secondary': '#3F665C',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#E9F0EC',
+            'light-on-secondary-container': '#274E45',
+            'light-tertiary': '#7B5800',
+            'light-on-tertiary': '#FFFFFF',
+            'light-tertiary-container': '#FFEFD7',
+            'light-on-tertiary-container': '#412D00',
+            'light-error': '#BA1A1A',
+            'light-on-error': '#FFFFFF',
+            'light-error-container': '#FFDAD6',
+            'light-on-error-container': '#93000A',
+            'light-background': '#FBF9F4',
+            'light-on-background': '#1B1C19',
+            'light-surface': '#FBF9F4',
+            'light-surface-dim': '#DBDAD5',
+            'light-surface-bright': '#FBF9F4',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#F5F3EE',
+            'light-surface-container': '#F0EEE9',
+            'light-surface-container-high': '#EAE8E3',
+            'light-surface-container-highest': '#E4E2DD',
+            'light-on-surface': '#1B1C19',
+            'light-surface-variant': '#DDE4DE',
+            'light-on-surface-variant': '#414844',
+            'light-outline': '#717973',
+            'light-outline-variant': '#C1C8C2',
+            'light-inverse-surface': '#30312E',
+            'light-inverse-on-surface': '#F2F1EC',
+            'light-inverse-primary': '#A5D0B9',
+            'dark-primary': '#A5D0B9',
+            'dark-on-primary': '#0E3727',
+            'dark-primary-container': '#1B4332',
+            'dark-on-primary-container': '#86AF99',
+            'dark-secondary': '#A6CFC3',
+            'dark-on-secondary': '#0D372F',
+            'dark-secondary-container': '#274E45',
+            'dark-on-secondary-container': '#95BDB2',
+            'dark-tertiary': '#F5BE50',
+            'dark-on-tertiary': '#412D00',
+            'dark-tertiary-container': '#503800',
+            'dark-on-tertiary-container': '#D19E33',
+            'dark-error': '#FFB4AB',
+            'dark-on-error': '#690005',
+            'dark-error-container': '#93000A',
+            'dark-on-error-container': '#FFDAD6',
+            'dark-background': '#131411',
+            'dark-on-background': '#E4E2DD',
+            'dark-surface': '#131411',
+            'dark-surface-dim': '#131411',
+            'dark-surface-bright': '#393936',
+            'dark-surface-container-lowest': '#0E0E0C',
+            'dark-surface-container-low': '#1B1C19',
+            'dark-surface-container': '#1F201D',
+            'dark-surface-container-high': '#2A2A27',
+            'dark-surface-container-highest': '#343532',
+            'dark-on-surface': '#E4E2DD',
+            'dark-surface-variant': '#414844',
+            'dark-on-surface-variant': '#C1C8C2',
+            'dark-outline': '#8B938D',
+            'dark-outline-variant': '#414844',
+            'dark-inverse-surface': '#E4E2DD',
+            'dark-inverse-on-surface': '#30312E',
+            'dark-inverse-primary': '#3F6653',
+          },
+          borderRadius: {
+            'sm': '4px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '64px',
+            'page-margin': '24px',
+          },
+          fontFamily: {
+            'display': ['"Cormorant Garamond"', 'sans-serif'],
+            'headline': ['"Cormorant Garamond"', 'sans-serif'],
+            'title': ['"Lato"', 'sans-serif'],
+            'body': ['"Lato"', 'sans-serif'],
+            'label': ['"Lato"', 'sans-serif'],
+            'mono': ['"Spline Sans Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+            'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.2px', fontWeight: '600' }],
+            'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+            'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.1px', fontWeight: '700' }],
+            'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+            'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+            'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+            'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+            'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+            'surface-enter': '200ms',
+            'surface-exit': '150ms',
+          },
+          transitionDelay: {
+            'state-change': '0ms',
+            'surface-enter': '0ms',
+            'surface-exit': '0ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+            'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+          },
+        },
+      },
+    };
+
+    if (typeof module !== 'undefined') {
+      module.exports = globalThis.tailwind.config;
+    }
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=Lato:wght@400;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/common.css">
+
+  <style>
+    /* Ensure hidden interface elements stay hidden. */
+    [hidden] {
+      display: none !important;
+    }
+
+    /* Desktop sidebar collapse state. */
+    @media (min-width: 1024px) {
+      body.sidebar-collapsed #dashboard-sidebar {
+        width: 0;
+        min-width: 0;
+        padding: 0;
+        overflow: hidden;
+        border-right: 0;
+        transform: translateX(-100%);
+      }
+
+      body.sidebar-collapsed #dashboard-sidebar > * {
+        visibility: hidden;
+      }
+    }
+
+    /* Prevent background scrolling while a modal is open. */
+    body.modal-open {
+      overflow: hidden;
+    }
+  </style>
+</head>
+
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-light-inverse-surface/60 lg:hidden"></div>
+
+    <!-- LEFT SIDEBAR NAVIGATION -->
+    <aside id="dashboard-sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-light-surface-container-low border-r border-light-outline-variant flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static lg:min-h-screen transition-transform duration-surface-enter ease-surface-enter shrink-0">
+
+      <div class="flex flex-col gap-gutter-lg p-gutter-lg">
+
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between gap-2">
+          <a href="./public-landing.html" class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3C7.029 3 3 7.029 3 12C3 16.971 7.029 21 12 21C16.971 21 21 16.971 21 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                <path d="M8.5 12.5C8.5 10.567 10.067 9 12 9C13.933 9 15.5 10.567 15.5 12.5C15.5 14.433 13.933 16 12 16" stroke="#D6A337" stroke-width="2" stroke-linecap="round"></path>
+                <circle cx="17.5" cy="6.5" r="2.25" fill="#D6A337"></circle>
+              </svg>
+            </div>
+
+            <div class="flex flex-col min-w-0">
+              <span class="font-headline text-headline-sm text-light-primary leading-none">NGO Connect</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant leading-tight">Connecting Generosity with Accountability</span>
+            </div>
+          </a>
+
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation sidebar" class="lg:hidden w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center text-light-on-surface shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Sidebar Links -->
+        <nav aria-label="Volunteer Dashboard Navigation" class="flex flex-col gap-1">
+          <a href="#overview" data-nav-target="overview" aria-current="page" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg bg-light-primary-container text-light-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span>Overview</span>
+          </a>
+
+          <a href="#opportunities" data-nav-target="opportunities" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">explore</span>
+            <span>Explore Opportunities</span>
+          </a>
+
+          <a href="#applications" data-nav-target="applications" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">assignment</span>
+            <span>My Applications</span>
+          </a>
+
+          <a href="#activities" data-nav-target="activities" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">task_alt</span>
+            <span>My Activities</span>
+          </a>
+
+          <a href="#schedule" data-nav-target="schedule" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+            <span>My Schedule</span>
+          </a>
+
+          <a href="#hours-impact" data-nav-target="hours-impact" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
+            <span>Volunteer Hours</span>
+          </a>
+
+          <a href="#certificates" data-nav-target="certificates" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">workspace_premium</span>
+            <span>Certificates</span>
+          </a>
+
+          <a href="#profile-skills" data-nav-target="profile-skills" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+            <span>My Profile</span>
+          </a>
+
+          <a href="#settings-section" data-nav-target="settings-section" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+            <span>Settings</span>
+          </a>
+
+          <a href="#help-support" data-nav-target="help-support" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">help</span>
+            <span>Help &amp; Support</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Logout -->
+      <div class="p-gutter-lg border-t border-light-outline-variant">
+        <a href="./login.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-error hover:bg-light-error-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP BAR -->
+      <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant h-20 px-gutter-lg md:px-10 flex items-center justify-between gap-gutter-md">
+
+        <div class="flex items-center gap-3 flex-1 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation sidebar" aria-expanded="false" aria-controls="dashboard-sidebar" class="lg:hidden w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-on-surface shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+
+          <button id="collapse-sidebar-btn" type="button" aria-label="Collapse sidebar" aria-expanded="true" aria-controls="dashboard-sidebar" class="hidden lg:inline-flex w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant items-center justify-center text-light-on-surface hover:bg-light-secondary-container transition-colors shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_right</span>
+          </button>
+
+          <!-- Search -->
+          <div class="relative flex-1 max-w-md hidden sm:block">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+            <input id="topbar-search" type="search" aria-label="Search opportunities" placeholder="Search opportunities, NGOs, or skills..." class="w-full pl-10 pr-4 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-low font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0 relative">
+          <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">info</span>
+            Demonstration Data
+          </span>
+
+          <!-- Notifications Button -->
+          <button id="notif-toggle-btn" type="button" aria-label="Go to notifications" aria-expanded="false" class="relative w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:bg-light-secondary-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+            <span id="notif-dot" class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-accent"></span>
+          </button>
+
+          <!-- Account Menu Button -->
+          <button id="account-menu-btn" type="button" aria-expanded="false" aria-controls="account-dropdown" class="flex items-center gap-2.5 pl-1.5 pr-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary transition-colors duration-state-change ease-state-change">
+            <div class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary font-label text-label-md flex items-center justify-center shrink-0">VA</div>
+            <div class="hidden sm:flex flex-col text-left">
+              <span class="font-label text-label-md text-light-on-surface leading-tight">Volunteer Account</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant leading-tight">Sample Profile · Verified (Demo)</span>
+            </div>
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+          </button>
+
+          <!-- Account Dropdown -->
+          <div id="account-dropdown" hidden class="absolute right-0 top-14 w-56 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-md p-2 z-40">
+            <div class="px-3 py-2 border-b border-light-outline-variant mb-1">
+              <p class="font-label text-label-md text-light-on-surface">Volunteer Account</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Sample Volunteer Portal</p>
+            </div>
+
+            <a href="#profile-skills" class="flex items-center gap-2 px-3 py-2 rounded-lg font-body text-body-sm text-light-on-surface hover:bg-light-surface-container">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+              My Profile &amp; Skills
+            </a>
+
+            <a href="#certificates" class="flex items-center gap-2 px-3 py-2 rounded-lg font-body text-body-sm text-light-on-surface hover:bg-light-surface-container">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">workspace_premium</span>
+              Certificates
+            </a>
+
+            <a href="#settings-section" class="flex items-center gap-2 px-3 py-2 rounded-lg font-body text-body-sm text-light-on-surface hover:bg-light-surface-container">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+              Settings
+            </a>
+
+            <div class="border-t border-light-outline-variant mt-1 pt-1">
+              <a href="./login.html" class="flex items-center gap-2 px-3 py-2 rounded-lg font-body text-body-sm text-light-error hover:bg-light-error-container">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+                Sign Out
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Mobile Search Bar -->
+      <div class="sm:hidden px-gutter-lg py-2.5 bg-light-surface-container-low border-b border-light-outline-variant">
+        <div class="relative">
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+          <input id="mobile-search" type="search" aria-label="Search opportunities" placeholder="Search opportunities, NGOs, or skills..." class="w-full pl-10 pr-4 py-2 rounded-full border border-light-outline-variant bg-light-surface font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+        </div>
+      </div>
+
+      <!-- Prototype Status Banner -->
+      <div id="proto-toast" hidden role="status" aria-live="polite" class="mx-gutter-lg md:mx-10 mt-4 p-3.5 rounded-xl bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">info</span>
+          <span id="proto-toast-msg" class="font-body text-body-sm"></span>
+        </div>
+        <button id="close-proto-toast" type="button" aria-label="Dismiss notice" class="text-light-on-secondary-container hover:opacity-75">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- MAIN DASHBOARD CONTENT -->
+      <main class="flex-1 p-gutter-lg md:p-10 flex flex-col gap-gutter-xl max-w-7xl w-full mx-auto">
+
+        <!-- WELCOME SECTION -->
+        <section id="overview" class="rounded-xl bg-light-primary text-light-on-primary p-gutter-lg md:p-gutter-xl shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-3 max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-accent text-on-accent font-label text-label-sm">Volunteer Portal · Sample Account</span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-on-primary/15 text-light-on-primary font-label text-label-sm">
+                <span class="material-symbols-outlined text-label-md" aria-hidden="true">verified</span>
+                Sample Profile · Verified (Demo)
+              </span>
+            </div>
+
+            <h1 class="font-display text-display-md-mobile md:text-display-md text-light-on-primary">
+              Welcome back, Volunteer!
+            </h1>
+
+            <p class="font-body text-body-md text-light-primary-container">
+              Your time and skills directly strengthen verified grassroots initiatives. Review your upcoming commitments, track verified hours, and discover new ways to contribute.
+            </p>
+
+            <!-- Profile Completion Indicator -->
+            <div class="flex flex-col gap-1.5 max-w-md pt-1">
+              <div class="flex items-center justify-between font-label text-label-sm text-light-primary-container">
+                <span>Volunteer Profile Completion</span>
+                <span class="font-mono tabular-nums text-accent">85% Complete</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-on-primary/20 overflow-hidden">
+                <div class="h-full rounded-full bg-accent w-[85%]"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+            <a href="#opportunities" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-accent text-on-accent font-label text-label-lg shadow-sm hover:opacity-95 transition-opacity duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">explore</span>
+              <span>Explore Opportunities</span>
+            </a>
+
+            <button id="open-profile-modal-hero" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-light-on-primary/15 text-light-on-primary border border-light-on-primary/30 font-label text-label-lg hover:bg-light-on-primary/25 transition-colors">
+              Update Profile
+            </button>
+          </div>
+        </section>
+
+        <!-- VOLUNTEER STATISTICS -->
+        <section aria-label="Volunteer Statistics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md">
+
+          <article class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <div class="w-10 h-10 rounded-lg bg-light-primary-container text-light-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">schedule</span>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">Illustrative</span>
+            </div>
+            <p class="font-mono text-display-md-mobile md:text-headline-lg text-light-primary tabular-nums">48 hours</p>
+            <div>
+              <h2 class="font-label text-label-md text-light-on-surface">Total Volunteer Hours</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">42 hrs verified · 6 hrs pending</p>
+            </div>
+          </article>
+
+          <article class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <div class="w-10 h-10 rounded-lg bg-light-secondary-container text-light-secondary flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">task_alt</span>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">Illustrative</span>
+            </div>
+            <p class="font-mono text-display-md-mobile md:text-headline-lg text-light-on-surface tabular-nums">12</p>
+            <div>
+              <h2 class="font-label text-label-md text-light-on-surface">Completed Activities</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Across 4 community initiatives</p>
+            </div>
+          </article>
+
+          <article class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <div class="w-10 h-10 rounded-lg bg-light-tertiary-container text-light-tertiary flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">pending_actions</span>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">Illustrative</span>
+            </div>
+            <p class="font-mono text-display-md-mobile md:text-headline-lg text-light-primary tabular-nums">3</p>
+            <div>
+              <h2 class="font-label text-label-md text-light-on-surface">Active Applications</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">2 accepted · 1 under review</p>
+            </div>
+          </article>
+
+          <article class="p-gutter-lg rounded-xl bg-light-secondary-container border border-light-outline-variant shadow-sm flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <div class="w-10 h-10 rounded-lg bg-light-primary text-light-on-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">handshake</span>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-light-surface-container-lowest text-light-on-secondary-container font-label text-label-sm">Illustrative</span>
+            </div>
+            <p class="font-mono text-display-md-mobile md:text-headline-lg text-light-primary tabular-nums">5</p>
+            <div>
+              <h2 class="font-label text-label-md text-light-on-secondary-container">Opportunities Participated In</h2>
+              <p class="font-body text-body-sm text-light-on-secondary-container">With verified NGO partners</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- RECOMMENDED OPPORTUNITIES -->
+        <section id="opportunities" class="flex flex-col gap-gutter-md">
+
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Recommended Opportunities</h2>
+                <span class="px-2.5 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">Sample Opportunities</span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                Curated roles matched to your skills, preferred causes, and weekend availability.
+              </p>
+            </div>
+
+            <!-- Opportunity Filters -->
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="opp-category-filter" aria-label="Filter opportunities by cause" class="px-3.5 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                <option value="all">All Causes</option>
+                <option value="Education">Education</option>
+                <option value="Public Health">Public Health</option>
+                <option value="Environment">Environment</option>
+              </select>
+
+              <button id="simulate-opp-loading" type="button" class="px-3 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface-variant hover:text-light-primary transition-colors">
+                Test Loading
+              </button>
+
+              <button id="simulate-opp-error" type="button" class="px-3 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface-variant hover:text-light-error transition-colors">
+                Test Error
+              </button>
+            </div>
+          </div>
+
+          <!-- Loading State -->
+          <div id="opp-loading-state" hidden class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <div class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant animate-pulse h-64"></div>
+            <div class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant animate-pulse h-64"></div>
+            <div class="p-gutter-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant animate-pulse h-64"></div>
+          </div>
+
+          <!-- Error State -->
+          <div id="opp-error-state" hidden class="p-gutter-xl rounded-xl bg-light-error-container/50 border border-light-error/30 text-center flex flex-col items-center gap-2">
+            <span class="material-symbols-outlined text-display-md text-light-error" aria-hidden="true">cloud_off</span>
+            <h3 class="font-title text-title-lg text-light-error">Unable to Load Opportunities (Simulated Error)</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant max-w-md">Could not reach the volunteer opportunity feed. Please retry to restore sample opportunities.</p>
+            <button id="retry-opp-btn" type="button" class="mt-2 px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Retry</button>
+          </div>
+
+          <!-- Empty Filter State -->
+          <div id="opp-empty-state" hidden class="p-gutter-xl rounded-xl bg-light-surface-container-low border border-light-outline-variant text-center flex flex-col items-center gap-2">
+            <span class="material-symbols-outlined text-display-md text-light-on-surface-variant" aria-hidden="true">search_off</span>
+            <h3 class="font-title text-title-lg text-light-on-surface">No Matching Opportunities</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant max-w-md">Try clearing your search query or switching the cause filter to view all sample opportunities.</p>
+            <button id="reset-opp-filter-btn" type="button" class="mt-2 px-5 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-primary font-label text-label-md">Show All Opportunities</button>
+          </div>
+
+          <!-- Opportunity Cards Grid -->
+          <div id="opp-cards-grid" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+
+            <!-- Card 1 -->
+            <article data-opp-id="opp-1" data-category="Education" data-search="digital literacy teaching vidya setu foundation bengaluru education computer training mentoring" class="opp-card rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Education</span>
+                  <span class="font-label text-label-sm text-light-on-surface-variant">Sample Listing</span>
+                </div>
+
+                <div>
+                  <h3 class="font-title text-title-lg text-light-on-surface">Digital Literacy Teaching</h3>
+                  <p class="font-body text-body-sm text-light-primary font-bold mt-0.5">Vidya Setu Foundation · Bengaluru, Karnataka</p>
+                </div>
+
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2 py-0.5 rounded bg-light-surface-container-low font-label text-label-sm text-light-on-surface-variant">Computer Training</span>
+                  <span class="px-2 py-0.5 rounded bg-light-surface-container-low font-label text-label-sm text-light-on-surface-variant">Mentoring</span>
+                </div>
+
+                <dl class="grid grid-cols-1 gap-1.5 pt-2 border-t border-light-outline-variant font-body text-body-sm">
+                  <div class="flex justify-between gap-2">
+                    <dt class="text-light-on-surface-variant">Date &amp; Duration</dt>
+                    <dd class="font-mono text-light-on-surface tabular-nums text-right">20 Dec 2026 · 4 hrs</dd>
+                  </div>
+                  <div class="flex justify-between gap-2">
+                    <dt class="text-light-on-surface-variant">Time Slot</dt>
+                    <dd class="font-mono text-light-on-surface tabular-nums text-right">10:00 AM – 2:00 PM</dd>
+                  </div>
+                  <div class="flex justify-between gap-2">
+                    <dt class="text-light-on-surface-variant">Apply By</dt>
+                    <dd class="font-mono text-light-tertiary tabular-nums text-right">18 Dec 2026</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="flex items-center gap-2 pt-2">
+                <button type="button" data-view-opp="opp-1" class="view-opp-btn flex-1 px-4 py-2 rounded-full border border-light-outline-variant text-light-primary font-label text-label-md hover:bg-light-secondary-container transition-colors">View Details</button>
+                <button type="button" data-apply-opp="opp-1" class="apply-opp-btn flex-1 px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-on-primary-container transition-colors">Apply</button>
+              </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article data-opp-id="opp-2" data-category="Public Health" data-search="community health awareness arogya gramin trust davangere karnataka public health local outreach first aid" class="opp-card rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Public Health</span>
+                  <span class="font-label text-label-sm text-light-on-surface-variant">Sample Listing</span>
+                </div>
+
+                <div>
+                  <h3 class="font-title text-title-lg text-light-on-surface">Community Health Awareness</h3>
+                  <p class="font-body text-body-sm text-light-primary font-bold mt-0.5">Arogya Gramin Trust · Davangere, Karnataka</p>
+                </div>
+
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2 py-0.5 rounded bg-light-surface-container-low font-label text-label-sm text-light-on-surface-variant">Local Outreach</span>
+                  <span class="px-2 py-0.5 rounded bg-light-surface-container-low font-label text-label-sm text-light-on-surface-variant">First Aid Basics</span>
+                </div>
+
+                <dl class="grid grid-cols-1 gap-1.5 pt-2 border-t border-light-outline-variant font-body text-body-sm">
+                  <div class="flex justify-between gap-2">
+                    <dt class="text-light-on-surface-variant">Date &amp; Duration</dt>
+                    <dd class="font-mono text-light-on-surface tabular-nums text-right">22 Dec 2026 · 3 hrs</dd>
+                  </div>
+                  <div class="flex justify-between gap-2">
+                    <dt class="text-light-on-surface-variant">Time Slot</dt>
+                    <dd class="font-mono text-light-on-surface tabular-nums text-right">09:00 AM – 12:00 PM</dd>
+                  </div>
+                  <div class="flex justify-between gap-2">
+                    <dt class="text-light-on-surface-variant">Apply By</dt>
+                    <dd class="font-mono text-light-tertiary tabular-nums text-right">19 Dec 2026</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="flex items-center gap-2 pt-2">
+                <button type="button" data-view-opp="opp-2" class="view-opp-btn flex-1 px-4 py-2 rounded-full border border-light-outline-variant text-light-primary font-label text-label-md hover:bg-light-secondary-container transition-colors">View Details</button>
+                <button type="button" data-apply-opp="opp-2" class="apply-opp-btn flex-1 px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-on-primary-container transition-colors">Apply</button>
+              </div>
+            </article>
+
+            <!-- Card 3 -->
+            <article data-opp-id="opp-3" data-category="Environment" data-search="tree plantation drive harit kranti collective pune maharashtra environment field teamwork logistics" class="opp-card rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">Environment</span>
+                  <span class="font-label text-label-sm text-light-on-surface-variant">Sample Listing</span>
+                </div>
+
+                <div>
+                  <h3 class="font-title text-title-lg text-light-on-surface">Tree Plantation Drive</h3>
+                  <p class="font-body text-body-sm text-light-primary font-bold mt-0.5">Harit Kranti Collective · Pune, Maharashtra</p>
+                </div>
+
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2 py-0.5 rounded bg-light-surface-container-low font-label text-label-sm text-light-on-surface-variant">Field Teamwork</span>
+                  <span class="px-2 py-0.5 rounded bg-light-surface-container-low font-label text-label-sm text-light-on-surface-variant">Logistics</span>
+                </div>
+
+                <dl class="grid grid-cols-1 gap-1.5 pt-2 border-t border-light-outline-variant font-body text-body-sm">
+                  <div class="flex justify-between gap-2">
+                    <dt class="text-light-on-surface-variant">Date &amp; Duration</dt>
+                    <dd class="font-mono text-light-on-surface tabular-nums text-right">27 Dec 2026 · 5 hrs</dd>
+                  </div>
+                  <div class="flex justify-between gap-2">
+                    <dt class="text-light-on-surface-variant">Time Slot</dt>
+                    <dd class="font-mono text-light-on-surface tabular-nums text-right">07:00 AM – 12:00 PM</dd>
+                  </div>
+                  <div class="flex justify-between gap-2">
+                    <dt class="text-light-on-surface-variant">Apply By</dt>
+                    <dd class="font-mono text-light-tertiary tabular-nums text-right">24 Dec 2026</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="flex items-center gap-2 pt-2">
+                <button type="button" data-view-opp="opp-3" class="view-opp-btn flex-1 px-4 py-2 rounded-full border border-light-outline-variant text-light-primary font-label text-label-md hover:bg-light-secondary-container transition-colors">View Details</button>
+                <button type="button" data-apply-opp="opp-3" class="apply-opp-btn flex-1 px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-on-primary-container transition-colors">Apply</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- MY APPLICATIONS AND UPCOMING SCHEDULE -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- My Applications -->
+          <section id="applications" class="lg:col-span-7 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface">My Applications</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Track application status across volunteer opportunities (sample records).</p>
+              </div>
+              <button type="button" id="toggle-all-apps-btn" aria-expanded="false" class="font-label text-label-md text-light-primary hover:underline underline-offset-4">View All Applications (7)</button>
+            </div>
+
+            <!-- Status Filter Pills -->
+            <div role="group" aria-label="Filter applications by status" class="flex flex-wrap gap-1.5">
+              <button type="button" data-app-filter="all" aria-pressed="true" class="app-filter-btn px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">All</button>
+              <button type="button" data-app-filter="Pending" aria-pressed="false" class="app-filter-btn px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm hover:text-light-primary">Pending</button>
+              <button type="button" data-app-filter="Accepted" aria-pressed="false" class="app-filter-btn px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm hover:text-light-primary">Accepted</button>
+              <button type="button" data-app-filter="Rejected" aria-pressed="false" class="app-filter-btn px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm hover:text-light-primary">Rejected</button>
+              <button type="button" data-app-filter="Completed" aria-pressed="false" class="app-filter-btn px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm hover:text-light-primary">Completed</button>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-light-outline-variant font-label text-label-sm uppercase text-light-on-surface-variant">
+                    <th class="py-2.5 pr-3">Opportunity</th>
+                    <th class="py-2.5 pr-3">NGO</th>
+                    <th class="py-2.5 pr-3">Applied</th>
+                    <th class="py-2.5 pr-3">Scheduled</th>
+                    <th class="py-2.5 text-right">Status</th>
+                  </tr>
+                </thead>
+
+                <tbody id="applications-tbody" class="divide-y divide-light-outline-variant font-body text-body-sm">
+                  <tr data-status="Accepted" class="app-row">
+                    <td class="py-3 pr-3 font-bold text-light-on-surface">Weekend STEM Mentoring</td>
+                    <td class="py-3 pr-3 text-light-on-surface-variant">Vidya Setu Foundation</td>
+                    <td class="py-3 pr-3 font-mono tabular-nums text-light-on-surface-variant">04 Dec 2026</td>
+                    <td class="py-3 pr-3 font-mono tabular-nums text-light-on-surface">19 Dec 2026</td>
+                    <td class="py-3 text-right"><span class="inline-flex px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Accepted</span></td>
+                  </tr>
+
+                  <tr data-status="Pending" class="app-row">
+                    <td class="py-3 pr-3 font-bold text-light-on-surface">Rural Maternal Health Camp</td>
+                    <td class="py-3 pr-3 text-light-on-surface-variant">Arogya Gramin Trust</td>
+                    <td class="py-3 pr-3 font-mono tabular-nums text-light-on-surface-variant">10 Dec 2026</td>
+                    <td class="py-3 pr-3 font-mono tabular-nums text-light-on-surface">28 Dec 2026</td>
+                    <td class="py-3 text-right"><span class="inline-flex px-2.5 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">Pending</span></td>
+                  </tr>
+
+                  <tr data-status="Accepted" class="app-row">
+                    <td class="py-3 pr-3 font-bold text-light-on-surface">Community Library Cataloguing</td>
+                    <td class="py-3 pr-3 text-light-on-surface-variant">Vidya Setu Foundation</td>
+                    <td class="py-3 pr-3 font-mono tabular-nums text-light-on-surface-variant">01 Dec 2026</td>
+                    <td class="py-3 pr-3 font-mono tabular-nums text-light-on-surface">21 Dec 2026</td>
+                    <td class="py-3 text-right"><span class="inline-flex px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Accepted</span></td>
+                  </tr>
+
+                  <tr data-status="Rejected" class="app-row">
+                    <td class="py-3 pr-3 font-bold text-light-on-surface">Watershed Survey Assistant</td>
+                    <td class="py-3 pr-3 text-light-on-surface-variant">Harit Kranti Collective</td>
+                    <td class="py-3 pr-3 font-mono tabular-nums text-light-on-surface-variant">18 Nov 2026</td>
+                    <td class="py-3 pr-3 font-mono tabular-nums text-light-on-surface">29 Nov 2026</td>
+                    <td class="py-3 text-right"><span class="inline-flex px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">Rejected</span></td>
+                  </tr>
+
+                  <tr data-status="Completed" class="app-row">
+                    <td class="py-3 pr-3 font-bold text-light-on-surface">School Tablet Onboarding</td>
+                    <td class="py-3 pr-3 text-light-on-surface-variant">Vidya Setu Foundation</td>
+                    <td class="py-3 pr-3 font-mono tabular-nums text-light-on-surface-variant">02 Nov 2026</td>
+                    <td class="py-3 pr-3 font-mono tabular-nums text-light-on-surface">14 Nov 2026</td>
+                    <td class="py-3 text-right"><span class="inline-flex px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Completed</span></td>
+                  </tr>
+
+                  <tr data-status="Completed" data-extra-app="true" hidden class="app-row">
+                    <td class="py-3 pr-3 font-bold text-light-on-surface">Hygiene Kit Distribution</td>
+                    <td class="py-3 pr-3 text-light-on-surface-variant">Arogya Gramin Trust</td>
+                    <td class="py-3 pr-3 font-mono tabular-nums text-light-on-surface-variant">15 Oct 2026</td>
+                    <td class="py-3 pr-3 font-mono tabular-nums text-light-on-surface">26 Oct 2026</td>
+                    <td class="py-3 text-right"><span class="inline-flex px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Completed</span></td>
+                  </tr>
+
+                  <tr data-status="Completed" data-extra-app="true" hidden class="app-row">
+                    <td class="py-3 pr-3 font-bold text-light-on-surface">Urban Sapling Maintenance</td>
+                    <td class="py-3 pr-3 text-light-on-surface-variant">Harit Kranti Collective</td>
+                    <td class="py-3 pr-3 font-mono tabular-nums text-light-on-surface-variant">01 Oct 2026</td>
+                    <td class="py-3 pr-3 font-mono tabular-nums text-light-on-surface">11 Oct 2026</td>
+                    <td class="py-3 text-right"><span class="inline-flex px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Completed</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- UPCOMING SCHEDULE -->
+          <section id="schedule" class="lg:col-span-5 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface">Upcoming Schedule</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">December 2026 commitments</p>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">2 Confirmed</span>
+            </div>
+
+            <!-- Calendar Strip Preview -->
+            <div class="grid grid-cols-5 gap-1.5 p-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-center">
+              <div class="py-2 rounded bg-light-primary text-light-on-primary">
+                <span class="block font-label text-label-sm">SAT</span>
+                <span class="font-mono text-title-md tabular-nums">19</span>
+              </div>
+              <div class="py-2 rounded text-light-on-surface-variant">
+                <span class="block font-label text-label-sm">SUN</span>
+                <span class="font-mono text-title-md tabular-nums">20</span>
+              </div>
+              <div class="py-2 rounded bg-light-primary-container text-light-on-primary-container">
+                <span class="block font-label text-label-sm">MON</span>
+                <span class="font-mono text-title-md tabular-nums">21</span>
+              </div>
+              <div class="py-2 rounded text-light-on-surface-variant">
+                <span class="block font-label text-label-sm">TUE</span>
+                <span class="font-mono text-title-md tabular-nums">22</span>
+              </div>
+              <div class="py-2 rounded bg-light-tertiary-container text-light-on-tertiary-container">
+                <span class="block font-label text-label-sm">MON</span>
+                <span class="font-mono text-title-md tabular-nums">28</span>
+              </div>
+            </div>
+
+            <!-- Chronological Activity List -->
+            <div class="flex flex-col gap-3">
+              <article class="p-3.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1.5">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="font-title text-title-md text-light-on-surface">Weekend STEM Mentoring</h3>
+                  <span class="px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm shrink-0">Confirmed</span>
+                </div>
+                <p class="font-body text-body-sm text-light-primary font-bold">Vidya Setu Foundation</p>
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-body text-body-sm text-light-on-surface-variant">
+                  <span class="font-mono tabular-nums">19 Dec 2026 · 10:00 AM – 1:00 PM</span>
+                  <span>Ramanagara Learning Hub</span>
+                </div>
+              </article>
+
+              <article class="p-3.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1.5">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="font-title text-title-md text-light-on-surface">Community Library Cataloguing</h3>
+                  <span class="px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm shrink-0">Confirmed</span>
+                </div>
+                <p class="font-body text-body-sm text-light-primary font-bold">Vidya Setu Foundation</p>
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-body text-body-sm text-light-on-surface-variant">
+                  <span class="font-mono tabular-nums">21 Dec 2026 · 02:00 PM – 5:00 PM</span>
+                  <span>Indiranagar Resource Centre</span>
+                </div>
+              </article>
+
+              <article class="p-3.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1.5">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="font-title text-title-md text-light-on-surface">Rural Maternal Health Camp</h3>
+                  <span class="px-2 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm shrink-0">Pending Approval</span>
+                </div>
+                <p class="font-body text-body-sm text-light-primary font-bold">Arogya Gramin Trust</p>
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-body text-body-sm text-light-on-surface-variant">
+                  <span class="font-mono tabular-nums">28 Dec 2026 · 09:00 AM – 12:30 PM</span>
+                  <span>Baramati Primary Clinic</span>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <!-- VOLUNTEER HOURS AND RECENT ACTIVITIES -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Volunteer Hours and Impact -->
+          <section id="hours-impact" class="lg:col-span-7 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface">Volunteer Hours &amp; Impact</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Verified vs. pending hours across causes (demonstration chart).</p>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">Sample Metrics</span>
+            </div>
+
+            <!-- Summary Strip -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+              <div class="p-3 rounded-lg bg-light-primary-container/60 border border-light-outline-variant">
+                <span class="font-label text-label-sm text-light-on-primary-container">Verified Hours</span>
+                <p class="font-mono text-title-lg text-light-primary tabular-nums mt-0.5">42 hrs</p>
+              </div>
+              <div class="p-3 rounded-lg bg-light-tertiary-container/70 border border-light-outline-variant">
+                <span class="font-label text-label-sm text-light-on-tertiary-container">Pending Hours</span>
+                <p class="font-mono text-title-lg text-light-tertiary tabular-nums mt-0.5">6 hrs</p>
+              </div>
+              <div class="p-3 rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+                <span class="font-label text-label-sm text-light-on-surface-variant">Communities</span>
+                <p class="font-mono text-title-lg text-light-on-surface tabular-nums mt-0.5">4</p>
+              </div>
+              <div class="p-3 rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+                <span class="font-label text-label-sm text-light-on-surface-variant">Activities</span>
+                <p class="font-mono text-title-lg text-light-on-surface tabular-nums mt-0.5">12</p>
+              </div>
+            </div>
+
+            <!-- Monthly Contribution Chart -->
+            <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <h3 class="font-title text-title-md text-light-on-surface">Monthly Contribution (Jul – Dec 2026)</h3>
+                <div class="flex items-center gap-3 font-label text-label-sm">
+                  <span class="inline-flex items-center gap-1.5 text-light-primary"><span class="w-2.5 h-2.5 rounded-sm bg-light-primary"></span>Verified</span>
+                  <span class="inline-flex items-center gap-1.5 text-light-tertiary"><span class="w-2.5 h-2.5 rounded-sm bg-accent"></span>Pending</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-6 gap-3 items-end h-36 pt-4 border-b border-light-outline-variant">
+                <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                  <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">5h</span>
+                  <div class="w-full max-w-[36px] rounded-t bg-light-primary h-[35%]"></div>
+                  <span class="font-label text-label-sm text-light-on-surface-variant">Jul</span>
+                </div>
+                <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                  <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">8h</span>
+                  <div class="w-full max-w-[36px] rounded-t bg-light-primary h-[55%]"></div>
+                  <span class="font-label text-label-sm text-light-on-surface-variant">Aug</span>
+                </div>
+                <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                  <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">6h</span>
+                  <div class="w-full max-w-[36px] rounded-t bg-light-primary h-[42%]"></div>
+                  <span class="font-label text-label-sm text-light-on-surface-variant">Sep</span>
+                </div>
+                <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                  <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">10h</span>
+                  <div class="w-full max-w-[36px] rounded-t bg-light-primary h-[72%]"></div>
+                  <span class="font-label text-label-sm text-light-on-surface-variant">Oct</span>
+                </div>
+                <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                  <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">9h</span>
+                  <div class="w-full max-w-[36px] rounded-t bg-light-primary h-[64%]"></div>
+                  <span class="font-label text-label-sm text-light-on-surface-variant">Nov</span>
+                </div>
+                <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                  <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">10h</span>
+                  <div class="w-full max-w-[36px] flex flex-col justify-end h-[72%] overflow-hidden rounded-t">
+                    <div class="w-full bg-accent h-[60%]"></div>
+                    <div class="w-full bg-light-primary h-[40%]"></div>
+                  </div>
+                  <span class="font-label text-label-sm text-light-on-surface-variant">Dec</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hours by Cause -->
+            <div class="flex flex-col gap-2.5">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 class="font-title text-title-md text-light-on-surface">Hours by Cause</h3>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Total: 48 hrs (42 verified · 6 pending verification)</span>
+              </div>
+
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between font-body text-body-sm">
+                  <span>Education &amp; Digital Literacy</span>
+                  <span class="font-mono tabular-nums text-light-primary">24 hrs</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-container-low overflow-hidden">
+                  <div class="h-full rounded-full bg-light-primary w-[50%]"></div>
+                </div>
+
+                <div class="flex items-center justify-between font-body text-body-sm mt-1">
+                  <span>Public Health &amp; Outreach</span>
+                  <span class="font-mono tabular-nums text-light-secondary">14 hrs</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-container-low overflow-hidden">
+                  <div class="h-full rounded-full bg-light-secondary w-[29%]"></div>
+                </div>
+
+                <div class="flex items-center justify-between font-body text-body-sm mt-1">
+                  <span>Environment &amp; Sustainability</span>
+                  <span class="font-mono tabular-nums text-light-tertiary">10 hrs</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-container-low overflow-hidden">
+                  <div class="h-full rounded-full bg-accent w-[21%]"></div>
+                </div>
+              </div>
+
+              <p class="font-body text-body-sm text-light-on-surface-variant pt-1">
+                The 48 total hours shown above include 42 verified hours and 6 hours currently pending NGO verification.
+              </p>
+            </div>
+          </section>
+
+          <!-- Recent Activities -->
+          <section id="activities" class="lg:col-span-5 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface">Recent Activities</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Recently completed sessions and hour verification.</p>
+            </div>
+
+            <div class="flex flex-col divide-y divide-light-outline-variant">
+              <article class="py-3 flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="font-title text-title-md text-light-on-surface">Digital Literacy Lab Setup</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Vidya Setu Foundation · 07 Dec 2026</p>
+                </div>
+                <div class="text-right shrink-0">
+                  <span class="block font-mono text-title-md text-light-primary tabular-nums">6 hrs</span>
+                  <span class="inline-flex px-2 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">Pending</span>
+                </div>
+              </article>
+
+              <article class="py-3 flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="font-title text-title-md text-light-on-surface">School Tablet Onboarding</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Vidya Setu Foundation · 14 Nov 2026</p>
+                </div>
+                <div class="text-right shrink-0">
+                  <span class="block font-mono text-title-md text-light-primary tabular-nums">5 hrs</span>
+                  <span class="inline-flex px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Verified</span>
+                </div>
+              </article>
+
+              <article class="py-3 flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="font-title text-title-md text-light-on-surface">Hygiene Kit Distribution</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Arogya Gramin Trust · 26 Oct 2026</p>
+                </div>
+                <div class="text-right shrink-0">
+                  <span class="block font-mono text-title-md text-light-primary tabular-nums">4 hrs</span>
+                  <span class="inline-flex px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Verified</span>
+                </div>
+              </article>
+
+              <article class="py-3 flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="font-title text-title-md text-light-on-surface">Urban Sapling Maintenance</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Harit Kranti Collective · 11 Oct 2026</p>
+                </div>
+                <div class="text-right shrink-0">
+                  <span class="block font-mono text-title-md text-light-primary tabular-nums">5 hrs</span>
+                  <span class="inline-flex px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Verified</span>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <!-- SKILLS AND CERTIFICATES -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Skills and Interests -->
+          <section id="profile-skills" class="lg:col-span-5 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface">Skills &amp; Interests</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Used to match you with relevant NGO roles.</p>
+              </div>
+              <button id="open-profile-modal" type="button" class="px-4 py-2 rounded-full border border-light-outline-variant text-light-primary font-label text-label-md hover:bg-light-secondary-container transition-colors">Edit Profile</button>
+            </div>
+
+            <dl class="flex flex-col gap-3 font-body text-body-sm">
+              <div>
+                <dt class="font-label text-label-sm uppercase text-light-on-surface-variant mb-1.5">Skills</dt>
+                <dd id="profile-skills-display" class="flex flex-wrap gap-1.5">
+                  <span class="px-2.5 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Computer Training</span>
+                  <span class="px-2.5 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Public Speaking</span>
+                  <span class="px-2.5 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Event Logistics</span>
+                </dd>
+              </div>
+
+              <div>
+                <dt class="font-label text-label-sm uppercase text-light-on-surface-variant mb-1.5">Areas of Interest &amp; Preferred Causes</dt>
+                <dd id="profile-causes-display" class="flex flex-wrap gap-1.5">
+                  <span class="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Education &amp; Youth</span>
+                  <span class="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Public Health</span>
+                  <span class="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Environment</span>
+                </dd>
+              </div>
+
+              <div class="pt-2 border-t border-light-outline-variant flex justify-between gap-2">
+                <dt class="text-light-on-surface-variant">Availability</dt>
+                <dd id="profile-availability-display" class="font-bold text-light-on-surface text-right">Weekends (Saturday &amp; Sunday)</dd>
+              </div>
+
+              <div class="pt-2 border-t border-light-outline-variant flex justify-between gap-2">
+                <dt class="text-light-on-surface-variant">Preferred Location</dt>
+                <dd id="profile-location-display" class="font-bold text-light-on-surface text-right">Bengaluru &amp; Remote</dd>
+              </div>
+            </dl>
+          </section>
+
+          <!-- Recognition and Certificates -->
+          <section id="certificates" class="lg:col-span-7 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface">Recognition &amp; Certificates</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Earned credentials and milestones (demonstration content).</p>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">Demo Certificates</span>
+            </div>
+
+            <!-- Milestone Badges: corrected markup -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+
+              <div class="p-3 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-title-lg text-accent shrink-0" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">military_tech</span>
+                <div>
+                  <p class="font-label text-label-md text-light-on-surface">40+ Hours</p>
+                  <p class="font-body text-label-sm text-light-on-surface-variant">Impact Milestone</p>
+                </div>
+              </div>
+
+              <div class="p-3 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-title-lg text-light-primary shrink-0" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">verified</span>
+                <div>
+                  <p class="font-label text-label-md text-light-on-surface">10+ Activities</p>
+                  <p class="font-body text-label-sm text-light-on-surface-variant">Consistent Mentor</p>
+                </div>
+              </div>
+
+              <div class="p-3 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-title-lg text-light-secondary shrink-0" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">eco</span>
+                <div>
+                  <p class="font-label text-label-md text-light-on-surface">3 Causes</p>
+                  <p class="font-body text-label-sm text-light-on-surface-variant">Cross-Impact Badge</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Certificate Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <article class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col justify-between gap-3">
+                <div>
+                  <span class="font-mono text-label-sm text-light-on-surface-variant">CERT-DEMO-2026-014</span>
+                  <h3 class="font-title text-title-md text-light-on-surface mt-1">Digital Literacy Mentor Certificate</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Vidya Setu Foundation · 24 Verified Hours</p>
+                </div>
+                <button type="button" data-cert-title="Digital Literacy Mentor Certificate" class="download-cert-btn inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-on-primary-container transition-colors">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">download</span>
+                  Download Certificate
+                </button>
+              </article>
+
+              <article class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col justify-between gap-3">
+                <div>
+                  <span class="font-mono text-label-sm text-light-on-surface-variant">CERT-DEMO-2026-009</span>
+                  <h3 class="font-title text-title-md text-light-on-surface mt-1">Community Health Outreach Recognition</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Arogya Gramin Trust · 14 Verified Hours</p>
+                </div>
+                <button type="button" data-cert-title="Community Health Outreach Recognition" class="download-cert-btn inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-on-primary-container transition-colors">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">download</span>
+                  Download Certificate
+                </button>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <!-- NOTIFICATIONS AND SETTINGS -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Notifications -->
+          <section id="notifications-section" class="lg:col-span-7 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface">Notifications</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Recent updates on applications, hours, and reminders.</p>
+              </div>
+              <button id="mark-all-read-btn" type="button" class="font-label text-label-md text-light-primary hover:underline underline-offset-4">Mark All as Read</button>
+            </div>
+
+            <div class="flex flex-col divide-y divide-light-outline-variant">
+              <div class="notif-item py-3 flex items-start gap-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-accent mt-1.5 shrink-0 notif-indicator"></span>
+                <div class="flex-1">
+                  <p class="font-body text-body-sm text-light-on-surface"><strong>Application accepted:</strong> Vidya Setu Foundation confirmed your slot for <em>Weekend STEM Mentoring</em> on 19 Dec 2026.</p>
+                  <span class="font-label text-label-sm text-light-on-surface-variant">2 hours ago</span>
+                </div>
+              </div>
+
+              <div class="notif-item py-3 flex items-start gap-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-accent mt-1.5 shrink-0 notif-indicator"></span>
+                <div class="flex-1">
+                  <p class="font-body text-body-sm text-light-on-surface"><strong>Upcoming activity reminder:</strong> Your session at Ramanagara Learning Hub starts at 10:00 AM this Saturday.</p>
+                  <span class="font-label text-label-sm text-light-on-surface-variant">Yesterday</span>
+                </div>
+              </div>
+
+              <div class="notif-item py-3 flex items-start gap-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-light-outline-variant mt-1.5 shrink-0 notif-indicator"></span>
+                <div class="flex-1">
+                  <p class="font-body text-body-sm text-light-on-surface"><strong>Volunteer hours verified:</strong> 5 hours for <em>School Tablet Onboarding</em> have been verified and added to your record.</p>
+                  <span class="font-label text-label-sm text-light-on-surface-variant">3 days ago</span>
+                </div>
+              </div>
+
+              <div class="notif-item py-3 flex items-start gap-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-light-outline-variant mt-1.5 shrink-0 notif-indicator"></span>
+                <div class="flex-1">
+                  <p class="font-body text-body-sm text-light-on-surface"><strong>New opportunity match:</strong> <em>Digital Literacy Teaching</em> matches your Computer Training skill.</p>
+                  <span class="font-label text-label-sm text-light-on-surface-variant">5 days ago</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Settings and Help -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+
+            <section id="settings-section" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-3">
+              <h2 class="font-headline text-headline-sm text-light-on-surface">Account Settings</h2>
+
+              <label class="flex items-center justify-between gap-3 font-body text-body-sm text-light-on-surface cursor-pointer">
+                <span>Email reminders for upcoming shifts</span>
+                <input id="email-reminders-setting" type="checkbox" checked class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+              </label>
+
+              <label class="flex items-center justify-between gap-3 font-body text-body-sm text-light-on-surface cursor-pointer">
+                <span>Receive new opportunity matches</span>
+                <input id="opportunity-matches-setting" type="checkbox" checked class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+              </label>
+            </section>
+
+            <section id="help-support" class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-2">
+              <h2 class="font-headline text-headline-sm text-light-on-surface">Help &amp; Support</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Questions about hour verification, NGO coordination, or certificates? Reach out to our volunteer support desk.</p>
+              <a href="./public-landing.html#how-it-works" class="font-label text-label-md text-light-primary hover:underline underline-offset-4 mt-1">Visit Volunteer Guidelines</a>
+            </section>
+          </div>
+        </div>
+      </main>
+
+      <!-- FOOTER -->
+      <footer class="bg-light-surface-container-low border-t border-light-outline-variant px-gutter-lg md:px-10 py-8 mt-auto">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <span class="font-headline text-headline-sm text-light-primary">NGO Connect</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Connecting Generosity with Accountability · Demonstration Volunteer Portal</span>
+          </div>
+
+          <nav aria-label="Footer Links" class="flex flex-wrap items-center gap-x-6 gap-y-2 font-body text-body-sm text-light-on-surface-variant">
+            <a href="./public-landing.html#how-it-works" class="hover:text-light-primary">About Us</a>
+            <a href="./public-landing.html#contact" class="hover:text-light-primary">Contact</a>
+            <a href="#privacy" class="hover:text-light-primary">Privacy Policy</a>
+            <a href="#terms" class="hover:text-light-primary">Terms &amp; Conditions</a>
+            <a href="#help-support" class="hover:text-light-primary">Help &amp; Support</a>
+          </nav>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- OPPORTUNITY DETAILS MODAL -->
+  <div id="opp-modal" hidden class="fixed inset-0 z-50 bg-light-inverse-surface/60 items-center justify-center p-gutter-lg">
+    <div role="dialog" aria-modal="true" aria-labelledby="opp-modal-title" class="w-full max-w-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg md:p-gutter-xl shadow-lg flex flex-col gap-gutter-md">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="opp-modal-cat" class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Category</span>
+          <h2 id="opp-modal-title" class="font-headline text-headline-md text-light-on-surface mt-2">Opportunity Title</h2>
+          <p id="opp-modal-ngo" class="font-body text-body-sm text-light-primary font-bold">NGO Name</p>
+        </div>
+
+        <button id="close-opp-modal" type="button" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <p id="opp-modal-desc" class="font-body text-body-md text-light-on-surface-variant"></p>
+
+      <div class="p-3 rounded-lg bg-light-surface-container-low border border-light-outline-variant font-body text-body-sm flex flex-col gap-1">
+        <div><strong>Schedule:</strong> <span id="opp-modal-schedule" class="font-mono"></span></div>
+        <div><strong>Required Skills:</strong> <span id="opp-modal-skills"></span></div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button id="cancel-opp-modal" type="button" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-md text-light-on-surface">Close</button>
+        <button id="modal-apply-btn" type="button" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Apply (Simulated)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDIT PROFILE MODAL -->
+  <div id="profile-modal" hidden class="fixed inset-0 z-50 bg-light-inverse-surface/60 items-center justify-center p-gutter-lg">
+    <div role="dialog" aria-modal="true" aria-labelledby="profile-modal-title" class="w-full max-w-lg rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg md:p-gutter-xl shadow-lg flex flex-col gap-gutter-md max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-3">
+        <h2 id="profile-modal-title" class="font-headline text-headline-md text-light-on-surface">Edit Volunteer Profile</h2>
+
+        <button id="close-profile-modal" type="button" aria-label="Close profile editor" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="profile-edit-form" class="flex flex-col gap-3">
+        <div>
+          <label for="input-skills" class="block font-label text-label-md text-light-on-surface mb-1">Skills (comma-separated)</label>
+          <input id="input-skills" type="text" value="Computer Training, Public Speaking, Event Logistics" class="w-full rounded-lg border border-light-outline-variant bg-light-surface font-body text-body-sm focus:border-light-primary focus:ring-light-primary">
+        </div>
+
+        <div>
+          <label for="input-causes" class="block font-label text-label-md text-light-on-surface mb-1">Areas of Interest &amp; Preferred Causes (comma-separated)</label>
+          <input id="input-causes" type="text" value="Education &amp; Youth, Public Health, Environment" class="w-full rounded-lg border border-light-outline-variant bg-light-surface font-body text-body-sm focus:border-light-primary focus:ring-light-primary">
+        </div>
+
+        <div>
+          <label for="input-availability" class="block font-label text-label-md text-light-on-surface mb-1">Availability</label>
+          <input id="input-availability" type="text" value="Weekends (Saturday &amp; Sunday)" class="w-full rounded-lg border border-light-outline-variant bg-light-surface font-body text-body-sm focus:border-light-primary focus:ring-light-primary">
+        </div>
+
+        <div>
+          <label for="input-location" class="block font-label text-label-md text-light-on-surface mb-1">Preferred Location</label>
+          <input id="input-location" type="text" value="Bengaluru &amp; Remote" class="w-full rounded-lg border border-light-outline-variant bg-light-surface font-body text-body-sm focus:border-light-primary focus:ring-light-primary">
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button id="cancel-profile-modal" type="button" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-md text-light-on-surface">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Save Changes (Demo)</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Page JavaScript -->
+  <script src="./assets/js/volunteer-dashboard.js"></script>
+
+</body>
+</html>

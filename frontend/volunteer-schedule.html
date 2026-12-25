@@ -1,0 +1,557 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Volunteer Schedule — NGO Connect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D6A337',
+        'on-accent': '#271900',
+        'success': '#1B4332',
+        'on-success': '#FFFFFF',
+        'light-primary': '#1B4332',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D8E8DF',
+        'light-on-primary-container': '#0E3727',
+        'light-secondary': '#3F665C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E9F0EC',
+        'light-on-secondary-container': '#274E45',
+        'light-tertiary': '#7B5800',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEFD7',
+        'light-on-tertiary-container': '#412D00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F4',
+        'light-on-background': '#1B1C19',
+        'light-surface': '#FBF9F4',
+        'light-surface-dim': '#DBDAD5',
+        'light-surface-bright': '#FBF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EE',
+        'light-surface-container': '#F0EEE9',
+        'light-surface-container-high': '#EAE8E3',
+        'light-surface-container-highest': '#E4E2DD',
+        'light-on-surface': '#1B1C19',
+        'light-surface-variant': '#DDE4DE',
+        'light-on-surface-variant': '#414844',
+        'light-outline': '#717973',
+        'light-outline-variant': '#C1C8C2',
+        'light-inverse-surface': '#30312E',
+        'light-inverse-on-surface': '#F2F1EC',
+        'light-inverse-primary': '#A5D0B9',
+        'dark-primary': '#A5D0B9',
+        'dark-on-primary': '#0E3727',
+        'dark-primary-container': '#1B4332',
+        'dark-on-primary-container': '#86AF99',
+        'dark-secondary': '#A6CFC3',
+        'dark-on-secondary': '#0D372F',
+        'dark-secondary-container': '#274E45',
+        'dark-on-secondary-container': '#95BDB2',
+        'dark-tertiary': '#F5BE50',
+        'dark-on-tertiary': '#412D00',
+        'dark-tertiary-container': '#503800',
+        'dark-on-tertiary-container': '#D19E33',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131411',
+        'dark-on-background': '#E4E2DD',
+        'dark-surface': '#131411',
+        'dark-surface-dim': '#131411',
+        'dark-surface-bright': '#393936',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1B1C19',
+        'dark-surface-container': '#1F201D',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-surface-container-highest': '#343532',
+        'dark-on-surface': '#E4E2DD',
+        'dark-surface-variant': '#414844',
+        'dark-on-surface-variant': '#C1C8C2',
+        'dark-outline': '#8B938D',
+        'dark-outline-variant': '#414844',
+        'dark-inverse-surface': '#E4E2DD',
+        'dark-inverse-on-surface': '#30312E',
+        'dark-inverse-primary': '#3F6653',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=Lato:wght@400;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/common.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-light-inverse-surface/60 lg:hidden"></div>
+
+    <!-- 1. LEFT SIDEBAR NAVIGATION -->
+    <aside id="dashboard-sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-light-surface-container-low border-r border-light-outline-variant flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static lg:min-h-[1024px] transition-transform duration-surface-enter ease-surface-enter shrink-0" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-lg p-gutter-lg">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between gap-2">
+          <a href="../ngo-connect-landing/NGOConnectLanding.html" class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3C7.029 3 3 7.029 3 12C3 16.971 7.029 21 12 21C16.971 21 21 16.971 21 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                <path d="M8.5 12.5C8.5 10.567 10.067 9 12 9C13.933 9 15.5 10.567 15.5 12.5C15.5 14.433 13.933 16 12 16" stroke="#D6A337" stroke-width="2" stroke-linecap="round"></path>
+                <circle cx="17.5" cy="6.5" r="2.25" fill="#D6A337"></circle>
+              </svg>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span class="font-headline text-headline-sm text-light-primary leading-none" data-design-text-token="headline-sm">NGO Connect</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant leading-tight" data-design-text-token="label-sm">Connecting Generosity with Accountability</span>
+            </div>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation sidebar" class="lg:hidden w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center text-light-on-surface shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Sidebar Links (My Schedule highlighted as active) -->
+        <nav aria-label="Volunteer Navigation" class="flex flex-col gap-1">
+          <a href="../ngo-connect-volunteer-dashboard/VolunteerDashboard.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="../ngo-connect-volunteer-profile/VolunteerProfile.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+            <span data-design-text-token="label-lg">My Profile</span>
+          </a>
+          <a href="../ngo-connect-volunteer-opportunities/VolunteerOpportunities.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">explore</span>
+            <span data-design-text-token="label-lg">Explore Opportunities</span>
+          </a>
+          <a href="../ngo-connect-volunteer-applications/VolunteerApplications.html" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">assignment</span>
+            <span data-design-text-token="label-lg">My Applications</span>
+          </a>
+          <a href="#schedule-header" aria-current="page" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg bg-light-primary-container text-light-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg">My Schedule</span>
+          </a>
+          <a href="../ngo-connect-volunteer-dashboard/VolunteerDashboard.html#hours-impact" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
+            <span data-design-text-token="label-lg">My Hours &amp; Certificates</span>
+          </a>
+          <a href="../ngo-connect-volunteer-dashboard/VolunteerDashboard.html#notifications-section" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat_bubble_outline</span>
+            <span data-design-text-token="label-lg">Messages</span>
+          </a>
+          <a href="../ngo-connect-volunteer-profile/VolunteerProfile.html#privacy-settings" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Logout -->
+      <div class="p-gutter-lg border-t border-light-outline-variant">
+        <a href="../ngo-connect-login/NGOConnectLogin.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-error hover:bg-light-error-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP HEADER -->
+      <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant h-20 px-gutter-lg md:px-10 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-3 flex-1 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation sidebar" class="lg:hidden w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-on-surface shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+
+          <button id="collapse-sidebar-btn" type="button" aria-label="Toggle sidebar" class="hidden lg:inline-flex w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant items-center justify-center text-light-on-surface hover:bg-light-secondary-container transition-colors shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_right</span>
+          </button>
+
+          <nav aria-label="Breadcrumb" class="hidden sm:flex items-center gap-1.5 font-label text-label-md text-light-on-surface-variant">
+            <a href="../ngo-connect-volunteer-dashboard/VolunteerDashboard.html" class="hover:text-light-primary">Volunteer Dashboard</a>
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">chevron_right</span>
+            <span class="text-light-primary" aria-current="page">My Volunteer Schedule</span>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0 relative">
+          <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">info</span>
+            Demo Data
+          </span>
+
+          <!-- Notifications Button -->
+          <a href="../ngo-connect-volunteer-dashboard/VolunteerDashboard.html#notifications-section" aria-label="View notifications" class="relative w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:bg-light-secondary-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-accent"></span>
+          </a>
+
+          <!-- Account Menu Button -->
+          <button id="account-menu-btn" type="button" aria-expanded="false" class="flex items-center gap-2.5 pl-1.5 pr-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary transition-colors duration-state-change ease-state-change">
+            <div data-flask-field="user.initials" class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary font-label text-label-md flex items-center justify-center shrink-0">VA</div>
+            <div class="hidden sm:flex flex-col text-left">
+              <span data-flask-field="user.full_name" class="font-label text-label-md text-light-on-surface leading-tight" data-design-text-token="label-md">Volunteer Account</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant leading-tight">Sample Volunteer Profile</span>
+            </div>
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+          </button>
+
+          <!-- Account Dropdown -->
+          <div id="account-dropdown" hidden class="absolute right-0 top-14 w-56 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-md p-2 z-40">
+            <div class="px-3 py-2 border-b border-light-outline-variant mb-1">
+              <p data-flask-field="user.full_name" class="font-label text-label-md text-light-on-surface">Volunteer Account</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Sample Volunteer Portal</p>
+            </div>
+            <a href="../ngo-connect-volunteer-dashboard/VolunteerDashboard.html" class="flex items-center gap-2 px-3 py-2 rounded-lg font-body text-body-sm text-light-on-surface hover:bg-light-surface-container">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+              Overview
+            </a>
+            <a href="../ngo-connect-volunteer-profile/VolunteerProfile.html" class="flex items-center gap-2 px-3 py-2 rounded-lg font-body text-body-sm text-light-on-surface hover:bg-light-surface-container">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+              My Profile
+            </a>
+            <div class="border-t border-light-outline-variant mt-1 pt-1">
+              <a href="../ngo-connect-login/NGOConnectLogin.html" class="flex items-center gap-2 px-3 py-2 rounded-lg font-body text-body-sm text-light-error hover:bg-light-error-container">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+                Logout
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Prototype Toast -->
+      <div id="proto-toast" hidden role="status" aria-live="polite" class="mx-gutter-lg md:mx-10 mt-4 p-3.5 rounded-xl bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">check_circle</span>
+          <span id="proto-toast-msg" class="font-body text-body-sm"></span>
+        </div>
+        <button id="close-proto-toast" type="button" aria-label="Dismiss notice" class="text-light-on-secondary-container hover:opacity-75">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- MAIN CONTENT -->
+      <main class="flex-1 p-gutter-lg md:p-10 flex flex-col gap-gutter-xl max-w-7xl w-full mx-auto">
+
+        <!-- 2. PAGE HEADER & 3. SCHEDULE OVERVIEW CARDS -->
+        <section id="schedule-header" class="rounded-xl bg-light-primary text-light-on-primary p-gutter-lg md:p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-1.5">
+              <div class="flex flex-wrap items-center gap-2 text-accent font-label text-label-sm" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-label-md" aria-hidden="true">event_available</span>
+                <span id="header-current-date" data-flask-field="schedule.current_date">Thursday, 17 December 2026</span>
+                <span>·</span>
+                <span>Demo Data</span>
+              </div>
+              <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-primary" data-design-text-token="headline-lg">My Volunteer Schedule</h1>
+              <p class="font-body text-body-md text-light-primary-container max-w-2xl text-pretty" data-design-text-token="body-md">Stay organised and keep track of your volunteering commitments.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+              <div class="px-3.5 py-2 rounded-lg bg-light-on-primary/10 border border-light-on-primary/20 text-left">
+                <span class="font-label text-label-sm text-light-primary-container block">Next Commitment</span>
+                <span id="header-next-summary" class="font-body text-body-sm font-bold text-light-on-primary">19 Dec · Digital Literacy Workshop</span>
+              </div>
+              <button id="download-schedule-btn" type="button" class="px-4 py-2.5 rounded-full bg-accent text-on-accent font-label text-label-md inline-flex items-center gap-1.5 hover:opacity-95 transition-opacity">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                <span>Download Schedule</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 3. Schedule Overview Cards -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+            <div class="p-gutter-md rounded-lg bg-light-on-primary/10 border border-light-on-primary/20">
+              <span class="font-label text-label-sm text-light-primary-container">Upcoming Activities</span>
+              <p id="stat-upcoming" data-flask-field="stats.upcoming_activities" class="font-mono text-headline-md text-accent tabular-nums mt-1">3</p>
+            </div>
+            <div class="p-gutter-md rounded-lg bg-light-on-primary/10 border border-light-on-primary/20">
+              <span class="font-label text-label-sm text-light-primary-container">Completed Activities</span>
+              <p id="stat-completed" data-flask-field="stats.completed_activities" class="font-mono text-headline-md text-light-on-primary tabular-nums mt-1">2</p>
+            </div>
+            <div class="p-gutter-md rounded-lg bg-light-on-primary/10 border border-light-on-primary/20">
+              <span class="font-label text-label-sm text-light-primary-container">Total Volunteer Hours</span>
+              <p id="stat-total-hours" data-flask-field="stats.total_hours" class="font-mono text-headline-md text-light-on-primary tabular-nums mt-1">7.5 hrs</p>
+            </div>
+            <div class="p-gutter-md rounded-lg bg-light-on-primary/10 border border-light-on-primary/20">
+              <span class="font-label text-label-sm text-light-primary-container">This Month&#39;s Hours</span>
+              <p id="stat-month-hours" data-flask-field="stats.month_hours" class="font-mono text-headline-md text-accent tabular-nums mt-1">3.5 hrs</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. INTERACTIVE CALENDAR SECTION -->
+        <section aria-label="Volunteer Schedule Calendar" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-light-outline-variant">
+            <div class="flex items-center gap-2.5">
+              <button id="cal-prev-btn" type="button" aria-label="Previous period" class="w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface-container-low flex items-center justify-center text-light-on-surface hover:bg-light-secondary-container transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+              </button>
+              <h2 id="cal-period-label" class="font-headline text-headline-sm text-light-on-surface min-w-44 text-center">December 2026</h2>
+              <button id="cal-next-btn" type="button" aria-label="Next period" class="w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface-container-low flex items-center justify-center text-light-on-surface hover:bg-light-secondary-container transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+              </button>
+              <button id="cal-today-btn" type="button" class="px-3 py-1.5 rounded-full border border-light-outline-variant font-label text-label-sm text-light-primary hover:bg-light-secondary-container transition-colors">Today</button>
+            </div>
+
+            <!-- View Switcher & Legend -->
+            <div class="flex flex-wrap items-center justify-between md:justify-end gap-3">
+              <div class="inline-flex items-center rounded-full bg-light-surface-container-low p-1 border border-light-outline-variant" role="tablist" aria-label="Calendar view">
+                <button type="button" data-cal-view="month" class="cal-view-btn px-3.5 py-1 rounded-full font-label text-label-sm bg-light-primary text-light-on-primary">Month</button>
+                <button type="button" data-cal-view="week" class="cal-view-btn px-3.5 py-1 rounded-full font-label text-label-sm text-light-on-surface-variant hover:text-light-primary">Week</button>
+                <button type="button" data-cal-view="list" class="cal-view-btn px-3.5 py-1 rounded-full font-label text-label-sm text-light-on-surface-variant hover:text-light-primary">List</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Legend -->
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-label-sm font-label text-light-on-surface-variant">
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-accent"></span> Upcoming (Scheduled)</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-light-primary"></span> Completed (Attended)</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-light-error"></span> Cancelled / Absent</span>
+          </div>
+
+          <!-- Month Grid View -->
+          <div id="cal-month-view" class="flex flex-col gap-2">
+            <div class="grid grid-cols-7 gap-1.5 text-center font-label text-label-sm text-light-on-surface-variant pb-1">
+              <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+            </div>
+            <div id="cal-month-grid" class="grid grid-cols-7 gap-1.5"></div>
+          </div>
+
+          <!-- Week View -->
+          <div id="cal-week-view" hidden class="grid grid-cols-1 sm:grid-cols-7 gap-2.5"></div>
+
+          <!-- List View -->
+          <div id="cal-list-view" hidden class="flex flex-col gap-2.5"></div>
+        </section>
+
+        <!-- SEARCH & STATUS FILTERS -->
+        <section aria-label="Filter Scheduled Activities" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex flex-col md:flex-row gap-3">
+            <div class="relative flex-1">
+              <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+              <input id="sched-search" type="search" placeholder="Search by activity title, NGO name, or location..." aria-label="Search activities" class="w-full pl-10 pr-4 py-2.5 rounded-lg border-light-outline-variant bg-light-surface text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="filter-status" aria-label="Filter by attendance status" class="rounded-lg border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                <option value="all">All Statuses</option>
+                <option value="Scheduled">Scheduled</option>
+                <option value="Attended">Attended</option>
+                <option value="Cancelled">Cancelled</option>
+                <option value="Absent">Absent</option>
+              </select>
+              <button id="clear-filters-btn" type="button" class="px-4 py-2 rounded-lg border border-light-outline-variant bg-light-surface-container-low font-label text-label-md text-light-on-surface hover:bg-light-secondary-container transition-colors">Reset</button>
+              <button id="toggle-empty-demo-btn" type="button" class="px-3 py-2 font-label text-label-sm text-light-primary hover:underline">Preview Empty State</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. UPCOMING ACTIVITIES -->
+        <section id="upcoming-section" aria-label="Upcoming Activities" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-headline text-headline-sm text-light-on-surface">Upcoming Activities</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Reminders are sent 24 hours and 2 hours before each scheduled shift.</p>
+            </div>
+            <span id="upcoming-count" class="font-label text-label-sm text-light-on-surface-variant">3 upcoming</span>
+          </div>
+          <div id="upcoming-grid" data-flask-field="schedule.upcoming_list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch"></div>
+        </section>
+
+        <!-- PAST / COMPLETED ACTIVITIES -->
+        <section id="past-section" aria-label="Completed and Past Activities" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-headline text-headline-sm text-light-on-surface">Completed &amp; Past Activities</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Attendance status is verified and recorded by authorised NGO coordinators.</p>
+            </div>
+            <span id="past-count" class="font-label text-label-sm text-light-on-surface-variant">3 past</span>
+          </div>
+          <div id="past-grid" data-flask-field="schedule.past_list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch"></div>
+        </section>
+
+        <!-- 8. EMPTY STATE -->
+        <section id="schedule-empty" hidden class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl text-center flex flex-col items-center gap-3">
+          <div class="w-12 h-12 rounded-full bg-light-secondary-container text-light-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">event_busy</span>
+          </div>
+          <h2 id="empty-title" class="font-headline text-headline-sm text-light-on-surface">No scheduled activities yet</h2>
+          <p id="empty-desc" class="font-body text-body-md text-light-on-surface-variant max-w-md text-pretty">Once an NGO accepts your volunteer application, your upcoming shifts and reminders will appear on your schedule.</p>
+          <div class="flex flex-wrap items-center justify-center gap-2.5 mt-1">
+            <a href="../ngo-connect-volunteer-opportunities/VolunteerOpportunities.html" class="px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md inline-flex items-center gap-1.5 hover:opacity-95 transition-opacity">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">explore</span>
+              <span>Explore Opportunities</span>
+            </a>
+            <button id="empty-reset-btn" type="button" class="px-5 py-2.5 rounded-full border border-light-outline-variant bg-light-surface-container-low font-label text-label-md text-light-on-surface hover:bg-light-secondary-container transition-colors">Reset Filters</button>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- FOOTER -->
+      <footer class="border-t border-light-outline-variant bg-light-surface-container-low px-gutter-lg md:px-10 py-gutter-lg mt-auto">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <span class="font-headline text-headline-sm text-light-primary" data-design-text-token="headline-sm">NGO Connect</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Connecting Generosity with Accountability · Sample Volunteer Schedule (Demo Data)</span>
+          </div>
+          <nav aria-label="Footer Links" class="flex flex-wrap items-center gap-x-6 gap-y-2 font-body text-body-sm text-light-on-surface-variant">
+            <a href="../ngo-connect-landing/NGOConnectLanding.html#how-it-works" class="hover:text-light-primary">About Us</a>
+            <a href="../ngo-connect-volunteer-dashboard/VolunteerDashboard.html#help-support" class="hover:text-light-primary">Help &amp; Support</a>
+            <a href="#privacy" class="hover:text-light-primary">Privacy Policy</a>
+            <a href="#terms" class="hover:text-light-primary">Terms of Service</a>
+          </nav>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- 6. ACTIVITY DETAILS MODAL -->
+  <div id="details-modal" hidden class="fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-gutter-md md:p-gutter-lg">
+    <div role="dialog" aria-modal="true" aria-labelledby="dm-title" class="w-full max-w-2xl rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg md:p-gutter-xl shadow-lg flex flex-col gap-gutter-md max-h-[921px] overflow-y-auto" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-start justify-between gap-3 border-b border-light-outline-variant pb-3">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="dm-ngo" class="font-label text-label-md text-light-primary"></span>
+            <span id="dm-status-badge" class="px-2.5 py-0.5 rounded-full font-label text-label-sm"></span>
+            <span id="dm-soon-badge" hidden class="px-2.5 py-0.5 rounded-full bg-accent text-on-accent font-label text-label-sm">Happening Soon</span>
+          </div>
+          <h2 id="dm-title" class="font-headline text-headline-sm text-light-on-surface mt-0.5"></h2>
+        </div>
+        <button id="close-details-modal" type="button" aria-label="Close activity details" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center text-light-on-surface shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-3 rounded-lg bg-light-surface-container-low text-body-sm">
+        <div>
+          <span class="font-label text-label-sm text-light-on-surface-variant block">Date &amp; Time</span>
+          <span id="dm-datetime" class="font-body text-light-on-surface font-bold"></span>
+        </div>
+        <div>
+          <span class="font-label text-label-sm text-light-on-surface-variant block">Venue &amp; Location</span>
+          <span id="dm-venue" class="font-body text-light-on-surface font-bold"></span>
+        </div>
+        <div>
+          <span class="font-label text-label-sm text-light-on-surface-variant block">Volunteer Role</span>
+          <span id="dm-role" class="font-body text-light-on-surface font-bold"></span>
+        </div>
+        <div>
+          <span class="font-label text-label-sm text-light-on-surface-variant block">Reminder</span>
+          <span id="dm-reminder" class="font-body text-light-on-surface font-bold"></span>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <div>
+          <h3 class="font-label text-label-md text-light-on-surface mb-1">Opportunity Description</h3>
+          <p id="dm-desc" class="font-body text-body-md text-light-on-surface-variant text-pretty"></p>
+        </div>
+
+        <div>
+          <h3 class="font-label text-label-md text-light-on-surface mb-1.5">Required Skills</h3>
+          <div id="dm-skills" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div>
+          <h3 class="font-label text-label-md text-light-on-surface mb-1">Assigned Responsibilities</h3>
+          <ul id="dm-responsibilities" class="list-disc pl-5 font-body text-body-sm text-light-on-surface-variant flex flex-col gap-1"></ul>
+        </div>
+
+        <div class="p-3 rounded-lg bg-light-secondary-container/60 text-body-sm text-light-on-secondary-container flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="font-label text-label-sm block">Coordinator Contact (Illustrative)</span>
+            <span id="dm-contact" class="font-body text-body-sm"></span>
+          </div>
+          <span class="font-label text-label-sm text-light-on-surface-variant">Attendance is confirmed by NGO staff</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-end gap-2.5 pt-3 border-t border-light-outline-variant">
+        <button id="dm-close-btn" type="button" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-container">Close</button>
+        <button id="dm-contact-btn" type="button" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95">Contact NGO</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./assets/js/volunteer-schedule.js"></script>
+
+
+</body></html>

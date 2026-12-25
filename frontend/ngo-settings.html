@@ -1,0 +1,807 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organisation Settings &amp; Governance — NGO Connect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D6A337',
+        'on-accent': '#271900',
+        'success': '#1B4332',
+        'on-success': '#FFFFFF',
+        'light-primary': '#1B4332',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D8E8DF',
+        'light-on-primary-container': '#0E3727',
+        'light-secondary': '#3F665C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E9F0EC',
+        'light-on-secondary-container': '#274E45',
+        'light-tertiary': '#7B5800',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEFD7',
+        'light-on-tertiary-container': '#412D00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F4',
+        'light-on-background': '#1B1C19',
+        'light-surface': '#FBF9F4',
+        'light-surface-dim': '#DBDAD5',
+        'light-surface-bright': '#FBF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EE',
+        'light-surface-container': '#F0EEE9',
+        'light-surface-container-high': '#EAE8E3',
+        'light-surface-container-highest': '#E4E2DD',
+        'light-on-surface': '#1B1C19',
+        'light-surface-variant': '#DDE4DE',
+        'light-on-surface-variant': '#414844',
+        'light-outline': '#717973',
+        'light-outline-variant': '#C1C8C2',
+        'light-inverse-surface': '#30312E',
+        'light-inverse-on-surface': '#F2F1EC',
+        'light-inverse-primary': '#A5D0B9',
+        'dark-primary': '#A5D0B9',
+        'dark-on-primary': '#0E3727',
+        'dark-primary-container': '#1B4332',
+        'dark-on-primary-container': '#86AF99',
+        'dark-secondary': '#A6CFC3',
+        'dark-on-secondary': '#0D372F',
+        'dark-secondary-container': '#274E45',
+        'dark-on-secondary-container': '#95BDB2',
+        'dark-tertiary': '#F5BE50',
+        'dark-on-tertiary': '#412D00',
+        'dark-tertiary-container': '#503800',
+        'dark-on-tertiary-container': '#D19E33',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131411',
+        'dark-on-background': '#E4E2DD',
+        'dark-surface': '#131411',
+        'dark-surface-dim': '#131411',
+        'dark-surface-bright': '#393936',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1B1C19',
+        'dark-surface-container': '#1F201D',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-surface-container-highest': '#343532',
+        'dark-on-surface': '#E4E2DD',
+        'dark-surface-variant': '#414844',
+        'dark-on-surface-variant': '#C1C8C2',
+        'dark-outline': '#8B938D',
+        'dark-outline-variant': '#414844',
+        'dark-inverse-surface': '#E4E2DD',
+        'dark-inverse-on-surface': '#30312E',
+        'dark-inverse-primary': '#3F6653',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=Lato:wght@400;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/common.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-light-inverse-surface/60 lg:hidden"></div>
+
+    <!-- NGO ADMIN LEFT SIDEBAR -->
+    <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-light-surface-container-low border-r border-light-outline-variant flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static lg:min-h-[1024px] transition-transform duration-surface-enter ease-surface-enter shrink-0" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-md p-gutter-lg">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between gap-2">
+          <a href="../ngo-connect-landing/NGOConnectLanding.html" class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3C7.029 3 3 7.029 3 12C3 16.971 7.029 21 12 21C16.971 21 21 16.971 21 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                <path d="M8.5 12.5C8.5 10.567 10.067 9 12 9C13.933 9 15.5 10.567 15.5 12.5C15.5 14.433 13.933 16 12 16" stroke="#D6A337" stroke-width="2" stroke-linecap="round"></path>
+                <circle cx="17.5" cy="6.5" r="2.25" fill="#D6A337"></circle>
+              </svg>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span class="font-headline text-headline-sm text-light-primary leading-none" data-design-text-token="headline-sm">NGO Connect</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant leading-tight" data-design-text-token="label-sm">NGO Admin Portal</span>
+            </div>
+          </a>
+          <button id="close-sidebar-btn" type="button" aria-label="Close navigation sidebar" class="lg:hidden w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center text-light-on-surface shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Primary Admin Navigation (Settings active) -->
+        <nav aria-label="NGO Admin Navigation" class="flex flex-col gap-1">
+          <a href="../ngo-connect-admin-dashboard/NGOAdminDashboard.html" class="admin-nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span>Dashboard Overview</span>
+          </a>
+          <a href="../ngo-connect-profile/NGOProfile.html" class="admin-nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">apartment</span>
+            <span>Organisation Profile</span>
+          </a>
+          <a href="../ngo-connect-admin-projects/NGOAdminProjects.html" class="admin-nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">folder_open</span>
+            <span>Projects</span>
+          </a>
+          <a href="../ngo-connect-admin-dashboard/NGOAdminDashboard.html#finance-section" class="admin-nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance_wallet</span>
+            <span>Donations &amp; Finance</span>
+          </a>
+          <a href="../ngo-connect-admin-dashboard/NGOAdminDashboard.html#finance-section" class="admin-nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+            <span>Expenses</span>
+          </a>
+          <a href="../ngo-connect-admin-dashboard/NGOAdminDashboard.html#volunteer-team-section" class="admin-nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">volunteer_activism</span>
+            <span>Volunteers</span>
+          </a>
+          <a href="../ngo-connect-admin-team/NGOAdminTeam.html" class="admin-nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span>
+            <span>Members &amp; Team</span>
+          </a>
+          <a href="../ngo-connect-admin-dashboard/NGOAdminDashboard.html#resource-exchange-section" class="admin-nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">swap_horiz</span>
+            <span>Resource Exchange</span>
+          </a>
+          <a href="../ngo-connect-admin-dashboard/NGOAdminDashboard.html#needs-attention-section" class="admin-nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat_bubble_outline</span>
+            <span>Messages</span>
+          </a>
+          <a href="../ngo-connect-admin-dashboard/NGOAdminDashboard.html#finance-section" class="admin-nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">assessment</span>
+            <span>Reports &amp; Transparency</span>
+          </a>
+          <a href="#settings-header" aria-current="page" class="admin-nav-link flex items-center gap-3 px-3 py-2 rounded-lg bg-light-primary-container text-light-on-primary-container font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+            <span>Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Help, Admin Profile & Logout -->
+      <div class="p-gutter-lg border-t border-light-outline-variant flex flex-col gap-2.5">
+        <a href="#footer-support" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-label text-label-md transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">help_outline</span>
+          <span>Help &amp; Support</span>
+        </a>
+
+        <div class="flex items-center gap-2.5 p-2 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+          <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-label text-label-md flex items-center justify-center shrink-0">AD</div>
+          <div class="min-w-0 flex-1">
+            <p class="font-label text-label-md text-light-on-surface truncate">Ananya Deshmukh</p>
+            <p class="font-body text-label-sm text-light-on-surface-variant truncate">NGO Leader · Demo</p>
+          </div>
+        </div>
+
+        <a href="../ngo-connect-login/NGOConnectLogin.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-light-error hover:bg-light-error-container font-label text-label-md transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP HEADER -->
+      <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant px-gutter-lg md:px-10 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation sidebar" class="lg:hidden w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-on-surface shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+
+          <button id="collapse-sidebar-btn" type="button" aria-label="Toggle sidebar" class="hidden lg:inline-flex w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant items-center justify-center text-light-on-surface hover:bg-light-secondary-container transition-colors shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_right</span>
+          </button>
+
+          <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 font-label text-label-md text-light-on-surface-variant">
+            <a href="../ngo-connect-admin-dashboard/NGOAdminDashboard.html" class="hover:text-light-primary">Dashboard</a>
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">chevron_right</span>
+            <a href="../ngo-connect-profile/NGOProfile.html" class="hover:text-light-primary">Organisation</a>
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">chevron_right</span>
+            <span class="text-light-primary" aria-current="page">Settings</span>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-2.5 shrink-0 relative">
+          <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">info</span>
+            Demo Data
+          </span>
+
+          <!-- Notification Dropdown -->
+          <div class="relative">
+            <button id="notif-menu-btn" type="button" aria-label="Open governance notifications" aria-expanded="false" class="relative w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:bg-light-secondary-container transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+              <span class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-accent"></span>
+            </button>
+
+            <div id="notif-dropdown" hidden class="absolute right-0 top-12 w-80 max-w-[calc(100vw-2rem)] rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-lg p-3 z-40 flex flex-col gap-2">
+              <div class="flex items-center justify-between pb-2 border-b border-light-outline-variant">
+                <span class="font-label text-label-md text-light-on-surface">Governance Alerts (Demo)</span>
+                <span class="px-2 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">2 Items</span>
+              </div>
+              <div class="flex flex-col divide-y divide-light-outline-variant text-left">
+                <div class="py-2 first:pt-0">
+                  <p class="font-label text-label-sm text-light-on-surface">Beneficiary Protection Policy needs annual sign-off</p>
+                  <p class="font-body text-label-sm text-light-on-surface-variant">Action Required (Sample) · Governance</p>
+                </div>
+                <div class="py-2 last:pb-0">
+                  <p class="font-label text-label-sm text-light-on-surface">80G renewal document pending review</p>
+                  <p class="font-body text-label-sm text-light-on-surface-variant">Submitted 14 Dec 2026 (Demo)</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Account Menu Button -->
+          <div class="relative">
+            <button id="account-menu-btn" type="button" aria-expanded="false" class="flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary transition-colors">
+              <div class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary font-label text-label-md flex items-center justify-center shrink-0">AD</div>
+              <div class="hidden sm:flex flex-col text-left">
+                <span class="font-label text-label-md text-light-on-surface leading-tight">Ananya Deshmukh</span>
+                <span class="font-body text-label-sm text-light-on-surface-variant leading-tight">NGO Leader</span>
+              </div>
+              <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+
+            <div id="account-dropdown" hidden class="absolute right-0 top-12 w-56 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-lg p-2 z-40">
+              <div class="px-3 py-2 border-b border-light-outline-variant mb-1">
+                <p class="font-label text-label-md text-light-on-surface">Ananya Deshmukh</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Vidya Setu Foundation (Sample)</p>
+              </div>
+              <a href="../ngo-connect-admin-dashboard/NGOAdminDashboard.html" class="flex items-center gap-2 px-3 py-2 rounded-lg font-body text-body-sm text-light-on-surface hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+                Dashboard Overview
+              </a>
+              <a href="../ngo-connect-admin-team/NGOAdminTeam.html" class="flex items-center gap-2 px-3 py-2 rounded-lg font-body text-body-sm text-light-on-surface hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span>
+                Team &amp; Members
+              </a>
+              <div class="border-t border-light-outline-variant mt-1 pt-1">
+                <a href="../ngo-connect-login/NGOConnectLogin.html" class="flex items-center gap-2 px-3 py-2 rounded-lg font-body text-body-sm text-light-error hover:bg-light-error-container">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+                  Logout
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Feedback Banner / Toast -->
+      <div id="status-banner" hidden role="status" aria-live="polite" class="mx-gutter-lg md:mx-10 mt-4 p-3.5 rounded-xl bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="status-banner-icon" class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">check_circle</span>
+          <span id="status-banner-msg" class="font-body text-body-sm"></span>
+        </div>
+        <button id="close-status-banner" type="button" aria-label="Dismiss status message" class="text-light-on-secondary-container hover:opacity-75 shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- MAIN CONTENT -->
+      <main class="flex-1 p-gutter-lg md:p-10 flex flex-col gap-gutter-xl max-w-7xl w-full mx-auto">
+
+        <!-- 1. PAGE HEADER -->
+        <section id="settings-header" class="rounded-xl bg-light-primary text-light-on-primary p-gutter-lg md:p-gutter-xl shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1.5">
+            <div class="flex flex-wrap items-center gap-2 font-label text-label-sm">
+              <span id="header-org-name" class="text-accent">Vidya Setu Foundation</span>
+              <span class="text-light-primary-container">·</span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-label-md" aria-hidden="true">verified</span>
+                Sample Status: Verified (Demo)
+              </span>
+              <span class="px-2 py-0.5 rounded-full bg-accent text-on-accent font-label text-label-sm">Demo Data</span>
+            </div>
+            <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-primary text-balance" data-design-text-token="headline-lg">Organisation Settings</h1>
+            <p class="font-body text-body-md text-light-primary-container max-w-2xl text-pretty" data-design-text-token="body-md">Manage your organisation&#39;s identity, governance, and platform preferences.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 self-start lg:self-auto shrink-0">
+            <a href="#legal-registration" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-surface-container-lowest/10 border border-light-primary-container/30 text-light-on-primary font-label text-label-md hover:bg-light-surface-container-lowest/20 transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">gavel</span>
+              <span>Registration</span>
+            </a>
+            <a href="#security-history" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-accent text-on-accent font-label text-label-md hover:opacity-95 transition-opacity">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+              <span>Change History</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- 2. ORGANISATION PROFILE -->
+        <section id="organisation-profile" aria-labelledby="org-profile-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-light-outline-variant">
+            <div>
+              <h2 id="org-profile-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Organisation Profile</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Official identity, mission, and public contact information for your registered organisation.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button id="edit-profile-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95 transition-opacity">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                <span>Edit Profile</span>
+              </button>
+              <button id="cancel-profile-btn" type="button" hidden class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-container transition-colors">Cancel</button>
+              <button id="save-profile-btn" type="submit" form="org-profile-form" hidden class="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95 transition-opacity">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span>
+                <span>Save Changes</span>
+              </button>
+            </div>
+          </div>
+
+          <form id="org-profile-form" novalidate class="flex flex-col gap-gutter-md">
+            <!-- Logo Row -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-light-surface-container-low border border-light-outline-variant">
+              <div class="flex items-center gap-4">
+                <div id="org-logo-preview" class="w-16 h-16 rounded-xl bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 3C7.029 3 3 7.029 3 12C3 16.971 7.029 21 12 21C16.971 21 21 16.971 21 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                    <path d="M8.5 12.5C8.5 10.567 10.067 9 12 9C13.933 9 15.5 10.567 15.5 12.5C15.5 14.433 13.933 16 12 16" stroke="#D6A337" stroke-width="2" stroke-linecap="round"></path>
+                    <circle cx="17.5" cy="6.5" r="2.25" fill="#D6A337"></circle>
+                  </svg>
+                </div>
+                <div>
+                  <p class="font-label text-label-md text-light-on-surface">Organisation Logo</p>
+                  <p id="org-logo-filename" class="font-body text-body-sm text-light-on-surface-variant">vidya-setu-emblem.svg (Sample Asset)</p>
+                </div>
+              </div>
+              <button id="upload-logo-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-on-surface hover:bg-light-surface-container transition-colors self-start sm:self-auto">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload</span>
+                <span>Update Logo</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-1">
+                <label for="org-official-name" class="font-label text-label-md text-light-on-surface">Official Organisation Name <span class="text-light-error">*</span></label>
+                <input id="org-official-name" type="text" required disabled value="Vidya Setu Foundation Trust" class="profile-field w-full rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm text-light-on-surface disabled:opacity-90 focus:border-light-primary focus:ring-light-primary">
+                <p id="err-org-official-name" hidden class="font-body text-label-sm text-light-error"></p>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <label for="org-display-name" class="font-label text-label-md text-light-on-surface">Public Display Name <span class="text-light-error">*</span></label>
+                <input id="org-display-name" type="text" required disabled value="Vidya Setu Foundation" class="profile-field w-full rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm text-light-on-surface disabled:opacity-90 focus:border-light-primary focus:ring-light-primary">
+                <p id="err-org-display-name" hidden class="font-body text-label-sm text-light-error"></p>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <label for="org-short-desc" class="font-label text-label-md text-light-on-surface">Short Description <span class="text-light-error">*</span></label>
+              <textarea id="org-short-desc" rows="2" required disabled class="profile-field w-full rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm text-light-on-surface disabled:opacity-90 focus:border-light-primary focus:ring-light-primary">Community-led non-profit expanding digital literacy, rural school infrastructure, and youth mentorship across Maharashtra.</textarea>
+              <p id="err-org-short-desc" hidden class="font-body text-label-sm text-light-error"></p>
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <label for="org-mission" class="font-label text-label-md text-light-on-surface">Mission &amp; Vision</label>
+              <textarea id="org-mission" rows="3" disabled class="profile-field w-full rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm text-light-on-surface disabled:opacity-90 focus:border-light-primary focus:ring-light-primary">Mission: Equip under-resourced rural and peri-urban schools with verified learning technology, educator training, and transparent community stewardship. Vision: Every young learner has equitable access to foundational education and mentorship.</textarea>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+              <div class="flex flex-col gap-1">
+                <label for="org-year" class="font-label text-label-md text-light-on-surface">Established Year</label>
+                <input id="org-year" type="number" min="1900" max="2026" disabled value="2014" class="profile-field w-full rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm text-light-on-surface font-mono tabular-nums disabled:opacity-90 focus:border-light-primary focus:ring-light-primary">
+              </div>
+
+              <div class="flex flex-col gap-1 sm:col-span-1 lg:col-span-1">
+                <label for="org-category" class="font-label text-label-md text-light-on-surface">Organisation Category</label>
+                <select id="org-category" disabled class="profile-field w-full rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm text-light-on-surface disabled:opacity-90 focus:border-light-primary focus:ring-light-primary">
+                  <option value="Education &amp; Community Development" selected>Education &amp; Community Development</option>
+                  <option value="Healthcare &amp; Rural Wellness">Healthcare &amp; Rural Wellness</option>
+                  <option value="Environment &amp; Clean Water">Environment &amp; Clean Water</option>
+                  <option value="Women &amp; Youth Empowerment">Women &amp; Youth Empowerment</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-1 sm:col-span-2">
+                <label for="org-areas" class="font-label text-label-md text-light-on-surface">Primary Working Areas</label>
+                <input id="org-areas" type="text" disabled value="Digital Literacy, Rural School Infrastructure, Youth Mentorship" class="profile-field w-full rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm text-light-on-surface disabled:opacity-90 focus:border-light-primary focus:ring-light-primary">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+              <div class="flex flex-col gap-1">
+                <label for="org-website" class="font-label text-label-md text-light-on-surface">Official Website</label>
+                <input id="org-website" type="url" disabled value="https://vidyasetu-sample.org" class="profile-field w-full rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm text-light-on-surface disabled:opacity-90 focus:border-light-primary focus:ring-light-primary">
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <label for="org-email" class="font-label text-label-md text-light-on-surface">Contact Email <span class="text-light-error">*</span></label>
+                <input id="org-email" type="email" required disabled value="governance@vidyasetu-sample.org" class="profile-field w-full rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm text-light-on-surface disabled:opacity-90 focus:border-light-primary focus:ring-light-primary">
+                <p id="err-org-email" hidden class="font-body text-label-sm text-light-error"></p>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <label for="org-phone" class="font-label text-label-md text-light-on-surface">Contact Phone</label>
+                <input id="org-phone" type="tel" disabled value="+91 20 5550 1842" class="profile-field w-full rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm text-light-on-surface font-mono tabular-nums disabled:opacity-90 focus:border-light-primary focus:ring-light-primary">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-1">
+                <label for="org-reg-address" class="font-label text-label-md text-light-on-surface">Registered Office Address <span class="text-light-error">*</span></label>
+                <input id="org-reg-address" type="text" required disabled value="14B Bhandarkar Road, Deccan Gymkhana, Pune, Maharashtra 411004" class="profile-field w-full rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm text-light-on-surface disabled:opacity-90 focus:border-light-primary focus:ring-light-primary">
+                <p id="err-org-reg-address" hidden class="font-body text-label-sm text-light-error"></p>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <label for="org-locations" class="font-label text-label-md text-light-on-surface">Operating Locations</label>
+                <input id="org-locations" type="text" disabled value="Pune, Nashik, Satara, and Nagpur Districts" class="profile-field w-full rounded-lg border-light-outline-variant bg-light-surface-container-low text-body-sm text-light-on-surface disabled:opacity-90 focus:border-light-primary focus:ring-light-primary">
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <!-- 3. LEGAL & REGISTRATION INFORMATION -->
+        <section id="legal-registration" aria-labelledby="legal-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-light-outline-variant">
+            <div>
+              <h2 id="legal-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Legal &amp; Registration Information</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Statutory registration records, tax identification, and supporting compliance documents.</p>
+            </div>
+            <button id="open-legal-upload-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95 transition-opacity self-start sm:self-auto shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload_file</span>
+              <span>Upload Document</span>
+            </button>
+          </div>
+
+          <!-- Disclaimer -->
+          <div class="rounded-lg bg-light-tertiary-container/60 border border-light-outline-variant p-3.5 flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-title-md text-light-tertiary shrink-0" aria-hidden="true">info</span>
+            <p class="font-body text-body-sm text-light-on-tertiary-container text-pretty">Demonstration Notice: Registration numbers, tax IDs, uploaded document entries, and review statuses shown below are fictional sample data and do not represent genuine government or platform verification.</p>
+          </div>
+
+          <!-- Statutory Details Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+            <div class="p-3.5 rounded-xl bg-light-surface-container-low border border-light-outline-variant">
+              <span class="font-label text-label-sm text-light-on-surface-variant block">Registration Number</span>
+              <span class="font-mono text-body-sm text-light-on-surface mt-1 block tabular-nums">MH/PUNE/2014/0048219 (Sample)</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-light-surface-container-low border border-light-outline-variant">
+              <span class="font-label text-label-sm text-light-on-surface-variant block">Registration Authority</span>
+              <span class="font-body text-body-sm text-light-on-surface mt-1 block">Charity Commissioner, Maharashtra</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-light-surface-container-low border border-light-outline-variant">
+              <span class="font-label text-label-sm text-light-on-surface-variant block">Registration Type</span>
+              <span class="font-body text-body-sm text-light-on-surface mt-1 block">Public Charitable Trust (12A / 80G)</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-light-surface-container-low border border-light-outline-variant">
+              <span class="font-label text-label-sm text-light-on-surface-variant block">Date of Registration</span>
+              <span class="font-mono text-body-sm text-light-on-surface mt-1 block tabular-nums">18 Aug 2014</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-light-surface-container-low border border-light-outline-variant">
+              <span class="font-label text-label-sm text-light-on-surface-variant block">Legal &amp; Tax Identification</span>
+              <span class="font-mono text-body-sm text-light-on-surface mt-1 block tabular-nums">PAN: AABTV0000X · 80G/2021-22/0912</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-light-surface-container-low border border-light-outline-variant">
+              <span class="font-label text-label-sm text-light-on-surface-variant block">Registered Address</span>
+              <span class="font-body text-body-sm text-light-on-surface mt-1 block">14B Bhandarkar Rd, Pune 411004</span>
+            </div>
+          </div>
+
+          <!-- Registration & Supporting Documents -->
+          <div class="flex flex-col gap-2">
+            <h3 class="font-label text-label-lg text-light-on-surface">Registration Certificate &amp; Supporting Documents (Sample)</h3>
+            <div id="legal-docs-list" class="flex flex-col divide-y divide-light-outline-variant rounded-xl border border-light-outline-variant bg-light-surface-container-low"></div>
+          </div>
+        </section>
+
+        <!-- 4. LEADERSHIP & AUTHORISED REPRESENTATIVES -->
+        <section id="leadership-section" aria-labelledby="leadership-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-light-outline-variant">
+            <div>
+              <h2 id="leadership-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Leadership &amp; Authorised Representatives</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Official governance signatories, financial representative, and platform communication contact.</p>
+            </div>
+            <button id="request-leadership-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-light-primary text-light-primary font-label text-label-md hover:bg-light-primary-container transition-colors self-start sm:self-auto shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">swap_horiz</span>
+              <span>Request Leadership Change</span>
+            </button>
+          </div>
+
+          <div class="rounded-lg bg-light-secondary-container/60 border border-light-outline-variant p-3.5 flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">admin_panel_settings</span>
+            <p class="font-body text-body-sm text-light-on-secondary-container text-pretty">Authority Guardrail: Only the designated <strong>NGO Leader</strong> or an authorised <strong>Administrator</strong> may update representative contacts. Ordinary members cannot modify leadership records, and transferring the NGO Leader role requires formal confirmation.</p>
+          </div>
+
+          <div id="representatives-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch"></div>
+        </section>
+
+        <!-- 5. GOVERNANCE & POLICIES -->
+        <section id="governance-policies" aria-labelledby="policies-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-light-outline-variant">
+            <div>
+              <h2 id="policies-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Governance &amp; Policies</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Board governance structure, internal safeguarding standards, and annual policy review status (Sample).</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm self-start sm:self-auto">Board Quorum: 3 of 5 Trustees</span>
+          </div>
+
+          <div id="policies-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch"></div>
+        </section>
+
+        <!-- 6 & 7. VISIBILITY & PRIVACY + ORGANISATION PREFERENCES -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- 6. Organisation Visibility & Privacy (7 cols) -->
+          <section id="visibility-privacy" aria-labelledby="visibility-heading" class="lg:col-span-7 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="pb-3 border-b border-light-outline-variant">
+              <h2 id="visibility-heading" class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Organisation Visibility &amp; Privacy</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Each control explains its public or partner-facing effect before any change is applied.</p>
+            </div>
+            <div id="visibility-toggles-list" class="flex flex-col divide-y divide-light-outline-variant"></div>
+          </section>
+
+          <!-- 7. Organisation Preferences (5 cols) -->
+          <section id="org-preferences" aria-labelledby="preferences-heading" class="lg:col-span-5 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="pb-3 border-b border-light-outline-variant">
+              <h2 id="preferences-heading" class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Organisation Preferences</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Regional formatting, communication defaults, and public reporting cadence.</p>
+            </div>
+
+            <form id="preferences-form" class="flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-1">
+                <label for="pref-comm" class="font-label text-label-md text-light-on-surface">Default Communication Preference</label>
+                <select id="pref-comm" class="w-full rounded-lg border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                  <option value="Email Digest + Platform Alerts" selected>Email Digest + Platform Alerts</option>
+                  <option value="Platform Alerts Only">Platform Alerts Only</option>
+                  <option value="Immediate Email &amp; Platform Alerts">Immediate Email &amp; Platform Alerts</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-2 p-3.5 rounded-xl bg-light-surface-container-low border border-light-outline-variant">
+                <span class="font-label text-label-md text-light-on-surface">Organisation Notification Settings</span>
+                <label class="flex items-center gap-2.5 font-body text-body-sm text-light-on-surface cursor-pointer">
+                  <input id="pref-notif-compliance" type="checkbox" checked class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+                  <span>Compliance &amp; document renewal alerts</span>
+                </label>
+                <label class="flex items-center gap-2.5 font-body text-body-sm text-light-on-surface cursor-pointer">
+                  <input id="pref-notif-leadership" type="checkbox" checked class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+                  <span>Leadership &amp; representative change alerts</span>
+                </label>
+                <label class="flex items-center gap-2.5 font-body text-body-sm text-light-on-surface cursor-pointer">
+                  <input id="pref-notif-weekly" type="checkbox" class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+                  <span>Weekly governance digest email</span>
+                </label>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="flex flex-col gap-1">
+                  <label for="pref-language" class="font-label text-label-md text-light-on-surface">Preferred Language</label>
+                  <select id="pref-language" class="w-full rounded-lg border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                    <option value="English (India / UK)" selected>English (India / UK)</option>
+                    <option value="English (US)">English (US)</option>
+                    <option value="Hindi">Hindi</option>
+                    <option value="Marathi">Marathi</option>
+                  </select>
+                </div>
+
+                <div class="flex flex-col gap-1">
+                  <label for="pref-timezone" class="font-label text-label-md text-light-on-surface">Time Zone</label>
+                  <select id="pref-timezone" class="w-full rounded-lg border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                    <option value="Asia/Kolkata (UTC+05:30)" selected>Asia/Kolkata (UTC+05:30)</option>
+                    <option value="UTC (UTC+00:00)">UTC (UTC+00:00)</option>
+                    <option value="Europe/London (UTC+00:00)">Europe/London (UTC+00:00)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <label for="pref-reports" class="font-label text-label-md text-light-on-surface">Public Report Visibility</label>
+                <select id="pref-reports" class="w-full rounded-lg border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                  <option value="Quarterly Impact &amp; Financial Summaries" selected>Quarterly Impact &amp; Financial Summaries</option>
+                  <option value="Annual Audited Reports Only">Annual Audited Reports Only</option>
+                  <option value="Registered Donors &amp; Partners Only">Registered Donors &amp; Partners Only</option>
+                </select>
+              </div>
+
+              <button type="submit" class="w-full px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95 transition-opacity">Save Preferences</button>
+            </form>
+          </section>
+
+        </div>
+
+        <!-- 8. SECURITY & CHANGE HISTORY -->
+        <section id="security-history" aria-labelledby="history-heading" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-hidden">
+          <div class="p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-light-outline-variant">
+            <div>
+              <h2 id="history-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Security &amp; Change History</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Audit trail of recent organisation settings, governance documents, and visibility updates (Demo).</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm self-start sm:self-auto">Audit Log</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[880px]">
+              <thead>
+                <tr class="border-b border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface-variant">
+                  <th class="py-3 px-4">Setting Changed</th>
+                  <th class="py-3 px-4">Modified By</th>
+                  <th class="py-3 px-4">Date &amp; Time</th>
+                  <th class="py-3 px-4">Previous Value</th>
+                  <th class="py-3 px-4">Updated Value</th>
+                  <th class="py-3 px-4">Classification</th>
+                </tr>
+              </thead>
+              <tbody id="history-table-body" class="divide-y divide-light-outline-variant"></tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Minimal Footer -->
+      <footer id="footer-support" class="border-t border-light-outline-variant bg-light-surface-container-low px-gutter-lg md:px-10 py-6 mt-auto">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+          <div class="flex items-center gap-2">
+            <span class="font-headline text-title-md text-light-primary">NGO Connect</span>
+            <span class="text-light-outline-variant">·</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">© 2026 NGO Connect. Fictional demonstration data.</span>
+          </div>
+          <nav aria-label="Footer Links" class="flex flex-wrap items-center justify-center gap-4 font-label text-label-sm text-light-on-surface-variant">
+            <a href="../ngo-connect-admin-dashboard/NGOAdminDashboard.html" class="hover:text-light-primary">Admin Overview</a>
+            <a href="../ngo-connect-admin-team/NGOAdminTeam.html" class="hover:text-light-primary">Team &amp; Members</a>
+          </nav>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- DOCUMENT / LOGO UPLOAD MODAL -->
+  <div id="upload-modal" hidden role="dialog" aria-modal="true" aria-labelledby="upload-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-light-inverse-surface/60">
+    <div class="w-full max-w-lg max-h-[921px] overflow-y-auto rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-lg p-gutter-lg flex flex-col gap-gutter-md" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-light-outline-variant">
+        <div>
+          <span class="px-2 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">Prototype · Local Preview</span>
+          <h2 id="upload-modal-title" tabindex="-1" class="font-headline text-headline-sm text-light-on-surface mt-1 focus:outline-none">Upload Compliance Document</h2>
+        </div>
+        <button id="upload-modal-close" type="button" aria-label="Close document upload dialog" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center text-light-on-surface-variant shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="upload-form" novalidate class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-1">
+          <label for="upload-doc-category" class="font-label text-label-md text-light-on-surface">Document or Policy Category <span class="text-light-error">*</span></label>
+          <select id="upload-doc-category" required class="w-full rounded-lg border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+            <optgroup label="Registration &amp; Legal Documents">
+              <option value="Registration Certificate">Registration Certificate</option>
+              <option value="Tax Exemption (80G / 12A)">Tax Exemption (80G / 12A)</option>
+              <option value="Audited Financial Statement">Audited Financial Statement</option>
+            </optgroup>
+            <optgroup label="Governance &amp; Policy Documents">
+              <option value="Organisation Governance Structure">Organisation Governance Structure</option>
+              <option value="Internal Code of Conduct">Internal Code of Conduct</option>
+              <option value="Financial Accountability Policy">Financial Accountability Policy</option>
+              <option value="Volunteer Safety Policy">Volunteer Safety Policy</option>
+              <option value="Beneficiary Protection Policy">Beneficiary Protection Policy</option>
+              <option value="Conflict-of-Interest Policy">Conflict-of-Interest Policy</option>
+            </optgroup>
+            <optgroup label="Branding">
+              <option value="Organisation Logo">Organisation Logo</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="upload-file-input" class="font-label text-label-md text-light-on-surface">Select File (PDF, PNG, JPG, SVG) <span class="text-light-error">*</span></label>
+          <input id="upload-file-input" type="file" accept=".pdf,.png,.jpg,.jpeg,.svg" class="w-full text-body-sm text-light-on-surface file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:bg-light-secondary-container file:text-light-on-secondary-container file:font-label file:text-label-sm">
+          <input id="upload-doc-name" type="text" placeholder="Or enter sample filename (e.g., 80G_Renewal_2026.pdf)" class="mt-1.5 w-full rounded-lg border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+          <p id="err-upload-doc" hidden class="font-body text-label-sm text-light-error"></p>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="upload-doc-notes" class="font-label text-label-md text-light-on-surface">Submission Notes</label>
+          <textarea id="upload-doc-notes" rows="2" placeholder="Optional context for governance review..." class="w-full rounded-lg border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary"></textarea>
+        </div>
+
+        <p class="font-body text-label-sm text-light-on-surface-variant">Uploaded items are simulated locally with <strong>Pending Review (Demo)</strong> status; no file leaves your browser.</p>
+
+        <div class="flex items-center justify-end gap-2 pt-3 border-t border-light-outline-variant">
+          <button id="upload-cancel-btn" type="button" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-container transition-colors">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95 transition-opacity">Submit Document</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- GENERAL GOVERNANCE / REPRESENTATIVE / CONFIRMATION MODAL -->
+  <div id="gov-modal" hidden role="dialog" aria-modal="true" aria-labelledby="gov-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-light-inverse-surface/60">
+    <div class="w-full max-w-lg max-h-[921px] overflow-y-auto rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-lg p-gutter-lg flex flex-col gap-gutter-md" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-light-outline-variant">
+        <div>
+          <span id="gov-modal-badge" class="inline-block px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm mb-1">Confirmation</span>
+          <h2 id="gov-modal-title" tabindex="-1" class="font-headline text-headline-sm text-light-on-surface focus:outline-none">Confirm Action</h2>
+        </div>
+        <button id="gov-modal-close" type="button" aria-label="Close governance dialog" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center text-light-on-surface-variant shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div id="gov-modal-body" class="font-body text-body-sm text-light-on-surface-variant flex flex-col gap-3"></div>
+
+      <div class="flex items-center justify-end gap-2 pt-3 border-t border-light-outline-variant">
+        <button id="gov-modal-cancel" type="button" class="px-4 py-2 rounded-full border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-container transition-colors">Cancel</button>
+        <button id="gov-modal-confirm" type="button" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95 transition-opacity">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+ <script src="./assets/js/ngo-settings.js"></script>
+
+
+</body></html>
