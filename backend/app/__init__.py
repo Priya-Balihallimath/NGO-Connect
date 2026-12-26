@@ -1,4 +1,4 @@
-from flask import Flask, jsonify
+from flask import Flask, jsonify, render_template
 from app.config import config
 from app.db import get_db_connection
 from app.routes.auth_routes import auth_bp
@@ -12,7 +12,7 @@ from app.routes.inventory_routes import inventory_bp
 from app.routes.admin_routes import admin_bp, platform_bp
 
 def create_app():
-    app = Flask(__name__)
+    app = Flask(__name__, template_folder='../../frontend')
     app.config.from_object(config)
     app.config["SESSION_COOKIE_HTTPONLY"] = True
     app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
@@ -26,6 +26,10 @@ def create_app():
     app.register_blueprint(volunteer_bp)
     app.register_blueprint(inventory_bp)
     app.register_blueprint(platform_bp)
+
+    @app.route("/")
+    def landing_page():
+        return render_template("public-landing.html")
 
     @app.route("/api/health", methods=["GET"])
     def health_check():
